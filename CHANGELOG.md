@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 3: إصلاح لوحة 112 لتتبع آخر إشارة
+
+- إصلاح `112-supertrend-egx-pro`: اللوحة كانت تحسب «نقاط الشراء/البيع» و«القرار الحالي» من الشمعة الأخيرة فقط، فتعرض «نقاط البيع 0/5» بينما علامة SELL حمراء مرسومة على شارت سابق.
+- أُضيف متتبّع لآخر إشارة فعلية (النوع، عمرها بالشموع، نقاطها وقت الإشارة) وصف مستقل لنقاط الشمعة الحالية.
+- إعادة اختبار معزولة على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10: لا أخطاء ترجمة، واللوحة تعرض «آخر إشارة: شراء (قبل 23 شمعة) - 3/5».
+- لا تغيير في شروط إصدار الإشارات أو الرسم.
+
 ## 2026-12-10 — دفعة 2: إصلاح جدول إحصاء Retest في 062
 
 - إصلاح `062-smart-market-behavior-pro-v2-6-ai-master`: جدول الإحصاء كان يعرض «نجاح الطلب/العرض: 0%» دائمًا لأن عدّادي `demandRetests` و`supplyRetests` لم يكونا يُزادان في أي موضع من السكربت.

@@ -85,6 +85,21 @@ if close < lastLow // كسر هيكلية هابط (BOS Down)
 buyCond  = ta.crossover(close, superTrendValue) and score >= 3 and barstate.isconfirmed
 sellCond = ta.crossunder(close, superTrendValue) and bearScore >= 3 and barstate.isconfirmed
 
+// ============ 7b. LAST SIGNAL TRACKER ============
+var string lastSigKind  = "لا يوجد"
+var int    lastSigBar   = na
+var int    lastSigScore = na
+if buyCond
+    lastSigKind  := "شراء"
+    lastSigBar   := bar_index
+    lastSigScore := score
+if sellCond
+    lastSigKind  := "بيع"
+    lastSigBar   := bar_index
+    lastSigScore := bearScore
+sigAge = na(lastSigBar) ? na : bar_index - lastSigBar
+sigTxt = lastSigKind == "لا يوجد" ? "لا يوجد" : lastSigKind + " (قبل " + str.tostring(sigAge) + " شمعة) - " + str.tostring(lastSigScore) + "/5"
+
 // ============ 8. VISUAL LAYER (الطبقة البصرية) ============
 plot(superTrendValue, title="SuperTrend", color=isUptrend ? color.lime : color.red, linewidth=2, style=plot.style_linebr)
 plot(emaFast, title="EMA 50", color=color.orange, linewidth=1)
@@ -97,7 +112,7 @@ plotshape(sellCond, title="Sell Signal", location=location.abovebar, style=shape
 // ============ 9. DASHBOARD (لوحة البيانات) ============
 if showDash and barstate.islast
     // تم استخدام var لتحسين الأداء وإنشاء الجدول مرة واحدة
-    var table dash = table.new(position.top_right, 2, 7, bgcolor=color.new(color.black, 85), border_color=color.gray, border_width=1)
+    var table dash = table.new(position.top_right, 2, 9, bgcolor=color.new(color.black, 85), border_color=color.gray, border_width=1)
     
     table.cell(dash, 0, 0, "ST EGX PRO", text_color=color.white, bgcolor=color.rgb(21, 101, 192))
     table.cell(dash, 1, 0, "الحالة", text_color=color.white, bgcolor=color.rgb(21, 101, 192))
@@ -117,8 +132,14 @@ if showDash and barstate.islast
     table.cell(dash, 0, 5, "نقاط البيع", text_color=color.white)
     table.cell(dash, 1, 5, str.tostring(bearScore) + "/5", text_color=color.red)
 
-    table.cell(dash, 0, 6, "القرار الحالي", text_color=color.white)
-    table.cell(dash, 1, 6, score >= 3 ? "فرصة شراء" : bearScore >= 3 ? "فرصة بيع" : "انتظار", text_color=score >= 3 ? color.lime : bearScore >= 3 ? color.red : color.yellow)
+    table.cell(dash, 0, 6, "آخر إشارة", text_color=color.white)
+    table.cell(dash, 1, 6, sigTxt, text_color=lastSigKind == "شراء" ? color.lime : lastSigKind == "بيع" ? color.red : color.gray)
+
+    table.cell(dash, 0, 7, "نقاط الشمعة الحالية", text_color=color.white)
+    table.cell(dash, 1, 7, "شراء " + str.tostring(score) + " / بيع " + str.tostring(bearScore), text_color=color.white)
+
+    table.cell(dash, 0, 8, "القرار الحالي", text_color=color.white)
+    table.cell(dash, 1, 8, score >= 3 ? "فرصة شراء" : bearScore >= 3 ? "فرصة بيع" : "انتظار", text_color=score >= 3 ? color.lime : bearScore >= 3 ? color.red : color.yellow)
 
 // ============ 10. ALERTS (التنبيهات) ============
 alertcondition(buyCond,  title="ST Institutional Buy",  message="إشارة شراء مؤكدة: اختراق SuperTrend مدعوم بسيولة قوية وهيكلية صاعدة.")
