@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 33: 077 لجند نضيف + بانل أصغر وشفاف
+
+- `077-expert-egx-analyst-pro-v1-4`: اتضاف `title=` للخمسة `plot()` (EMA9/EMA21/EMA200/RESIST/SUPPORT)، والـ`plotshape` بتاع إشارات الشراء والبيع بقى ليه `title="BUY"`/`"SELL"` و`display=display.pane` — القيمتين `0.000 0.000` اللي كانوا بيظهروا في اللجند من غير اسم اختفوا، والمثلثات لسه مرسومة على الشارت.
+- البانل: الـ28 خلية بقت `text_size=size.tiny`، والخلفية بقت `color.new(color.rgb(18,18,30), 20)` (شفافية 20) فشبكة الشارت بتعدّي من وراها.
+- العنوان اترفع من `v1.4` إلى `v1.5` وظهر في اللجند على الشارت في الصورة (اسم المجلد زي ما هو).
+- لا تغيير في أي حساب أو إشارة أو مستوى.
+
 ## 2026-12-10 — دفعة 32: 005 جدول أصغر + رقم إصدار أحدث
 
 - `005-fibonacci-on-egyptian-emas`: الـ20 خلية في الجدول المفتاحي بقت `text_size=size.tiny` (أصغر حجم في Pine)، فالجـدول بقى صفين رفيعة بدل شريط سميك في أعلى اليمين.
