@@ -1,5 +1,5 @@
 //@version=6
-indicator("Smart Market Scanner v2.1", overlay=true, max_labels_count=500)
+indicator("Smart Market Scanner v2.2", overlay=true, max_labels_count=500)
 
 // ==============================
 // 🔹 INPUTS
@@ -19,8 +19,8 @@ ema200 = ta.ema(close, 200)
 bullTrend = ema50 > ema200
 bearTrend = ema50 < ema200
 
-plot(ema50,  color=color.blue)
-plot(ema200, color=color.orange)
+plot(ema50,  color=color.blue, title="EMA 50")
+plot(ema200, color=color.orange, title="EMA 200")
 
 bgcolor(bullTrend ? color.new(color.green,92) :
        bearTrend ? color.new(color.red,92) : na)
@@ -52,10 +52,12 @@ bullishEngulfing =
 pullback = math.abs(close - ema50) / ema50 < 0.01
 
 plotshape(usePullback and pullback,
+     title="Pullback",
      location=location.belowbar,
      style=shape.circle,
      color=color.yellow,
-     size=size.tiny)
+     size=size.tiny,
+     display=display.pane)
 
 // ==============================
 // 🔹 LIQUIDITY SWEEP
@@ -67,10 +69,12 @@ sweepLow =
      close > prevLow
 
 plotshape(useLiquidity and sweepLow,
+     title="Liquidity Sweep",
      location=location.belowbar,
      style=shape.triangleup,
      color=color.fuchsia,
-     size=size.small)
+     size=size.small,
+     display=display.pane)
 
 // ==============================
 // 🔹 SIMPLE ORDER BLOCK
@@ -112,26 +116,23 @@ if longSignal
 // ==============================
 alertcondition(longSignal,
      title="Smart Buy",
-     message="Smart Market Scanner v2.1 - Buy Signal")
+     message="Smart Market Scanner v2.2 - Buy Signal")
 
 // ==============================
 // 🔹 DASHBOARD
 // ==============================
-var label dashboard = label.new(bar_index, na, "")
-
 trendText =
      bullTrend ? "Bullish 📈" :
      bearTrend ? "Bearish 📉" :
      "Sideways"
 
-summary =
-     "Trend: " + trendText +
-     "\nRSI: " + str.tostring(rsi, "#.##") +
-     "\nADX: " + str.tostring(adx, "#.##") +
-     "\nPullback: " + (pullback ? "Yes" : "No")
+var table dashboard = table.new(position.top_right, 1, 4,
+     bgcolor=color.new(color.black, 20),
+     border_width=1,
+     frame_color=color.gray)
 
-label.set_xy(dashboard, bar_index, high)
-label.set_text(dashboard, summary)
-label.set_style(dashboard, label.style_label_left)
-label.set_color(dashboard, color.black)
-label.set_textcolor(dashboard, color.white)
+if barstate.islast
+    table.cell(dashboard, 0, 0, "Trend: " + trendText, text_color=color.white, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(dashboard, 0, 1, "RSI: " + str.tostring(rsi, "#.##"), text_color=color.white, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(dashboard, 0, 2, "ADX: " + str.tostring(adx, "#.##"), text_color=color.white, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(dashboard, 0, 3, "Pullback: " + (pullback ? "Yes" : "No"), text_color=color.white, text_size=size.tiny, text_halign=text.align_left)

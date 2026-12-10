@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 39: 075 داشبورد جدول فوق يمين بدل لافتة على الشموع
+
+- `075-smart-market-scanner-v2-1`: الداشبورد كان `label` مربوط بآخر شمعة عند `high` فكان بيغطي آخر الشموع — اتحوّل لجدول `position.top_right` 4 صفوف وعمود، `size.tiny`، محاذاة شمال، خلفية سوداء شفافة 20 وإطار رمادي.
+- الـ`plotshape` بتاع Pullback وLiquidity Sweep بقى لهم `title=` و`display=display.pane`، والـ`plot` بتاع المتوسطين بقى ليه `title=` — فقيمهم مابقتش تظهر في اللجند من غير اسم، والأشكال لسه مرسومة.
+- العنوان ونص الـalertcondition اترفعوا لـ`v2.2`، والرقم ظاهر في اللجند على الشارت في الصورة.
+- الحسابات وشروط الشراء ما اتغيّروش.
+
 ## 2026-12-10 — دفعة 38: 074 داشبورد جدول فوق يمين بدل لافتة على الشموع
 
 - `074-smart-market-scanner-v1-0`: الداشبورد كان `label` مربوط بآخر شمعة عند `high` فكان بيغطي آخر الشموع — اتحوّل لجدول `position.top_right` صفين وعمود، `size.tiny`، محاذاة شمال، خلفية رمادية شفافة 20.
