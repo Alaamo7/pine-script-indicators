@@ -16,7 +16,7 @@ plot(vwap,  color=color.yellow, linewidth=2, title="VWAP")
 plot(rsi7, color=color.fuchsia, title="RSI 7", linewidth=1, display=display.none) // خفي للموبايل
 
 //===== جدول المفتاحي (Legend) =====
-var table legend = table.new(position.top_right, 1, 4, border_width=1)
+var table legend = table.new(position.bottom_right, 1, 4, border_width=1)
 if bar_index == ta.highest(bar_index, 5)
     table.cell(legend, 0, 0, "دليل الألوان والمؤشرات", text_color=color.white, bgcolor=color.gray)
     table.cell(legend, 0, 1, "EMA 9 : سماوي", text_color=color.aqua)
