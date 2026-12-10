@@ -2,6 +2,17 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 11: إعادة اختبار 053 و 055 و 057 و 058 و 061 و 093 و 097
+
+- `053-chart-indicators-legend-si-pro`: يعمل كما هو بدون أي تعديل. الدليل في `top_right` (11 صفاً سعة، 11 معبّأة) بنصوص بيضاء وإطار برتقالي، و13 خطاً مرسوماً على السعر.
+- `061-smart-egx-ai-pro-master-v4-0`: اللوحة نُقلت من `bottom_right` (كانت تُقتطع بالشريط السفلي) إلى `middle_right`، وأُضيف `text_color=color.white` لخليتيها. صفان سعة، صف واحد معبّأ.
+- `097-segx-pro`: لوحة القرار كانت تُفتح افتراضياً في `Top Right` فتُدفن تحت التخطيط المحفوظ؛ صار الافتراضي `Middle Right`، وخلية Score صارت `"#.##"`. 12 صفاً سعة و12 معبّأة، ودليل الخطوط 7 صفوف سعة و7 معبّأة.
+- `093-smart-egx-institutional-suite-v7-0-senior-edition-pro`: `text_color=color.white` لكل الخلايا الاثنتي عشرة (كانت سوداء على خلفية داكنة)، وصيغة `"#.##"` للنتيجة. 6 صفوف سعة، 6 معبّأة.
+- `057-smart-technical-expert-analyzer-master-final-v2-0`: اللوحة نُقلت من `bottom_right` إلى `middle_right`، وقيم RSI و ADX من `"#.0"` وسعر الإشارة من `"#.000"` إلى `"#.##"`، مع `text_color=color.white` لثلاث خلايا. 7 صفوف سعة، 7 معبّأة.
+- `055-vwap-adx-trend-filter-with-compact-legend`: `plot(adx)` صار `display=display.data_window` و`hline(adxThreshold)` صار `display=display.none` بعد أن كانا يمدّدان مقياس السعر (ADX بين 0 و100 فوق سعر بين 4 و7)، والدليل نُقل إلى `middle_right`. 5 صفوف سعة، 5 معبّأة.
+- `058-ai-market-maker-trap-detector-module-v1-0`: اللوحة نُقلت من `bottom_right` إلى `middle_right` مع `text_color=color.white` لخليتيها. صفان سعة، صف واحد معبّأ.
+- كل الإصلاحات عرض وتنسيق فقط: لا تغيير في أي حساب أو شرط أو إشارة دخول/خروج. كل السكربتات أُعيد اختبارها معزولة على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 مع صور وتقارير جديدة، وكل صورة فُحصت مقروئية نصوصها وعدد صفوفها قبل الإرسال.
+
 ## 2026-12-10 — دفعة 10: إعادة اختبار 051 و 052 و 066 و 068 و 069 و 081 و 086
 
 - `081-expert-egx-analyst-pro-v4`: خلايا اللوحة الاثنتا عشرة كانت بلا `text_color` فظهرت سوداء على خلفية الشارت الداكنة؛ صارت كلها `color.white`، وقيم RSI و ADX من `str.tostring(rsi)` بلا صيغة إلى `"#.##"`. اللوحة `table.new(position.top_right, 2, 6)` — 6 صفوف سعة، 6 معبّأة.
