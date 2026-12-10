@@ -1,5 +1,5 @@
 //@version=6
-indicator("Smart Technical Pro v1", overlay=true)
+indicator("Smart Technical Pro v1.1", overlay=true, max_boxes_count=100)
 
 // واجهة التحكم
 show_VWAP = input.bool(true, "إظهار VWAP")
@@ -10,6 +10,7 @@ show_EMA = input.bool(true, "إظهار المتوسطات المتحركة")
 show_SD_Zones = input.bool(true, "كشف مناطق الطلب والعرض المحسنة")
 pivot_lookback = input.int(5, "الشموع قبل/بعد نقطة الارتداد", minval=2)
 zone_extension_bars = input.int(20, "امتداد المنطقة (عدد الشموع)", minval=5)
+max_zones = input.int(3, "أقصى عدد مناطق لكل جهة", minval=1, maxval=8)
 zone_width_factor = input.float(0.005, "عامل عرض المنطقة (٪ من السعر)", minval=0.001, step=0.001)
 show_Volume_Analysis = input.bool(true, "تحليل حجم التداول الذكي")
 show_Timeframe_Hint = input.bool(true, "إظهار توصية الإطار الزمني")
@@ -46,10 +47,10 @@ plot(show_EMA ? ema50 : na, color=color.new(color.green, 0), title="EMA 50", lin
 plot(show_EMA ? ema200 : na, color=color.new(color.red, 0), title="EMA 200", linewidth=2)
 
 // مناطق الطلب والعرض المحسنة
-var box demand_box = na
-var box supply_box = na
-var label last_demand_label = na
-var label last_supply_label = na
+var box[]   demand_boxes  = array.new_box()
+var float[] demand_levels = array.new_float()
+var box[]   supply_boxes  = array.new_box()
+var float[] supply_levels = array.new_float()
 
 if show_SD_Zones
     is_pivot_low = ta.lowest(low[pivot_lookback], pivot_lookback + 1) == low[pivot_lookback] and
@@ -57,30 +58,28 @@ if show_SD_Zones
 
     is_pivot_high = ta.highest(high[pivot_lookback], pivot_lookback + 1) == high[pivot_lookback] and ta.highest(high, pivot_lookback + 1) == high[pivot_lookback]
 
-    // منطقة الطلب
+    // منطقة الطلب — من القاع لآخر الشارت، ممتدة لليمين
     if is_pivot_low and bar_index > pivot_lookback * 2
         demand_level = low[pivot_lookback]
         zone_height = demand_level * zone_width_factor
-        if not na(demand_box)
-            box.delete(demand_box)
-        demand_box := box.new(bar_index[pivot_lookback], demand_level - zone_height,
-                              bar_index[pivot_lookback] + zone_extension_bars, demand_level + zone_height,
-                              border_color=color.green, bgcolor=color.new(color.green, 90), xloc=xloc.bar_index)
-        if not na(last_demand_label)
-            label.delete(last_demand_label)
-        last_demand_label := label.new(bar_index[pivot_lookback], demand_level - zone_height * 2, "طلب",
-                                       color=color.new(color.green, 50), textcolor=color.white, size=size.tiny, xloc=xloc.bar_index)
+        b = box.new(bar_index[pivot_lookback], demand_level + zone_height,
+                    bar_index, demand_level - zone_height,
+                    border_color=color.green, bgcolor=color.new(color.green, 88), extend=extend.right)
+        array.push(demand_boxes, b)
+        array.push(demand_levels, demand_level)
+        if array.size(demand_boxes) > max_zones
+            box.delete(array.shift(demand_boxes))
+            array.shift(demand_levels)
 
-    // منطقة العرض
+    // منطقة العرض — من القمة لآخر الشارت، ممتدة لليمين
     if is_pivot_high and bar_index > pivot_lookback * 2
         supply_level = high[pivot_lookback]
         zone_height = supply_level * zone_width_factor
-        if not na(supply_box)
-            box.delete(supply_box)
-        supply_box := box.new(bar_index[pivot_lookback], supply_level - zone_height,
-                              bar_index[pivot_lookback] + zone_extension_bars, supply_level + zone_height,
-                              border_color=color.red, bgcolor=color.new(color.red, 90), xloc=xloc.bar_index)
-        if not na(last_supply_label)
-            label.delete(last_supply_label)
-        last_supply_label := label.new(bar_index[pivot_lookback], supply_level + zone_height * 2, "عرض",
-                                       color=color.new(color.red, 50), textcolor=color.white, size=size.tiny, xloc=xloc.bar_index)
+        s2 = box.new(bar_index[pivot_lookback], supply_level + zone_height,
+                     bar_index, supply_level - zone_height,
+                     border_color=color.red, bgcolor=color.new(color.red, 88), extend=extend.right)
+        array.push(supply_boxes, s2)
+        array.push(supply_levels, supply_level)
+        if array.size(supply_boxes) > max_zones
+            box.delete(array.shift(supply_boxes))
+            array.shift(supply_levels)
