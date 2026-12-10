@@ -1,5 +1,5 @@
 //@version=6
-indicator("Fibonacci on Egyptian EMAs | فيبوناتشي على المتوسطات المصرية", overlay=true, shorttitle="Fib EMAs Egypt")
+indicator("Fibonacci on Egyptian EMAs | فيبوناتشي على المتوسطات المصرية v1.1", overlay=true, shorttitle="Fib EMAs Egypt v1.1")
 
 // ==== إعداد المتوسطات المصرية ====
 ema1_len = input.int(13, title="طول المتوسط الأول EMA1", minval=2)

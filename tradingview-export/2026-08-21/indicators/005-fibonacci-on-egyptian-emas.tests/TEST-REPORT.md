@@ -6,6 +6,8 @@
 - **ملف المصدر:** `tradingview-export/2026-08-21/indicators/005-fibonacci-on-egyptian-emas.pine`
 - **الرمز المختبر:** EGX:RMDA
 - **الإطار الزمني:** 1 day
+- **الإصدار القديم:** Fibonacci on Egyptian EMAs (بدون رقم إصدار، والاختصار على الشارت "Fib EMAs Egypt")
+- **الإصدار الجديد:** Fibonacci on Egyptian EMAs v1.1 (والاختصار على الشارت "Fib EMAs Egypt v1.1")
 - **وقت توثيق النتيجة:** 2026-12-10 13:02:44 UTC
 
 ## النتيجة
@@ -19,6 +21,9 @@
 السبب في الكود: سطر 56 كان `table.new(position.bottom_right, 10, 2, ...)` — جدول 10 أعمدة عربي، فبعرضه الكامل كان بيمتد من الحافة اليمنى للشمال فوق الشموع الأخيرة ومنطقة اللصاقات.
 
 ## التغيير الفعلي
+
+- **الإصدار:** العنوان بقى `Fibonacci on Egyptian EMAs | فيبوناتشي على المتوسطات المصرية v1.1`، والاختصار `shorttitle` بقى `Fib EMAs Egypt v1.1` — لأن TradingView بيعرض الاختصار في اللجند، فمن غيره رقم الإصدار مش هيبان على الشارت. الصورة بتوري "Fib EMAs Egypt v1.1" في اللجند.
+- الجدول نفسه (10 أعمدة × صفين) زي ما هو من غير تغيير، ومستويات الفيبوناتشي والمتوسطات زي ما هي.
 
 - سطر 56: `position.bottom_right` ← `position.top_right`، زي 002 و003 و004 بالظبط، فالعيلة كلها بقت في نفس المكان.
 - باقي تعريف الجدول زي ما هو: 10 أعمدة، صفين، `frame_color=color.gray`, `border_width=1`، والشرط `if barstate.islast and show_legend`.
