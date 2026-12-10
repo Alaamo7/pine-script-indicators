@@ -44,8 +44,19 @@ bullColor = color.rgb(0, 190, 110)
 
 labelSize = mobileMode ? size.tiny : size.small
 
-plotshape(showSignals and bearTrap, title="Bear Trap", style=shape.labeldown, location=location.abovebar, text="SELL\nTRAP", color=bearColor, textcolor=color.white, size=size.tiny)
-plotshape(showSignals and bullTrap, title="Bull Trap", style=shape.labelup, location=location.belowbar, text="BUY\nTRAP", color=bullColor, textcolor=color.black, size=size.tiny)
+// v1.1 visual fix: staggered labels so consecutive traps do not overlap
+atr14 = ta.atr(14)
+var int lastBearBar = -100
+var int lastBullBar = -100
+if showSignals and bearTrap
+    yb = high + atr14 * (bar_index - lastBearBar < 5 ? 2.0 : 0.7)
+    label.new(bar_index, yb, "SELL TRAP", style=label.style_label_down, color=bearColor, textcolor=color.white, size=size.small)
+    lastBearBar := bar_index
+if showSignals and bullTrap
+    yu = low - atr14 * (bar_index - lastBullBar < 5 ? 2.0 : 0.7)
+    label.new(bar_index, yu, "BUY TRAP", style=label.style_label_up, color=bullColor, textcolor=color.black, size=size.small)
+    lastBullBar := bar_index
+
 
 bgcolor(showBg and bearTrap ? color.new(bearColor, 86) : showBg and bullTrap ? color.new(bullColor, 86) : na)
 
