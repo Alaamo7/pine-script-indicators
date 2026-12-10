@@ -25,7 +25,7 @@ plot(bullishTrap ? low : na, title="خط فخ شرائي", color=color.lime, lin
 bgcolor(bearishTrap ? color.new(color.red, 85) : bullishTrap ? color.new(color.green, 85) : na)
 
 // دليل ألوان صغير وواضح أعلى يمين الشارت
-var table legend = table.new(position.top_right, 6, 2, border_width=1, frame_color=color.blue, bgcolor=color.new(color.aqua, 85))
+var table legend = table.new(position.middle_right, 6, 2, border_width=1, frame_color=color.blue, bgcolor=color.new(color.aqua, 85))
 
 if bar_index == 0
     table.cell(legend, 0, 0, "الدليل البصري", bgcolor=color.blue, text_color=color.white, text_size=size.normal)
