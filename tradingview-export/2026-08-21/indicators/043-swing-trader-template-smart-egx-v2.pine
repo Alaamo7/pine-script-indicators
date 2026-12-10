@@ -22,17 +22,17 @@ rsi = ta.rsi(close, 14)
 rsiOverbought = 70
 rsiOversold = 30
 
-hline(rsiOverbought, "RSI Overbought", color=color.red)
-hline(50, "RSI Mid", color=color.gray)
-hline(rsiOversold, "RSI Oversold", color=color.green)
-plot(showRSI ? rsi : na, title="RSI", color=color.purple, linewidth=2, display=display.pane)
+hline(rsiOverbought, "RSI Overbought", color=color.red, display=display.none)
+hline(50, "RSI Mid", color=color.gray, display=display.none)
+hline(rsiOversold, "RSI Oversold", color=color.green, display=display.none)
+plot(showRSI ? rsi : na, title="RSI", color=color.purple, linewidth=2, display=display.data_window)
 
 // === الحجم ===
-plot(showVolume ? volume : na, title="الحجم", color=color.teal, style=plot.style_columns, display=display.pane)
+plot(showVolume ? volume : na, title="الحجم", color=color.teal, style=plot.style_columns, display=display.data_window)
 
 // === دعم ومقاومة يدوي ===
-resistance = input.float(na, title="مستوى المقاومة (اختياري)")
-support    = input.float(na, title="مستوى الدعم (اختياري)")
+resistance = input.float(0, title="مستوى المقاومة (اختياري)")
+support    = input.float(0, title="مستوى الدعم (اختياري)")
 
 plot(showSupportResistance and resistance ? resistance : na, title="المقاومة", color=color.red, linewidth=2, style=plot.style_line)
 plot(showSupportResistance and support ? support : na, title="الدعم", color=color.green, linewidth=2, style=plot.style_line)
