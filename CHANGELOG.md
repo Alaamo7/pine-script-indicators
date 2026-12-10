@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 51: EGX Pro Price Matrix لافتات المستويات بقت جوه الشارت
+
+- `indicators/trend/egx-pro-price-matrix/EGX-Pro-Price-Matrix_v1.0.pine`: لافتات المستويات كانت بتترسم عند `bar_index + offset` والافتراضي **10**، يعني 10 شموع بعد آخر شمعة — بره الحافة اليمنى، فكان بيبان منها طرف صغير ملزوق في حرف الشارت وفوق أرقام المحور. الـ`offset` الافتراضي بقى **1**، واللافتات بقت كاملة جوه مساحة الرسم ومقروءة.
+- العنوان بقى `EGX Pro Price Matrix v1.1`، والرقم ظاهر في اللجند في الصورة.
+- شرط خلية `Trend` (`emaFast > emaSlow`) ما اتغيّرش — بيقيس ترتيب المتوسطين مش موقع السعر، وده تعريف بقرار المستخدم.
+- التراكب بين اللافتات في المستويات المتقاربة (5.13–5.22) لسه موجود ومذكور في التقرير كملاحظة، مش إصلاح.
+
 ## 2026-12-10 — دفعة 50: 038 عنوان وأسماء رسومات أقصر عشان اللجند مايتقطعش
 
 - `038-day-trader-pro-mobile`: عنوان المؤشر كان `Day Trader Pro - Mobile + دليل مفتاحي` وأسماء الرسومات `EMA 20` / `EMA 50` / `BB Upper` / `BB Lower`، فسطر اللجند بقى طويل واتقطع بـ«…» والقيم اتزاحمت مع العنوان. العنوان بقى `Day Trader Pro Mobile v1.1` والأسماء بقت `EMA20` / `EMA50` / `BB+` / `BB-`.
