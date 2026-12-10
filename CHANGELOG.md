@@ -2,6 +2,14 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 36: 089 لوحة فوق يمين + أرقام منسّقة + لافتات أصغر
+
+- `089-smart-egx-institutional-suite-v4-clean`: اللوحة انتقلت من `position.middle_right` لـ`position.top_right` فمابقتش قاطعة الشموع.
+- RSI وADX بقوا `#.##` (44.2 و13.8) بدل الأرقام العشرية الطويلة.
+- الستة `label.new` (BOS ↑/↓، STOP HUNT ×2، Bear Trap، Bull Trap) بقى فيهم `size=size.tiny`.
+- العنوان اترفع من `v4 Clean` إلى `v4.1 Clean` وظهر في اللجند على الشارت في الصورة.
+- الشروط والـmax_labels_count ما اتغيّروش.
+
 ## 2026-12-10 — دفعة 35: 082 لافتات مقروءة + أرقام منسّقة
 
 - `082-expert-egx-analyst-pro-v5`: الأربعة `label.new` (BOS صاعد/هابط، Bull OB، Bear OB) بقى فيهم `textcolor=color.white` و`size=size.tiny` — كان النص أسود بحجم كبير وبيتقص.

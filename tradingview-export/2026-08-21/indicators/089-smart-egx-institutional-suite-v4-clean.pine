@@ -1,5 +1,5 @@
 //@version=6
-indicator("Smart EGX Institutional Suite v4 Clean", overlay=true, max_labels_count=300)
+indicator("Smart EGX Institutional Suite v4.1 Clean", overlay=true, max_labels_count=300)
 
 //====================================================
 // MOVING AVERAGES
@@ -63,10 +63,10 @@ bosUp = close > lastHigh
 bosDown = close < lastLow
 
 if bosUp
-    label.new(bar_index,high,"BOS ↑",color=color.green,textcolor=color.white)
+    label.new(bar_index,high,"BOS ↑",color=color.green,textcolor=color.white,size=size.tiny)
 
 if bosDown
-    label.new(bar_index,low,"BOS ↓",color=color.red,textcolor=color.white)
+    label.new(bar_index,low,"BOS ↓",color=color.red,textcolor=color.white,size=size.tiny)
 
 //====================================================
 // STOP HUNT
@@ -76,10 +76,10 @@ sweepHigh = high > high[1] and close < high[1]
 sweepLow = low < low[1] and close > low[1]
 
 if sweepHigh
-    label.new(bar_index,high,"STOP HUNT",color=color.orange)
+    label.new(bar_index,high,"STOP HUNT",color=color.orange,size=size.tiny)
 
 if sweepLow
-    label.new(bar_index,low,"STOP HUNT",color=color.aqua)
+    label.new(bar_index,low,"STOP HUNT",color=color.aqua,size=size.tiny)
 
 //====================================================
 // TRAPS
@@ -96,10 +96,10 @@ bullTrap =
  close > low[1]
 
 if bearTrap
-    label.new(bar_index,high,"Bear Trap",color=color.red)
+    label.new(bar_index,high,"Bear Trap",color=color.red,size=size.tiny)
 
 if bullTrap
-    label.new(bar_index,low,"Bull Trap",color=color.green)
+    label.new(bar_index,low,"Bull Trap",color=color.green,size=size.tiny)
 
 //====================================================
 // ORDER BLOCK
@@ -161,7 +161,7 @@ scoreText =
 // PANEL POSITION
 //====================================================
 
-panelPos = position.middle_right
+panelPos = position.top_right
 
 //====================================================
 // COLOR FUNCTIONS (FIXED)
@@ -216,10 +216,10 @@ if barstate.islast
     table.cell(panel,1,1,trend)
 
     table.cell(panel,0,2,"RSI")
-    table.cell(panel,1,2,str.tostring(rsi),bgcolor=f_color_rsi(rsi))
+    table.cell(panel,1,2,str.tostring(rsi,"#.##"),bgcolor=f_color_rsi(rsi))
 
     table.cell(panel,0,3,"ADX")
-    table.cell(panel,1,3,str.tostring(adx),bgcolor=f_color_adx(adx))
+    table.cell(panel,1,3,str.tostring(adx,"#.##"),bgcolor=f_color_adx(adx))
 
     table.cell(panel,0,4,"Volume")
     table.cell(panel,1,4,volSpike ? "Spike" : "Normal")
