@@ -30,4 +30,4 @@ if show_legend
     table.cell(legend, 0, 0, "دليل الألوان:", bgcolor=color.black, text_color=color.white)
     table.cell(legend, 0, 1, "🔴 مقاومة رئيسية", bgcolor=color.red, text_color=color.white)
     table.cell(legend, 0, 2, "🟢 دعم رئيسي", bgcolor=color.green, text_color=color.white)
-    table.cell(legend, 0, 3, "خطوط فاتحة: مناطق سابقة", bgcolor=color.new(color.gray, 80), text_color=color.black)
+    table.cell(legend, 0, 3, "خطوط فاتحة: مناطق سابقة", bgcolor=color.new(color.gray, 40), text_color=color.white)
