@@ -32,16 +32,16 @@ if bar_index == 0
     table.cell(legend, 0, 1, "الوصف", bgcolor=color.blue, text_color=color.white, text_size=size.normal)
 
     table.cell(legend, 1, 0, "بيع", bgcolor=color.red, text_color=color.white, text_size=size.normal)
-    table.cell(legend, 1, 1, "فخ بيعي (شمعة خضراء بتصريف)", text_size=size.normal)
+    table.cell(legend, 1, 1, "فخ بيعي (شمعة خضراء بتصريف)", text_size=size.normal, text_color=color.white)
 
     table.cell(legend, 2, 0, "شراء", bgcolor=color.lime, text_color=color.black, text_size=size.normal)
-    table.cell(legend, 2, 1, "فخ شرائي (شمعة حمراء بتجميع)", text_size=size.normal)
+    table.cell(legend, 2, 1, "فخ شرائي (شمعة حمراء بتجميع)", text_size=size.normal, text_color=color.white)
 
     table.cell(legend, 3, 0, "خلفية حمراء", bgcolor=color.new(color.red, 85), text_color=color.white)
-    table.cell(legend, 3, 1, "تحذير من تصريف محتمل")
+    table.cell(legend, 3, 1, "تحذير من تصريف محتمل", text_color=color.white)
 
-    table.cell(legend, 4, 0, "خلفية خضراء", bgcolor=color.new(color.green, 85), text_color=color.black)
-    table.cell(legend, 4, 1, "تحذير من تجميع محتمل")
+    table.cell(legend, 4, 0, "خلفية خضراء", bgcolor=color.new(color.green, 85), text_color=color.white)
+    table.cell(legend, 4, 1, "تحذير من تجميع محتمل", text_color=color.white)
 
     table.cell(legend, 5, 0, "المؤشرات", bgcolor=color.blue, text_color=color.white)
     table.cell(legend, 5, 1, "SMA للحجم + شكل الشمعة", text_color=color.white)
