@@ -82,15 +82,47 @@ if not supplyBroken and close > supplyTop
 // === إحصائيات النجاح ===
 var int demandBreaks = 0
 var int supplyBreaks = 0
-var int demandRetests = 0
-var int supplyRetests = 0
+var int demandTouches = 0
+var int supplyTouches = 0
+var int demandHeld = 0
+var int supplyHeld = 0
+var int pendDemandBar = -1
+var int pendSupplyBar = -1
 
 if demandBroken and not demandBroken[1]
     demandBreaks += 1
 if supplyBroken and not supplyBroken[1]
     supplyBreaks += 1
-successDemand = demandBreaks > 0 ? (demandRetests * 100 / demandBreaks) : na
-successSupply = supplyBreaks > 0 ? (supplyRetests * 100 / supplyBreaks) : na
+
+// لمسة منطقة = السعر يدخل نطاق المنطقة قبل الكسر
+bool demandTouch = not na(demandTop) and not demandBroken and low <= demandTop and high >= demandBottom
+bool supplyTouch = not na(supplyTop) and not supplyBroken and high >= supplyBottom and low <= supplyTop
+
+var bool prevDemandTouch = false
+var bool prevSupplyTouch = false
+
+if demandTouch and not prevDemandTouch
+    demandTouches += 1
+    pendDemandBar := bar_index
+if supplyTouch and not prevSupplyTouch
+    supplyTouches += 1
+    pendSupplyBar := bar_index
+
+prevDemandTouch := demandTouch
+prevSupplyTouch := supplyTouch
+
+// نجاح = انتهاء نافذة إعادة الاختبار بدون كسر للمنطقة
+if pendDemandBar >= 0 and bar_index - pendDemandBar >= retestWindow
+    if not demandBroken
+        demandHeld += 1
+    pendDemandBar := -1
+if pendSupplyBar >= 0 and bar_index - pendSupplyBar >= retestWindow
+    if not supplyBroken
+        supplyHeld += 1
+    pendSupplyBar := -1
+
+successDemand = demandTouches > 0 ? (demandHeld * 100.0 / demandTouches) : na
+successSupply = supplyTouches > 0 ? (supplyHeld * 100.0 / supplyTouches) : na
 
 // === ملخص رقمي مع دليل مفتاحي ===
 var table legend = table.new(position.top_right, 1, 6, border_width=1, frame_color=color.gray, bgcolor=color.black)
@@ -103,7 +135,7 @@ if barstate.islast
     table.cell(legend, 0, 5, "🔴 منطقة العرض (مقاومة)", bgcolor=color.maroon, text_color=color.white)
 
 // === ملخص إحصائي ===
-var table statsTable = table.new(position.top_center, 1, 1, border_width=1)
+var table statsTable = table.new(position.bottom_center, 1, 2, border_width=1)
 if master_toggle and show_stats_input and stats_toggle and barstate.islast
-    statsText = "📊 نجاح الطلب: " + str.tostring(successDemand, "#.##") + "%\n📈 نجاح العرض: " + str.tostring(successSupply, "#.##") + "%"
-    table.cell(statsTable, 0, 0, statsText, bgcolor=color.gray, text_color=color.white)
+    statsText = "📊 نجاح الطلب: " + (na(successDemand) ? "—" : str.tostring(successDemand, "#.##") + "%") + "\n📈 نجاح العرض: " + (na(successSupply) ? "—" : str.tostring(successSupply, "#.##") + "%")
+    table.cell(statsTable, 0, 0, statsText, bgcolor=color.gray, text_color=color.white, text_size=size.large)
