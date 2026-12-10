@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 43: 054 تهدئة الإشارات عشان الليبلات ماتتراكبش
+
+- `054-smart-trend-dashboard-egx-pro`: ليبلات الشراء/البيع كانت بتطلع على شموع متتالية فاتكدست وغطت الشموع في يوليو–أغسطس — اتضاف إدخال `minGap` (5 شموع) و`buyOk/sellOk` بيسمحوا بإشارة واحدة كل `minGap` شمعة على الأقل. شروط الإشارة ما اتغيّرتش.
+- الـ`plotshape` خد `display=display.pane` فمفيش `0.000` في اللجند.
+- الدليل المفتاحي كان ليبل عايم على الشارت — بقى صفوف جوّه الداشبورد (`الدليل`/`المعنى` + صاعد/هابط) بخط `size.tiny`، والداشبورد خد خلفية سوداء شفافة وإطار رمادي.
+- العنوان بقى `📊 Smart Trend Dashboard – EGX Pro v1.1`، والرقم ظاهر في اللجند في الصورة.
+
 ## 2026-12-10 — دفعة 42: 059 مناطق سيولة متعددة من البيفوت بدل منطقة واحدة
 
 - `059-ai-market-maker-liquidity-zones-module-v1-0`: كان بيرسم صندوقين بس من `ta.highest/ta.lowest` على 100 شمعة وبينقلهم كل شمعة، فالناتج كان منطقة واحدة عند 6.00 — بقى بيكشف القمم والقيعان بـ`ta.pivothigh/pivotlow` ويرسم بوكس لكل واحدة ممتد لليمين، مع حد أقصى 4 لكل جهة ومسح الأقدم تلقائيًا.

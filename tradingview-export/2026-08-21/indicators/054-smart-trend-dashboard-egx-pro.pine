@@ -1,5 +1,5 @@
 //@version=5
-indicator("📊 Smart Trend Dashboard – EGX Pro (Final Version)", overlay=true, max_lines_count=100, max_labels_count=100)
+indicator("📊 Smart Trend Dashboard – EGX Pro v1.1", overlay=true, max_lines_count=100, max_labels_count=100)
 
 // === المدخلات
 lengthDI       = input.int(14, title="DI/ADX الفترة")
@@ -13,6 +13,7 @@ macdSignal     = input.int(9, title="MACD إشارة")
 
 // إعداد إضافي للتحكم في الدليل المفتاحي
 showLegend = input.bool(true, "إظهار دليل الألوان؟")
+minGap     = input.int(5, "أقل مسافة بين الإشارات (شموع)", minval=1)
 
 // === حركة السعر
 isBullish = close > open
@@ -48,11 +49,28 @@ macdColor  = macdTrend == "صاعد" ? color.green : macdTrend == "هابط" ? c
 buySignal  = isBullish and obvTrend == "صاعد" and momentumTrend == "صاعد" and dip > 25 and macdTrend == "صاعد" and rsi > 50
 sellSignal = isBearish and obvTrend == "هابط" and momentumTrend == "هابط" and dip < 20 and macdTrend == "هابط" and rsi < 50
 
-plotshape(buySignal, title="إشارة شراء", location=location.belowbar, color=color.lime, style=shape.labelup, size=size.tiny, text="شراء")
-plotshape(sellSignal, title="إشارة بيع", location=location.abovebar, color=color.red, style=shape.labeldown, size=size.tiny, text="بيع")
+// === تهدئة الإشارات: إشارة واحدة كل minGap شمعة على الأقل عشان الليبلات ماتتراكبش
+var int lastBuyBar  = na
+var int lastSellBar = na
+
+buyOk  = buySignal  and (na(lastBuyBar)  or bar_index - lastBuyBar  >= minGap)
+sellOk = sellSignal and (na(lastSellBar) or bar_index - lastSellBar >= minGap)
+
+if buyOk
+    lastBuyBar := bar_index
+if sellOk
+    lastSellBar := bar_index
+
+plotshape(buyOk, title="إشارة شراء", location=location.belowbar, color=color.lime, style=shape.labelup, size=size.tiny, text="شراء", display=display.pane)
+plotshape(sellOk, title="إشارة بيع", location=location.abovebar, color=color.red, style=shape.labeldown, size=size.tiny, text="بيع", display=display.pane)
 
 // === لوحة معلومات متكاملة
-var table dashboard = table.new(position.top_right, 2, 7, border_width=1, frame_color=color.gray, bgcolor=color.black)
+var table dashboard = table.new(position.top_right, 2, 10,
+     bgcolor=color.new(color.black, 20),
+     border_width=1,
+     border_color=color.gray,
+     frame_color=color.gray,
+     frame_width=1)
 
 if barstate.islast
     table.cell(dashboard, 0, 0, "المؤشر", text_color=color.white, bgcolor=color.gray, text_size=size.tiny)
@@ -76,11 +94,11 @@ if barstate.islast
     table.cell(dashboard, 0, 6, "MACD", text_color=color.white)
     table.cell(dashboard, 1, 6, macdTrend, text_color=macdColor)
 
-// === دليل مرئي للمفاتيح — يظهر مرة واحدة فقط في أقصى يسار الشاشة
-var label legend = na
-
+// === دليل الألوان — صفوف داخل الداشبورد بدل ليبل عايم على الشارت
 if (barstate.islast and showLegend)
-    if (na(legend))
-        legend := label.new(x=bar_index - 20, y=high, text="🟢 صاعد\n🔴 هابط\n🟠 تشبع", style=label.style_label_left, textcolor=color.white, size=size.tiny, color=color.black, textalign=text.align_left)
-    else
-        label.set_xy(legend, bar_index - 20, high)
+    table.cell(dashboard, 0, 7, "الدليل", text_color=color.white, bgcolor=color.gray, text_size=size.tiny)
+    table.cell(dashboard, 1, 7, "المعنى", text_color=color.white, bgcolor=color.gray, text_size=size.tiny)
+    table.cell(dashboard, 0, 8, "🟢 صاعد", text_color=color.green, text_size=size.tiny)
+    table.cell(dashboard, 1, 8, "إشارة إيجابية", text_color=color.green, text_size=size.tiny)
+    table.cell(dashboard, 0, 9, "🔴 هابط", text_color=color.red, text_size=size.tiny)
+    table.cell(dashboard, 1, 9, "إشارة سلبية", text_color=color.red, text_size=size.tiny)
