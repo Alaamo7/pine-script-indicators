@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 42: 059 مناطق سيولة متعددة من البيفوت بدل منطقة واحدة
+
+- `059-ai-market-maker-liquidity-zones-module-v1-0`: كان بيرسم صندوقين بس من `ta.highest/ta.lowest` على 100 شمعة وبينقلهم كل شمعة، فالناتج كان منطقة واحدة عند 6.00 — بقى بيكشف القمم والقيعان بـ`ta.pivothigh/pivotlow` ويرسم بوكس لكل واحدة ممتد لليمين، مع حد أقصى 4 لكل جهة ومسح الأقدم تلقائيًا.
+- الداشبورد كان نص ثابت «Liquidity Zones / Active» في الحرف السفلي فوق الشموع — بقى جدول فوق يمين بخط `size.tiny` فيه عدد المناطق النشطة وآخر مستوى طلب وعرض وقيمة الـbuffer.
+- إعدادات جديدة: `Pivot Strength` و`Max Zones per Side` و`Show Dashboard`، والـ`Lookback Bars` اتشال.
+- العنوان بقى `AI Market Maker Liquidity Zones - Module v1.1`، والرقم ظاهر في اللجند في الصورة.
+
 ## 2026-12-10 — دفعة 41: 063 الدليل المفتاحي بقى جدول صغير فوق يمين بدل شريط بعرض الشارت
 
 - `063-market-maker-behavior-pro-egx-clean-edition`: الدليل كان `table.new(bottom_right, 5, 8)` بعرض الشارت في الحرف السفلي ومغطي آخر الشموع — بقى جدول عمودين × 7 صفوف في `position.top_right` بخط `size.tiny`، والصف الأخير مدمج بـ`table.merge_cells`.
