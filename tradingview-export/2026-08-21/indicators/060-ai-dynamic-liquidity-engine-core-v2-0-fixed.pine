@@ -56,7 +56,7 @@ if array.size(lowZones) > 0
             box.new(left=bar_index - boxWidth, right=bar_index, top=array.get(lowZones,i)*1.003, bottom=array.get(lowZones,i), bgcolor=color.new(color.lime, 80), border_color=color.lime)
 
 // === Dashboard ===
-var table dash = table.new(position.bottom_right, 2, 2, border_width=1)
+var table dash = table.new(position.middle_right, 2, 2, border_width=1)
 if bar_index % 5 == 0
-    table.cell(dash, 0, 0, "Dynamic Liquidity AI")
-    table.cell(dash, 1, 0, "Active")
+    table.cell(dash, 0, 0, "Dynamic Liquidity AI", text_color=color.white)
+    table.cell(dash, 1, 0, "Active", text_color=color.white)
