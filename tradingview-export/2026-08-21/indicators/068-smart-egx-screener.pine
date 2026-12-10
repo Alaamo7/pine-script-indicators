@@ -47,7 +47,7 @@ plot(resistance, title="Resistance", color=color.red, linewidth=1, style=plot.st
 plotshape(smartEntry, title="ترشيح دخول", location=location.belowbar, style=shape.labelup, size=size.normal, color=color.lime, text="✅")
 
 // === جدول موحد شامل
-var table fullTable = table.new(position.bottom_right, 4, 8, border_width=1)
+var table fullTable = table.new(position.middle_right, 4, 8, border_width=1)
 
 if bar_index % 10 == 0
     table.cell(fullTable, 0, 0, "📊 الدليل المفتاحي", text_color=color.white, bgcolor=color.gray)
@@ -66,6 +66,6 @@ if bar_index % 10 == 0
     table.cell(fullTable, 2, 3, "شمعة دخول", text_color=isCandleBullish ? color.green : color.red)
 
     table.cell(fullTable, 3, 0, "📊 المؤشرات", text_color=color.white, bgcolor=color.gray)
-    table.cell(fullTable, 3, 1, "RSI: " + str.tostring(rsi, "#.0"))
-    table.cell(fullTable, 3, 2, "MACD Hist: " + str.tostring(macdHist, "#.0"))
-    table.cell(fullTable, 3, 3, "ADX: " + str.tostring(adx, "#.0"))
+    table.cell(fullTable, 3, 1, "RSI: " + str.tostring(rsi, "#.##"), text_color=color.white)
+    table.cell(fullTable, 3, 2, "MACD Hist: " + str.tostring(macdHist, "#.##"), text_color=color.white)
+    table.cell(fullTable, 3, 3, "ADX: " + str.tostring(adx, "#.##"), text_color=color.white)
