@@ -2,14 +2,33 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 14: جولة تنضيف 066 و 069 و 076 و 094
+
+- `066-smart-egx-pro-v1-4`: اللوحة كانت تُحدَّث كل ٥ شموع (`if bar_index % 5 == 0`) فتعرض على آخر شمعة قيماً قديمة بفارق يصل إلى ٤ شموع؛ صار `if barstate.islast`. 21 صفاً سعة و21 معبّأة (منها 3 صفوف فاصلة رمادية = 18 صف محتوى مرئي).
+- `069-smart-egx-eg-1-2-3`: ترويسة الأعمدة كانت معكوسة — العمود الثاني عنوانه «الحالة» وفيه القيمة الرقمية، والثالث «القيمة» وفيه فوق/تحت. بدَلت الخليتين (1,0) و(2,0) فقط. 8 صفوف سعة و8 معبّأة.
+- `076-smart-egx-pro-v2-3-institutional-legend-dashboard`: خلايا الحالة المحايدة كانت نصاً أبيض على `color.gray` الفاتح؛ صارت خلفيتها `color.rgb(45,45,45)` في خمس خلايا (Structure / Liquidity Sweep / Divergence / HEAT / VWAP). 9 صفوف سعة و9 معبّأة.
+- `094-smart-egx-institutional-suite-v8`: ترويسة «Legend | Meaning» كانت `bgcolor=color.gray` بلا `text_color` فظهرت غير مقروءة؛ صارت `color.rgb(45,45,45)` مع `text_color=color.white`. 12 صفاً سعة و12 معبّأة.
+- كل التعديلات عرض أو تنسيق فقط: لا تغيير في أي حساب أو شرط أو إشارة دخول/خروج. أُعيد اختبار الأربعة معزولة (مؤشر واحد على الشارت) على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 بصور جديدة، وكل صورة فُحصت مكبّرة قبل كتابة تقريرها.
+
+## 2026-12-10 — دفعة 13: إعادة اختبار 009 و 010 و 011 و 012 و 042 و 073 و 090
+
+- `009-smart-short-term-investor-pro`: يعمل كما هو بدون تعديل. متوسطان (أزرق/برتقالي) وخط VWAP، ومستويات دعم/مقاومة منقّطة، ولافتة `SELL` واحدة. لا جدول في السكربت.
+- `010-mid-term-investor-smart-pack-volume-confirmation`: `plot(vol_ma, ...)` صار `display=display.data_window` بعد أن كان يُرسم على مقياس السعر بقيمة ~2.8 مليون مقابل سعر 5.4، فلا يُقرأ ولا يفيد. المتوسطان EMA50/EMA200 مرسومان (5.27 و5.01).
+- `011-ultimate-scalping-strategy-ema-rsi-macd-sr-auto-sl-tp`: يعمل كما هو. متوسطان، دعم/مقاومة متدرجة، 4 لافتات SELL (أواخر يونيو، أوائل يوليو، أواخر سبتمبر، أواخر نوفمبر) ولافتتان BUY (أواخر يوليو، أوائل نوفمبر). لا جدول.
+- `012-long-term-investor-pro-with-buy-sell-arrows`: إصلاح جولة سابقة مؤكَّد بصورة اليوم — اللافتات تُرسم عند تحوّل الحالة (`and not longCondition[1]`) فصارت 7 لافتات على كامل المدى بدل عشرات (5 BUY و2 SELL). منطق الدخول/الخروج لم يتغيّر.
+- `042-support-resistance-pro-mobile`: الصف الرابع في دليل الألوان كان نصاً أسود على رمادي شبه شفاف (gray 80) فلا يُقرأ؛ صار `bgcolor=color.new(color.gray, 40), text_color=color.white`. الدليل 4 صفوف سعة و4 معبّأة، والمستويات: مقاومة 5.72، دعم 4.93، ومناطق سابقة باهتة عند 5.72 و4.60.
+- `073-smart-egx-eg-legend-dashboard`: يعمل كما هو. اللوحة 18 صفاً سعة و18 معبّأة بكل قيم المؤشرات.
+- `090-smart-egx-institutional-suite-v4-clean-dashboard`: يعمل كما هو بعد إصلاح صيغة `"#.##"` السابق لـ RSI و ADX. اللوحة 16 صفاً سعة و16 معبّأة في `middle_right`.
+- كل الإصلاحات عرض أو تنسيق فقط: لا تغيير في أي حساب أو شرط أو إشارة دخول/خروج. كل السكربتات أُعيد اختبارها معزولة (مؤشر واحد على الشارت) على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 بصور جديدة، وكل صورة فُحصت مكبّرة قبل كتابة تقريرها.
+
 ## 2026-12-10 — دفعة 12: إعادة اختبار 032 و 033 و 060 و 070 و 071 و 072
 
 - `060-ai-dynamic-liquidity-engine-core-v2-0-fixed`: اللوحة نُقلت من `bottom_right` إلى `middle_right` مع `text_color=color.white` لخليتيها. صفان سعة، صف واحد معبّأ. مناطق السيولة (box.new) مرسومة.
 - `070-smc-advanced-suite-liquidity-ob-fvg-structure-volume`: كان لا يترجم (`Error at 26:9 Mismatched input 'box'`). سُوّيت المسافات البادئة لكل الكتل، وأُضيف `phb = not na(ph)` و`plb = not na(pl)` لتحويل `pivothigh/pivotlow` إلى قيمة منطقية في `plotshape` و`ta.valuewhen` و`is_bull_ob/is_bear_ob/is_hh/is_hl/is_lh/is_ll`. لا تغيير في أي شرط أو إشارة. لا جدول في هذا السكربت.
 - `071-smart-money-pro-v1-0`: كان لا يترجم (`Error at 19:9 Mismatched input 'plotshape'`). أُعيدت بنية الملف: رفع `plotshape` و`bgcolor` من داخل كتل `if` إلى المستوى العام بشروط مثل `show_entry and entry_long`، وإصلاح المسافات البادئة المتزايدة، وإضافة `phb/plb`، ونقل جدول الإحصاء إلى `middle_right`. 3 صفوف سعة، 3 معبّأة.
 - `072-smart-money-pro-v1-0-1`: المصدر مطابق حرفياً لـ071، ونفس الإصلاح ونفس النتيجة. 3 صفوف سعة، 3 معبّأة.
-- `032-smart-investor-pro-oscillators-v5-final`: الدليل نُقل من `top_right` (كان عنوانه واسم المؤشر مقصوصين عند الحافة اليمنى) إلى `middle_left`، وأُضيف `text_color=color.white` لخلية اسم المؤشر في الدالة المساعدة ولخلية الترويسة (كانتا سوداء على بانيل داكن). 3 صفوف سعة، 3 معبّأة.
-- `033-momentum-indicators-legend-si-pro`: نفس النقل من `top_right` إلى `middle_left` (كان العنوان «دليل مؤشرات الزخم» والصفوف متقطعة عند الحافة) مع نفس إصلاح `text_color` للخليتين. 4 صفوف سعة، 4 معبّأة.
+- `032-smart-investor-pro-oscillators-v5-final`: `text_color=color.white` لخلية اسم المؤشر في الدالة المساعدة ولخلية الترويسة (كانتا سوداء على بانيل داكن)، ونقل الدليل من `top_right` إلى `middle_left` لأن البانيل ضيق (`overlay=false`) فكان العنوان وأسماء الصفوف تُقطع عند الحافة اليمنى. 3 صفوف سعة، 3 معبّأة.
+- `033-momentum-indicators-legend-si-pro`: نفس إصلاح `text_color` للخليتين، ونقل الدليل من `top_right` إلى `middle_left` لنفس سبب القصّ في بانيل ضيق. 4 صفوف سعة، 4 معبّأة.
 - كل الإصلاحات عرض أو ترجمة فقط: لا تغيير في أي حساب أو شرط أو إشارة دخول/خروج. كل السكربتات أُعيد اختبارها معزولة على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 مع صور وتقارير جديدة، وكل صورة فُحصت مقروئية نصوصها وعدد صفوفها قبل الإرسال.
 
 ## 2026-12-10 — دفعة 11: إعادة اختبار 053 و 055 و 057 و 058 و 061 و 093 و 097
