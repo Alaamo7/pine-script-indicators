@@ -152,7 +152,7 @@ if barstate.islast
         bosUp ? "BOS UP" :
         bosDown ? "BOS DOWN" :
         "Neutral",
-        bgcolor=bosUp?color.green:bosDown?color.red:color.gray,
+        bgcolor=bosUp?color.green:bosDown?color.red:color.rgb(45,45,45),
         text_color=color.white)
     table.cell(dash,2,1,"▲", text_color=bosUp?color.green:bosDown?color.red:color.gray)
 
@@ -161,7 +161,7 @@ if barstate.islast
         sweepHigh ? "High Sweep" :
         sweepLow ? "Low Sweep" :
         "None",
-        bgcolor=(sweepHigh or sweepLow)?color.orange:color.gray,
+        bgcolor=(sweepHigh or sweepLow)?color.orange:color.rgb(45,45,45),
         text_color=color.white)
     table.cell(dash,2,2,"✖", text_color=color.orange)
 
@@ -170,7 +170,7 @@ if barstate.islast
         bullDiv ? "Bull Div" :
         bearDiv ? "Bear Div" :
         "None",
-        bgcolor=bullDiv?color.green:bearDiv?color.red:color.gray,
+        bgcolor=bullDiv?color.green:bearDiv?color.red:color.rgb(45,45,45),
         text_color=color.white)
     table.cell(dash,2,3,"●", text_color=bullDiv?color.green:bearDiv?color.red:color.gray)
 
@@ -184,7 +184,7 @@ if barstate.islast
     table.cell(dash,0,5,"HEAT", text_color=color.white)
     table.cell(dash,1,5,
         str.tostring(heat)+" | "+heatLabel,
-        bgcolor=heat>=70?color.red:heat<=30?color.green:color.gray,
+        bgcolor=heat>=70?color.red:heat<=30?color.green:color.rgb(45,45,45),
         text_color=color.white)
     table.cell(dash,2,5,"⚡", text_color=color.yellow)
 
@@ -194,7 +194,7 @@ if barstate.islast
 
     table.cell(dash,0,7,"VWAP", text_color=color.white)
     table.cell(dash,1,7,showVWAP?"Active":"Off",
-        bgcolor=showVWAP?color.blue:color.gray,
+        bgcolor=showVWAP?color.blue:color.rgb(45,45,45),
         text_color=color.white)
     table.cell(dash,2,7,"━", text_color=color.blue)
 
