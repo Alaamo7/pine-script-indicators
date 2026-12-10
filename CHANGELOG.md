@@ -2,6 +2,16 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 9: إعادة اختبار 031 و 035 و 037 و 043 و 044 و 046
+
+- `031-smart-investor-pro-chart-overlays-v5-final`: جدول دليل المؤشرات (عمودان و11 صفاً) كان في `top_right` فكان مغطّى بلوحة الليّاوت المحفوظ؛ نُقل إلى `bottom_right` وظهر كاملاً. المتوسطات و VWAP و Bollinger وإيشيموكو وسحابتها كلها مرسومة. تعديل عرض فقط، لا تغيير في أي حساب أو خط أو إشارة.
+- `035-script`: جدول الدليل البصري نُقل من `top_right` إلى `bottom_right` ثم إلى `position.middle_right` لأن الصف الثاني كان يُقطع تحت شريط TradingView السفلي. وأُصلحت مقروئية الخلايا: خلايا الصف الثاني (الأعمدة 1–4) كانت بلا `text_color` فظهرت سوداء على خلفية غامقة، وخلية «خلفية خضراء» كانت `text_color=color.black` على أخضر شفاف 85؛ صارت كلها `color.white`. صحّح التقرير أيضاً وصفين كانا مخالفين للكود: «فخ بيعي (شمعة خضراء بتصريف)» و«فخ شرائي (شمعة حمراء بتجميع)»، ولافتتا بيع/شراء ظاهرتان فعلاً في الصورة.
+- `037-scalper-pro-mobile`: جدول دليل الألوان (4 صفوف) نُقل من `top_right` إلى `bottom_right` وظهر كاملاً. EMA 9 و EMA 21 و VWAP مرسومة، و RSI 7 مخفي عمداً بـ`display=display.none`. تعديل عرض فقط.
+- `043-swing-trader-template-smart-egx-v2`: كان لا يترجم: `Error at 34:14 Arguments of input function must be of constant type, or 'source' builtin variables` بسبب `input.float(na, ...)` في سطرَي المقاومة والدعم؛ صار الافتراضي `0` والسكربت يتعامل مع الصفر كـ«غير مفعّل» أصلاً. وأُضيف `display=display.data_window` لـplot RSI والحجم، و`display=display.none` لثلاثة `hline`، وصار SMA 200 أبيض بدل الأسود. لا تغيير في أي حساب أو شرط أو إشارة.
+- `044-swing-trader-template-smart-egx-v2-1`: لا خطأ ترجمة؛ نفس إصلاحات العرض: `hline` إلى `display.none`، و RSI والحجم إلى `display.data_window`، و SMA 200 أبيض. لا تغيير في أي حساب أو إشارة.
+- `046-swing-trader-template-smart-egx-v2-3`: كان لا يترجم: `Error at 57:15 Mismatched input 'end of line without line continuation' expecting ')'` بسبب `label.new` الممتد على أسطر بإزاحة غير صالحة، ثم `bgcolor` غير الموجود في `label.new` (الصح `color`). صار النداء سطراً واحداً والنص في متغيّر `legendText`، وصُحّح شرط لافتة الدليل من `bar_index == ta.highest(bar_index, 1)` إلى `bar_index == last_bar_index` (تصحيح شرط، تغيير سلوك: لافتة واحدة عند آخر شمعة بدل كل شمعة). وأُضيفت إصلاحات العرض نفسها و SMA 200 أبيض.
+- كل السكربتات أُعيد اختبارها معزولة على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 مع صور وتقارير جديدة، وكل صورة فُحصت مقروئية نصوصها قبل الإرسال.
+
 ## 2026-12-10 — دفعة 8: إعادة اختبار 014 و 018 و 024 و 029 و 030 و 048
 
 - `014-smart-investor-pro-all-in-one-v6-2`: السكربت `overlay=true` وكان يرسم MACD (سطور 57–59) و RSI (سطر 87) وحجم التداول ومتوسطه (104–105) على مقياس السعر فطمس الشارت؛ أُضيف `display=display.data_window` للسطور الستة ورجع الشارت مقروءاً بكل متوسطاته وسحابة إيشيموكو وعلامات مناطق العرض/الطلب والحجم. لا تغيير في أي حساب أو إشارة.
