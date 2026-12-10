@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 48: 017 أشرطة الحجم مابقتش تغطي الشارت
+
+- `017-volume-master-analyzer`: المؤشر `overlay=true` وكان بيرسم `plot(volume, style=plot.style_columns)` و`plot(vol_ma)` و`plot(obv)` على مقياس السعر، فارتفاع الأعمدة بقى بكامل ارتفاع الشارت وغطّى الشموع. الأعمدة اتحولت لـ`bgcolor` بشفافية 90 (أخضر/أحمر لما الحجم فوق المتوسط، ومفيش تظليل تحته)، ومتوسط الحجم وOBV وOBV MA اتنقلوا لـ`display.data_window`.
+- VWAP وVP High/VP Low وتظليل الفوليوم بروفايل فضلوا على الشارت لأنهم على مقياس السعر.
+- العنوان بقى `Volume Master Analyzer v1.1`، والرقم ظاهر في اللجند في الصورة.
+- الحسابات (SMA الحجم، VWAP، OBV، منطقة البروفايل، تفسير التلاعب) ما اتغيّرتش.
+
 ## 2026-12-10 — دفعة 47: 016 محور الحجم بأرقام مختصرة وليبلات مش متقاطعة
 
 - `016-volume-analyst-pro`: محور القيم كان بيعرض الأرقام كاملة (`40,000,000.00`)، فليبل آخر حجم وليبل المتوسط قعدوا فوق أرقام المحور وغطّوا عليها. اتضاف `format=format.volume` فالمحور والليبلات بقوا `100 M` / `2.82 M` / `1.07 M` واتفصلوا في مساحة فاضية.

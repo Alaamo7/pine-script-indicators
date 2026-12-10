@@ -1,5 +1,5 @@
 //@version=6
-indicator("Volume Master Analyzer", overlay=true)
+indicator("Volume Master Analyzer v1.1", overlay=true)
 
 // إعدادات المستخدم
 vol_ma_len = input.int(20, title="متوسط متحرك لحجم التداول")
@@ -12,8 +12,8 @@ wick_threshold = input.float(0.4, title="النسبة الدنيا لطول ال
 // 1. حجم التداول ومتوسطه
 vol_ma = ta.sma(volume, vol_ma_len)
 vol_color = volume > vol_ma ? (close > open ? color.new(color.green, 0) : color.new(color.red, 0)) : color.new(color.gray, 0)
-plot(volume, style=plot.style_columns, color=vol_color, title="أعمدة الحجم")
-plot(vol_ma, color=color.blue, linewidth=2, title="متوسط حجم التداول")
+bgcolor(volume > vol_ma ? (close > open ? color.new(color.green, 90) : color.new(color.red, 90)) : na, title="حجم فوق المتوسط (تظليل خفيف)")
+plot(vol_ma, color=color.blue, linewidth=2, title="متوسط حجم التداول", display=display.data_window)
 
 // 2. VWAP
 vwap_val = ta.vwap
@@ -22,8 +22,8 @@ plot(show_vwap ? vwap_val : na, color=color.orange, linewidth=2, title="VWAP")
 // 3. On Balance Volume (OBV)
 obv = ta.cum(close > close[1] ? volume : close < close[1] ? -volume : 0)
 obv_ma = ta.sma(obv, obv_ma_len)
-plot(show_obv ? obv : na, color=color.purple, linewidth=1, title="OBV")
-plot(show_obv ? obv_ma : na, color=color.fuchsia, linewidth=2, title="OBV MA")
+plot(show_obv ? obv : na, color=color.purple, linewidth=1, title="OBV", display=display.data_window)
+plot(show_obv ? obv_ma : na, color=color.fuchsia, linewidth=2, title="OBV MA", display=display.data_window)
 
 // 4. فوليوم بروفايل بسيط
 var float zone_high = na
