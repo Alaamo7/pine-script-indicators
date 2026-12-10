@@ -2,6 +2,21 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 6: إعادة اختبار 009 و 010 و 011 و 012
+
+- `009-smart-short-term-investor-pro`: يعمل — متوسطان، مستويات منقّطة، وإشارة SELL واحدة. التقرير صُحّح: الإشارة الظاهرة بيع لا شراء.
+- `010-mid-term-investor-smart-pack-volume-confirmation`: يعمل — المتوسطان 50/200 مرسومان؛ لا لافتات إشارات ولا جدول، وخرجه المرئي هو المتوسطان.
+- `011-ultimate-scalping-strategy-ema-rsi-macd-sr-auto-sl-tp`: يعمل — متوسطات، لافتات BUY/SELL، صناديق دعم/مقاومة، وخطوط SL/TP.
+- `012-long-term-investor-pro-with-buy-sell-arrows`: يعمل — لافتات BUY/SELL بكثافة مع خطي القناة.
+- كلها أُعيد اختبارها معزولة على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 مع صور وتقارير جديدة.
+
+## 2026-12-10 — دفعة 5: إعادة اختبار 042 و 073 و 090
+
+- `042-support-resistance-pro-mobile`: السكربت يعمل — ثلاثة مستويات مرئية ممتدة لليمين (مقاومة 5.72، دعم 4.93، مستوى سابق باهت 4.57) ودليل ألوان أعلى اليمين؛ الخط الرابع منطبق على سعر المقاومة فلا يظهر منفصلاً. الصورة القديمة كانت لقطة فاشلة. لا تغيير في الكود.
+- `073-smart-egx-eg-legend-dashboard`: لوحة الدليل (18 صفاً) تعمل كاملة. لا تغيير في الكود.
+- `090-smart-egx-institutional-suite-v4-clean-dashboard`: اللوحة ودليل المتوسطات يعملان؛ صيغت أرقام RSI و ADX بـ `str.tostring(x, "#.##")` بدل العشرات الطويلة.
+- كل السكربتات الثلاثة أُعيد اختبارها معزولة على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 مع صور وتقارير جديدة.
+
 ## 2026-12-10 — دفعة 4: إعادة اختبار مجلدات بلا مخرج — 083
 
 - `083-smart-egx-trend-engine`: الصورة القديمة كانت بلا أي مخرج رغم أن السكربت يترجم ويعمل. أُعيد الاختبار: المتوسطات الخمسة و VWAP ولوحة الاتجاه كلها تُرسم.
