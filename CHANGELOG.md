@@ -2,6 +2,14 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 35: 082 لافتات مقروءة + أرقام منسّقة
+
+- `082-expert-egx-analyst-pro-v5`: الأربعة `label.new` (BOS صاعد/هابط، Bull OB، Bear OB) بقى فيهم `textcolor=color.white` و`size=size.tiny` — كان النص أسود بحجم كبير وبيتقص.
+- `max_labels_count=500` في سطر الـ`indicator()`.
+- RSI وADX بصيغة `#.##` والسعر `#.###` بدل الأرقام العشرية الطويلة (56.5981516379).
+- العنوان اترفع من `v5` إلى `v5.1` وظهر في اللجند على الشارت في الصورة.
+- بوكسات FVG وخطوط البايفوت والشروط ما اتغيّروش.
+
 ## 2026-12-10 — دفعة 34: 080 لافتات صغيرة مقروءة + أرقام داشبورد مضبوطة
 
 - `080-expert-egx-analyst-pro-v3`: الستة `label.new` (Liquidity High/Low، Bull OB، Bear OB، Sweep×2) بقى فيهم `size=size.tiny` فالنص مابقاش يتقص ومابقوش يغطوا بعض.

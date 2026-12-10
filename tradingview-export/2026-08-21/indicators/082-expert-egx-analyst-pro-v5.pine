@@ -1,5 +1,5 @@
 //@version=6
-indicator("Expert EGX Analyst Pro v5", overlay=true, max_lines_count=200, max_boxes_count=100)
+indicator("Expert EGX Analyst Pro v5.1", overlay=true, max_lines_count=200, max_boxes_count=100, max_labels_count=500)
 
 //====================
 // SETTINGS
@@ -54,10 +54,10 @@ bosUp = close > lastHigh
 bosDown = close < lastLow
 
 if showSignals and bosUp
-    label.new(bar_index,high,"BOS",color=color.green)
+    label.new(bar_index,high,"BOS",color=color.green,textcolor=color.white,size=size.tiny)
 
 if showSignals and bosDown
-    label.new(bar_index,low,"BOS",color=color.red)
+    label.new(bar_index,low,"BOS",color=color.red,textcolor=color.white,size=size.tiny)
 
 //====================
 // LIQUIDITY POOLS
@@ -100,10 +100,10 @@ bearOB =
  close < low[1]
 
 if showSignals and bullOB
-    label.new(bar_index,low,"Bull OB",color=color.green)
+    label.new(bar_index,low,"Bull OB",color=color.green,textcolor=color.white,size=size.tiny)
 
 if showSignals and bearOB
-    label.new(bar_index,high,"Bear OB",color=color.red)
+    label.new(bar_index,high,"Bear OB",color=color.red,textcolor=color.white,size=size.tiny)
 
 //====================
 // VOLUME
@@ -152,10 +152,10 @@ if showDashboard and barstate.islast
     table.cell(dashboard,1,0,trendHTF)
 
     table.cell(dashboard,0,1,"RSI")
-    table.cell(dashboard,1,1,str.tostring(rsi))
+    table.cell(dashboard,1,1,str.tostring(rsi,"#.##"))
 
     table.cell(dashboard,0,2,"ADX")
-    table.cell(dashboard,1,2,str.tostring(adx))
+    table.cell(dashboard,1,2,str.tostring(adx,"#.##"))
 
     table.cell(dashboard,0,3,"Volume")
     table.cell(dashboard,1,3,volSpike ? "Spike" : "Normal")
@@ -164,4 +164,4 @@ if showDashboard and barstate.islast
     table.cell(dashboard,1,4,scoreText)
 
     table.cell(dashboard,0,5,"Price")
-    table.cell(dashboard,1,5,str.tostring(close))
+    table.cell(dashboard,1,5,str.tostring(close,"#.###"))
