@@ -21,7 +21,7 @@ showEMA72          = input.bool(false, "Show EMA72", group=groupCore, display=di
 showEMA288         = input.bool(false, "Show EMA288", group=groupCore, display=display.none)
 showProfileMAs     = input.bool(false, "Show Profile MAs", group=groupCore, display=display.none)
 
-dashPosOpt         = input.string("Top Right", "Dashboard Position", options=["Top Right", "Middle Right", "Bottom Right", "Top Left", "Bottom Left"], group=groupCore, display=display.none)
+dashPosOpt         = input.string("Middle Right", "Dashboard Position", options=["Top Right", "Middle Right", "Bottom Right", "Top Left", "Bottom Left"], group=groupCore, display=display.none)
 legendPosOpt       = input.string("Bottom Right", "Legend Position", options=["Top Right", "Middle Right", "Bottom Right", "Top Left", "Bottom Left"], group=groupCore, display=display.none)
 
 f_pos(_pos) =>
@@ -371,7 +371,7 @@ if showDashboard and barstate.islast
     table.cell(dash, 2, 9, "Sweep / Trap", text_color=color.silver, text_size=txtTiny)
 
     table.cell(dash, 0, 10, "Score", text_color=color.black, bgcolor=color.yellow, text_size=txtSmall)
-    table.cell(dash, 1, 10, enableScore ? str.tostring(score) : "OFF", text_color=color.black, bgcolor=color.yellow, text_size=txtSmall)
+    table.cell(dash, 1, 10, enableScore ? str.tostring(score, "#.##") : "OFF", text_color=color.black, bgcolor=color.yellow, text_size=txtSmall)
     table.cell(dash, 2, 10, enableScore ? scoreState : "Disabled", text_color=color.black, bgcolor=color.yellow, text_size=txtSmall)
 
     table.cell(dash, 0, 11, "Decision", text_color=color.white, text_size=txtTiny)
