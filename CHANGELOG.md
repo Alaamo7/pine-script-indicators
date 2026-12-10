@@ -2,6 +2,16 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 8: إعادة اختبار 014 و 018 و 024 و 029 و 030 و 048
+
+- `014-smart-investor-pro-all-in-one-v6-2`: السكربت `overlay=true` وكان يرسم MACD (سطور 57–59) و RSI (سطر 87) وحجم التداول ومتوسطه (104–105) على مقياس السعر فطمس الشارت؛ أُضيف `display=display.data_window` للسطور الستة ورجع الشارت مقروءاً بكل متوسطاته وسحابة إيشيموكو وعلامات مناطق العرض/الطلب والحجم. لا تغيير في أي حساب أو إشارة.
+- `018-smart-market-behavior-pro-nova-style`: جدول الاتجاهات كان في `top_right` فكان مغطّى بلوحة الليّاوت؛ نُقل إلى `bottom_right`. لافتات BUY/SELL و TP1/TP2 موجودة في الكود ولم تُرسم لعدم تحقق شرطها في النافذة المعروضة. لا تغيير في أي حساب أو إشارة.
+- `024-pro-correction-indicator-alaamo7-edition`: `hline` (سطرا 32 و33) صار `display=display.none` بعد أن كان يُرسم على مقياس السعر في سكربت overlay، و`plot` RSI (سطر 34) صار `display=display.data_window`. تعديل عرض فقط، لا تغيير في buy_signal/sell_signal ولا في أي حساب.
+- `029-script`: يعمل بدون أي تغيير — سبعة خطوط نقاط محورية ومفتاح ألوان كامل في أسفل يمين الشارت.
+- `030-smart-market-behavior-pro-v6-ultimate-clean`: كل مفاتيح التشغيل تُقرأ من `settings_input` (سلسلة 20 خانة) الفارغة افتراضياً، فالسكربت لا يرسم شيئاً بالإعداد الافتراضي؛ وبإدخال كود `11111111111111111111` يرسم VWAP ومناطق العرض/الطلب ولافتاتها ولوحة الإحصائيات. موثّق كما هو، لا تغيير في الكود.
+- `048-swing-trader-template-smart-egx-v2-1`: أُصلح خطأ الكومپايل (`label.new` موزّع على أسطر بمسافات استكمال غير صحيحة)، وحُوّل `bgcolor` إلى `color` في `label.new` (الوسيط غير موجود في Pine)، وصُحّح شرط لافتة دليل الألوان من `bar_index == ta.highest(bar_index, 1)` إلى `bar_index == last_bar_index` فتظهر مرة واحدة على آخر شمعة. السكربت فيه أيضاً ثلاثة `bgcolor` (أخضر/أحمر/أصفر بشفافية 85 حسب الاتجاه) و`barcolor` (أخضر/أحمر/برتقالي).
+- كل السكربتات أُعيد اختبارها معزولة على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 مع صور وتقارير جديدة.
+
 ## 2026-12-10 — دفعة 7: إعادة اختبار 013
 
 - `013-egx-pro-indicator-with-stats-final-fixed-edition`: السبب الحقيقي لتغطية الشارت كان رسم نسبتي التجميع/التصريف كأعمدة (`plot.style_columns`) على مقياس السعر في سكربت `overlay=true`؛ أُضيف `display=display.data_window` للسطرين 130 و131 فبقيت النسبتان في نافذة البيانات ولوحة الإحصائيات بدون رسم فوق الشموع. وتلوين الخلفية صار عند تحوّل الحالة فقط (`buy_signal and not buy_signal[1]` / `sell_signal and not sell_signal[1]`). `signal_opacity` مستخدم فعلاً في سطر 40، و`transp` غير موجود في Pine v6 (خطأ CE10120). منطق `buy_signal`/`sell_signal` ومنطق الدخول والخروج لم يتغيّر. أُعيد الاختبار معزولاً على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 مع صورة وتقرير جديدين.
