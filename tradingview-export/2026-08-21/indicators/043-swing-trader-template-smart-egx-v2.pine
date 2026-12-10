@@ -15,7 +15,7 @@ sma200  = ta.sma(close, 200)
 plot(ema9, color=color.orange, linewidth=1, title="EMA 9")
 plot(ema21, color=color.blue, linewidth=1, title="EMA 21")
 plot(sma50, color=color.gray, linewidth=1, title="SMA 50")
-plot(sma200, color=color.black, linewidth=1, title="SMA 200")
+plot(sma200, color=color.white, linewidth=1, title="SMA 200")
 
 // === مؤشر RSI ===
 rsi = ta.rsi(close, 14)
