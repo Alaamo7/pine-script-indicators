@@ -183,28 +183,28 @@ if showPanel and barstate.islast
 
     table.cell(panel,0,0,"SMART EGX PANEL",text_color=color.white,bgcolor=color.black)
 
-    table.cell(panel,0,1,"Trend")
-    table.cell(panel,1,1,trend)
+    table.cell(panel,0,1,"Trend", text_color=color.white)
+    table.cell(panel,1,1,trend, text_color=color.white)
 
-    table.cell(panel,0,2,"RSI")
-    table.cell(panel,1,2,str.tostring(rsi))
+    table.cell(panel,0,2,"RSI", text_color=color.white)
+    table.cell(panel,1,2,str.tostring(rsi, "#.##"), text_color=color.white)
 
-    table.cell(panel,0,3,"ADX")
-    table.cell(panel,1,3,str.tostring(adx))
+    table.cell(panel,0,3,"ADX", text_color=color.white)
+    table.cell(panel,1,3,str.tostring(adx, "#.##"), text_color=color.white)
 
-    table.cell(panel,0,4,"Volume")
-    table.cell(panel,1,4,volSpike ? "Spike" : "Normal")
+    table.cell(panel,0,4,"Volume", text_color=color.white)
+    table.cell(panel,1,4,volSpike ? "Spike" : "Normal", text_color=color.white)
 
-    table.cell(panel,0,5,"Score")
-    table.cell(panel,1,5,scoreText)
+    table.cell(panel,0,5,"Score", text_color=color.white)
+    table.cell(panel,1,5,scoreText, text_color=color.white)
 
-    table.cell(panel,0,6,"Legend")
+    table.cell(panel,0,6,"Legend", text_color=color.white)
 
-    table.cell(panel,0,7,"BOS")
-    table.cell(panel,1,7,"Break Structure")
+    table.cell(panel,0,7,"BOS", text_color=color.white)
+    table.cell(panel,1,7,"Break Structure", text_color=color.white)
 
-    table.cell(panel,0,8,"Sweep")
-    table.cell(panel,1,8,"Liquidity Grab")
+    table.cell(panel,0,8,"Sweep", text_color=color.white)
+    table.cell(panel,1,8,"Liquidity Grab", text_color=color.white)
 
-    table.cell(panel,0,9,"OB/FVG")
-    table.cell(panel,1,9,"Institution Zones")
+    table.cell(panel,0,9,"OB/FVG", text_color=color.white)
+    table.cell(panel,1,9,"Institution Zones", text_color=color.white)
