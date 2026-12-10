@@ -2,6 +2,14 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 41: 063 الدليل المفتاحي بقى جدول صغير فوق يمين بدل شريط بعرض الشارت
+
+- `063-market-maker-behavior-pro-egx-clean-edition`: الدليل كان `table.new(bottom_right, 5, 8)` بعرض الشارت في الحرف السفلي ومغطي آخر الشموع — بقى جدول عمودين × 7 صفوف في `position.top_right` بخط `size.tiny`، والصف الأخير مدمج بـ`table.merge_cells`.
+- كل نصوص الدليل الأصلية زي ما هي؛ خلية `🔲 MM Area` بقت بنص أبيض على برتقالي أفتح عشان تبان.
+- `plotshape(volSpike)` خد `display=display.pane` فقيمته مابقتش تظهر `0.000` في اللجند والمثلثات لسه مرسومة.
+- العنوان بقى `Market Maker Behavior Pro – EGX Clean Edition v1.1` (ماكانش فيه رقم إصدار)، والرقم ظاهر في اللجند في الصورة.
+- شروط الإشارات ما اتغيّرتش.
+
 ## 2026-12-10 — دفعة 40: 065 خطوط على الشارت وجدول كامل من غير قص
 
 - `065-smart-market-dashboard-pro`: السكربت كان بيرسم جدول بس من غير أي خط — اتضافت 7 رسمات (`EMA 8`، `EMA 21`، `SMA 50`، `EMA 200`، `VWAP`، `BB Upper`، `BB Lower`) بأسماء صريحة عشان اللجند يبقى مفهوم.
