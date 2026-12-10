@@ -80,8 +80,8 @@ if barstate.islast
     table.clear(myTable, start_column=0, start_row=0)
     // العناوين
     table.cell(myTable, 0, 0, "المؤشر", bgcolor=color.rgb(30,30,30), text_color=color.yellow, text_size=size.small)
-    table.cell(myTable, 1, 0, "الحالة", bgcolor=color.rgb(30,30,30), text_color=color.yellow, text_size=size.small)
-    table.cell(myTable, 2, 0, "القيمة", bgcolor=color.rgb(30,30,30), text_color=color.yellow, text_size=size.small)
+    table.cell(myTable, 1, 0, "القيمة", bgcolor=color.rgb(30,30,30), text_color=color.yellow, text_size=size.small)
+    table.cell(myTable, 2, 0, "الحالة", bgcolor=color.rgb(30,30,30), text_color=color.yellow, text_size=size.small)
     table.cell(myTable, 3, 0, "الفلتر", bgcolor=color.rgb(30,30,30), text_color=color.yellow, text_size=size.small)
     // EMA's
     table.cell(myTable, 0, 1, "EMA13", text_color=color.orange)
