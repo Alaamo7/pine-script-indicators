@@ -37,7 +37,7 @@ vol_ma = ta.sma(volume, 20)
 buy_signal = close > open and volume > vol_ma
 sell_signal = close < open and volume > vol_ma
 
-volume_bg = toggle_coloring and show_volume_analysis and buy_signal and bar_index % signal_spacing == 0 ? color.new(volume_up_color, signal_opacity) : toggle_coloring and show_volume_analysis and sell_signal and bar_index % signal_spacing == 0 ? color.new(volume_down_color, signal_opacity) : na
+volume_bg = toggle_coloring and show_volume_analysis and (buy_signal and not buy_signal[1]) and bar_index % signal_spacing == 0 ? color.new(volume_up_color, signal_opacity) : toggle_coloring and show_volume_analysis and (sell_signal and not sell_signal[1]) and bar_index % signal_spacing == 0 ? color.new(volume_down_color, signal_opacity) : na
 
 bgcolor(toggle_colored_bars ? na : volume_bg)
 barcolor(toggle_colored_bars ? volume_bg : na)
@@ -127,8 +127,8 @@ if save_stats_snapshot and bar_index != last_snapshot_index
     last_snapshot_index := bar_index
     save_stats_snapshot := false
 
-plot(show_stats ? buy_ratio : na, title="نسبة التجميع", color=color.green, style=plot.style_columns)
-plot(show_stats ? sell_ratio : na, title="نسبة التصريف", color=color.red, style=plot.style_columns)
+plot(show_stats ? buy_ratio : na, title="نسبة التجميع", color=color.green, style=plot.style_columns, display=display.data_window)
+plot(show_stats ? sell_ratio : na, title="نسبة التصريف", color=color.red, style=plot.style_columns, display=display.data_window)
 
 // === تنبيهات
 alertcondition(buy_signal, title="تجميع", message="إشارة تجميع على السهم")

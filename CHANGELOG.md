@@ -2,6 +2,10 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 7: إعادة اختبار 013
+
+- `013-egx-pro-indicator-with-stats-final-fixed-edition`: السبب الحقيقي لتغطية الشارت كان رسم نسبتي التجميع/التصريف كأعمدة (`plot.style_columns`) على مقياس السعر في سكربت `overlay=true`؛ أُضيف `display=display.data_window` للسطرين 130 و131 فبقيت النسبتان في نافذة البيانات ولوحة الإحصائيات بدون رسم فوق الشموع. وتلوين الخلفية صار عند تحوّل الحالة فقط (`buy_signal and not buy_signal[1]` / `sell_signal and not sell_signal[1]`). `signal_opacity` مستخدم فعلاً في سطر 40، و`transp` غير موجود في Pine v6 (خطأ CE10120). منطق `buy_signal`/`sell_signal` ومنطق الدخول والخروج لم يتغيّر. أُعيد الاختبار معزولاً على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 مع صورة وتقرير جديدين.
+
 ## 2026-12-10 — دفعة 6: إعادة اختبار 009 و 010 و 011 و 012
 
 - `009-smart-short-term-investor-pro`: يعمل — متوسطان، مستويات منقّطة، وإشارة SELL واحدة. التقرير صُحّح: الإشارة الظاهرة بيع لا شراء.
