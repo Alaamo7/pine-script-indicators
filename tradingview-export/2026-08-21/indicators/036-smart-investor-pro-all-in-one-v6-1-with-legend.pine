@@ -1,7 +1,7 @@
 //@version=6
 // Smart Investor Pro - All-in-One v6.1 (With Legend)
 // آخر تحديث: 29 مايو 2025
-indicator("Smart Investor Pro - All-in-One v6.1 (With Legend)", overlay=true, max_labels_count=1)
+indicator("Smart Investor Pro - All-in-One v6.2 (With Legend)", overlay=true, max_labels_count=1)
 
 // ====== إعدادات التحكم ======
 reset         = input.bool(false, "🔄 إعادة الإعدادات للوضع الافتراضي؟")

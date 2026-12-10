@@ -6,6 +6,8 @@
 - **ملف المصدر:** `tradingview-export/2026-08-21/indicators/036-smart-investor-pro-all-in-one-v6-1-with-legend.pine`
 - **الرمز المختبر:** EGX:RMDA
 - **الإطار الزمني:** 1 day
+- **الإصدار القديم:** Smart Investor Pro - All-in-One v6.1 (With Legend)
+- **الإصدار الجديد:** Smart Investor Pro - All-in-One v6.2 (With Legend)
 - **وقت توثيق النتيجة:** 2026-12-10 13:03:44 UTC
 
 ## النتيجة
@@ -20,6 +22,7 @@
 
 ## التغيير الفعلي
 
+- **الإصدار:** عنوان الـ`indicator()` اترفع من `v6.1` إلى `v6.2` بقاعدة «رقم إصدار أحدث في كل تعديل»، وظاهر في اللجند على الشارت في الصورة. اسم المجلد لسه `036-smart-investor-pro-all-in-one-v6-1-with-legend` ومتحركش عشان منعارضش اسم المسار.
 - اتشال البلوك القديم بالكامل: `legendText` (21 سطر في string واحد) و`var label legendLabel` وكتلة `if barstate.islast` اللي كانت بتحرّك اللابل.
 - اتحوّل لجدول: `var table legendTbl = table.new(position.top_right, 2, 22, frame_color=color.gray, border_width=1, bgcolor=color.new(color.black, 15))`.
 - ترويسة الصف صفر: «البند» و«الدلالة» بخلفية فضية ونص أسود، وباقي 21 صف: اسم البند بلون خطه الفعلي (EMA 9 سماوي، EMA 21 أزرق، EMA 100 بنفسجي، EMA 200 أحمر، SMA 50 برتقالي، VWAP أصفر، بولينجر رمادي، MACD أخضر، Signal أحمر، Histogram رمادي، إيشيموكو أخضر/أحمر، سحابة صاعدة/هابطة، RSI أحمر/أخضر/رمادي، منطقة طلب أخضر، منطقة عرض أحمر) والدلالة باللون الأبيض، وكلهم `text_size=size.small`.
