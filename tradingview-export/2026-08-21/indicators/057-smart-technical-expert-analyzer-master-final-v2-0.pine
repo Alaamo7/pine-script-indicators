@@ -80,7 +80,7 @@ if exitSignal
     last_bar := bar_index
 
 // === DASHBOARD ===
-var table dash = table.new(position.bottom_right, 6, 7, border_width=1)
+var table dash = table.new(position.middle_right, 6, 7, border_width=1)
 
 if bar_index % 5 == 0
     table.cell(dash, 0, 0, "Trend", text_color=color.white)
@@ -90,10 +90,10 @@ if bar_index % 5 == 0
     table.cell(dash, 1, 1, macdLine > signalLine ? "Bullish" : "Bearish", text_color=macdLine > signalLine ? color.lime : color.red)
     
     table.cell(dash, 0, 2, "RSI", text_color=color.white)
-    table.cell(dash, 1, 2, str.tostring(rsi, "#.0"))
+    table.cell(dash, 1, 2, str.tostring(rsi, "#.##"), text_color=color.white)
     
     table.cell(dash, 0, 3, "ADX", text_color=color.white)
-    table.cell(dash, 1, 3, str.tostring(adx, "#.0"))
+    table.cell(dash, 1, 3, str.tostring(adx, "#.##"), text_color=color.white)
     
     table.cell(dash, 0, 4, "OBV", text_color=color.white)
     table.cell(dash, 1, 4, obv > obvEma ? "Rising" : "Falling", text_color=obv > obvEma ? color.lime : color.red)
@@ -102,4 +102,4 @@ if bar_index % 5 == 0
     table.cell(dash, 1, 5, last_signal, text_color=last_signal == "BUY" ? color.lime : last_signal == "SELL" ? color.red : color.gray)
     
     table.cell(dash, 0, 6, "Signal Price", text_color=color.white)
-    table.cell(dash, 1, 6, na(last_price) ? "-" : str.tostring(last_price, "#.000"))
+    table.cell(dash, 1, 6, na(last_price) ? "-" : str.tostring(last_price, "#.##"), text_color=color.white)
