@@ -65,7 +65,7 @@ plot(ema200, color=color_ema200, linewidth=3, title="EMA 200 (بعيد المد�
 
 // --- الدليل المفتاحي (Legend) ---
 // ** تم التعديل هنا لنقل الجدول إلى اليمين **
-var table legend = table.new(position.top_right, 2, 11, border_width=1)
+var table legend = table.new(position.bottom_right, 2, 11, border_width=1)
 
 if barstate.islast
     table.cell(legend, 1, 0, "دليل المؤشرات", bgcolor=color.new(color.gray, 50))
