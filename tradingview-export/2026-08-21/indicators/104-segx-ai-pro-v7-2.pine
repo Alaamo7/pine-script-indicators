@@ -28,9 +28,12 @@ isInSession = not useTimeFilter or not na(time(timeframe.period, sessionTime, ti
 
 f_len(x) => math.min(math.max(x, 1), 4999)
 
+// طول شموع الجلسة: على اليومي = 1، وعلى الفريمات الأقل = barsSession
+sessBars = timeframe.isintraday ? nz(barsSession, 1) : 1
+
 ema9   = ta.ema(close, 9)   // سماوي
 ema21  = ta.ema(close, 21)  // أزرق
-ema288 = ta.ema(close, f_len(math.round(288 * barsSession))) // رمادي
+ema288 = ta.ema(close, f_len(math.round(288 * sessBars))) // رمادي
 vwap   = ta.vwap(hlc3)      // أصفر
 
 // --- الحل النهائي لمشكلة السطر 36 ---
