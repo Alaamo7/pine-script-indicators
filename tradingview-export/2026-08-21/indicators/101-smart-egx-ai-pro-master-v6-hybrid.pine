@@ -29,10 +29,13 @@ mobileMode   = input.bool(false, "وضع الموبايل", group=groupVisual)
 //====================================================
 f_len(x) => math.min(math.max(x, 1), 4999)
 
+// طول شموع الجلسة: على اليومي = 1، وعلى الفريمات الأقل = barsSession
+sessBars = timeframe.isintraday ? nz(barsSession, 1) : 1
+
 ema9   = ta.ema(close, fastEMA)
 ema21  = ta.ema(close, midEMA)
-ema144 = ta.ema(close, f_len(math.round(144 * barsSession)))
-ema288 = ta.ema(close, f_len(math.round(288 * barsSession)))
+ema144 = ta.ema(close, f_len(math.round(144 * sessBars)))
+ema288 = ta.ema(close, f_len(math.round(288 * sessBars)))
 vwap   = ta.vwap(hlc3)
 
 // رسم المتوسطات
