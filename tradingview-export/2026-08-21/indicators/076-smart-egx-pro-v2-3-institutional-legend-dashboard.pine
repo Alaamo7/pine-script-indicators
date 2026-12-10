@@ -144,10 +144,10 @@ var table dash = table.new(position.top_right, 3, 9, border_width=1)
 if barstate.islast
 
     table.cell(dash,0,0,"SMART EGX PRO v2.3", bgcolor=color.rgb(15,15,40), text_color=color.white)
-    table.cell(dash,1,0,"")
-    table.cell(dash,2,0,"")
+    table.cell(dash,1,0,"", text_color=color.white)
+    table.cell(dash,2,0,"", text_color=color.white)
 
-    table.cell(dash,0,1,"Structure")
+    table.cell(dash,0,1,"Structure", text_color=color.white)
     table.cell(dash,1,1,
         bosUp ? "BOS UP" :
         bosDown ? "BOS DOWN" :
@@ -156,7 +156,7 @@ if barstate.islast
         text_color=color.white)
     table.cell(dash,2,1,"▲", text_color=bosUp?color.green:bosDown?color.red:color.gray)
 
-    table.cell(dash,0,2,"Liquidity Sweep")
+    table.cell(dash,0,2,"Liquidity Sweep", text_color=color.white)
     table.cell(dash,1,2,
         sweepHigh ? "High Sweep" :
         sweepLow ? "Low Sweep" :
@@ -165,7 +165,7 @@ if barstate.islast
         text_color=color.white)
     table.cell(dash,2,2,"✖", text_color=color.orange)
 
-    table.cell(dash,0,3,"Divergence")
+    table.cell(dash,0,3,"Divergence", text_color=color.white)
     table.cell(dash,1,3,
         bullDiv ? "Bull Div" :
         bearDiv ? "Bear Div" :
@@ -174,30 +174,30 @@ if barstate.islast
         text_color=color.white)
     table.cell(dash,2,3,"●", text_color=bullDiv?color.green:bearDiv?color.red:color.gray)
 
-    table.cell(dash,0,4,"MTF Bias")
+    table.cell(dash,0,4,"MTF Bias", text_color=color.white)
     table.cell(dash,1,4,
         biasBull ? "Bullish" : "Bearish",
         bgcolor=biasBull?color.green:color.red,
         text_color=color.white)
     table.cell(dash,2,4,"■", text_color=biasBull?color.green:color.red)
 
-    table.cell(dash,0,5,"HEAT")
+    table.cell(dash,0,5,"HEAT", text_color=color.white)
     table.cell(dash,1,5,
         str.tostring(heat)+" | "+heatLabel,
         bgcolor=heat>=70?color.red:heat<=30?color.green:color.gray,
         text_color=color.white)
     table.cell(dash,2,5,"⚡", text_color=color.yellow)
 
-    table.cell(dash,0,6,"RSI")
-    table.cell(dash,1,6,str.tostring(int(rsi)))
+    table.cell(dash,0,6,"RSI", text_color=color.white)
+    table.cell(dash,1,6,str.tostring(int(rsi)), text_color=color.white)
     table.cell(dash,2,6,"", bgcolor=color.orange)
 
-    table.cell(dash,0,7,"VWAP")
+    table.cell(dash,0,7,"VWAP", text_color=color.white)
     table.cell(dash,1,7,showVWAP?"Active":"Off",
         bgcolor=showVWAP?color.blue:color.gray,
         text_color=color.white)
     table.cell(dash,2,7,"━", text_color=color.blue)
 
-    table.cell(dash,0,8,"Price")
-    table.cell(dash,1,8,str.tostring(close))
-    table.cell(dash,2,8,"")
+    table.cell(dash,0,8,"Price", text_color=color.white)
+    table.cell(dash,1,8,str.tostring(close), text_color=color.white)
+    table.cell(dash,2,8,"", text_color=color.white)
