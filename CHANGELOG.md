@@ -5,9 +5,9 @@ All notable repository-level changes are documented here. This changelog tracks 
 ## 2026-12-10 — دفعة 6: إعادة اختبار 009 و 010 و 011 و 012
 
 - `009-smart-short-term-investor-pro`: يعمل — متوسطان، مستويات منقّطة، وإشارة SELL واحدة. التقرير صُحّح: الإشارة الظاهرة بيع لا شراء.
-- `010-mid-term-investor-smart-pack-volume-confirmation`: يعمل — المتوسطان 50/200 مرسومان؛ لا لافتات إشارات ولا جدول، وخرجه المرئي هو المتوسطان.
-- `011-ultimate-scalping-strategy-ema-rsi-macd-sr-auto-sl-tp`: يعمل — متوسطات، لافتات BUY/SELL، صناديق دعم/مقاومة، وخطوط SL/TP.
-- `012-long-term-investor-pro-with-buy-sell-arrows`: يعمل — لافتات BUY/SELL بكثافة مع خطي القناة.
+- `010-mid-term-investor-smart-pack-volume-confirmation`: يعمل — المتوسطان 50 (أزرق) و200 (أحمر) مرسومان؛ فيه plotshape لـBUY/SELL ودوائر SL/TP وخط Volume MA، لكن شروطها لم تتحقق على المدى المعروض فلم تُرسم.
+- `011-ultimate-scalping-strategy-ema-rsi-macd-sr-auto-sl-tp`: يعمل — متوسطات، لافتات BUY/SELL، خطوط stepline للدعم/المقاومة، وخطوط SL/TP.
+- `012-long-term-investor-pro-with-buy-sell-arrows`: اللافتات كانت تُرسم على كل شمعة يتحقق فيها الشرط (حالة لا تقاطع) فامتلأ الشارت بها؛ حُوّلت `plotshape` إلى تحوّل الحالة (`not longCondition[1]` / `not shortCondition[1]`). منطق الدخول والخروج لم يتغيّر.
 - كلها أُعيد اختبارها معزولة على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 مع صور وتقارير جديدة.
 
 ## 2026-12-10 — دفعة 5: إعادة اختبار 042 و 073 و 090
