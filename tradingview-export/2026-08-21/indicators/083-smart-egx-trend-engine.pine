@@ -84,7 +84,7 @@ trendScore =
 // DASHBOARD
 //=========================
 
-var table dash = table.new(position.top_right,2,6,border_width=1)
+var table dash = table.new(position.bottom_right,2,6,border_width=1)
 
 if showDashboard and barstate.islast
 
@@ -95,10 +95,10 @@ if showDashboard and barstate.islast
     table.cell(dash,1,1,trendScore)
 
     table.cell(dash,0,2,"RSI")
-    table.cell(dash,1,2,str.tostring(rsi))
+    table.cell(dash,1,2,str.tostring(rsi,"#.##"))
 
     table.cell(dash,0,3,"ADX")
-    table.cell(dash,1,3,str.tostring(adx))
+    table.cell(dash,1,3,str.tostring(adx,"#.##"))
 
     table.cell(dash,0,4,"15m Bias")
     table.cell(dash,1,4,mtf15)

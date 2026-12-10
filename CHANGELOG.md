@@ -2,6 +2,14 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 4: إعادة اختبار مجلدات بلا مخرج — 083
+
+- `083-smart-egx-trend-engine`: الصورة القديمة كانت بلا أي مخرج رغم أن السكربت يترجم ويعمل. أُعيد الاختبار: المتوسطات الخمسة و VWAP ولوحة الاتجاه كلها تُرسم.
+- سبب اختفاء اللوحة: كانت في `top_right` وهو نفس ركن لوحة مؤشر آخر في تخطيط الرسم المحفوظ؛ نُقلت إلى `bottom_right`.
+- صيغت أرقام RSI و ADX بـ `str.tostring(x, "#.##")` بدل العشرات الطويلة.
+- أُزيل مؤشر SMART EGX PRO v2.2 من الشارت قبل التصوير، واللقطة الآن تحتوي مخرج السكربت وحده.
+- لا تغيير في منطق الحساب أو شروط الرسم.
+
 ## 2026-12-10 — دفعة 3: إصلاح لوحة 112 لتتبع آخر إشارة
 
 - إصلاح `112-supertrend-egx-pro`: اللوحة كانت تحسب «نقاط الشراء/البيع» و«القرار الحالي» من الشمعة الأخيرة فقط، فتعرض «نقاط البيع 0/5» بينما علامة SELL حمراء مرسومة على شارت سابق.
