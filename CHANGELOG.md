@@ -2,6 +2,14 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 34: 080 لافتات صغيرة مقروءة + أرقام داشبورد مضبوطة
+
+- `080-expert-egx-analyst-pro-v3`: الستة `label.new` (Liquidity High/Low، Bull OB، Bear OB، Sweep×2) بقى فيهم `size=size.tiny` فالنص مابقاش يتقص ومابقوش يغطوا بعض.
+- `max_labels_count=500` في سطر الـ`indicator()` بدل السقف الافتراضي 50.
+- أرقام الداشبورد بقت بصيغة: RSI وADX `#.##`، السعر `#.###`، الفوليوم `#` — بدل 44.2019747904.
+- العنوان اترفع من `v3` إلى `v3.1` وظهر في اللجند على الشارت في الصورة.
+- لا تغيير في شروط البايفوت ولا البلوكات ولا السويب ولا الـMTF.
+
 ## 2026-12-10 — دفعة 33: 077 لجند نضيف + بانل أصغر وشفاف
 
 - `077-expert-egx-analyst-pro-v1-4`: اتضاف `title=` للخمسة `plot()` (EMA9/EMA21/EMA200/RESIST/SUPPORT)، والـ`plotshape` بتاع إشارات الشراء والبيع بقى ليه `title="BUY"`/`"SELL"` و`display=display.pane` — القيمتين `0.000 0.000` اللي كانوا بيظهروا في اللجند من غير اسم اختفوا، والمثلثات لسه مرسومة على الشارت.
