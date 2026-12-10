@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 40: 065 خطوط على الشارت وجدول كامل من غير قص
+
+- `065-smart-market-dashboard-pro`: السكربت كان بيرسم جدول بس من غير أي خط — اتضافت 7 رسمات (`EMA 8`، `EMA 21`، `SMA 50`، `EMA 200`، `VWAP`، `BB Upper`، `BB Lower`) بأسماء صريحة عشان اللجند يبقى مفهوم.
+- الجدول كان مقصوص عند الحرف بحجم الخط الافتراضي — كل خلية بقت `text_size=size.small` مع `text_color=color.white` صريح، والجدول خد `bgcolor` أسود شفاف 20 و`frame_color` رمادي.
+- العنوان بقى `Smart Market Dashboard Pro v1.1` (ماكانش فيه رقم إصدار)، والرقم ظاهر في اللجند في الصورة.
+- حسابات المؤشرات وحالات الصفوف ما اتغيّرتش.
+
 ## 2026-12-10 — دفعة 39: 075 داشبورد جدول فوق يمين بدل لافتة على الشموع
 
 - `075-smart-market-scanner-v2-1`: الداشبورد كان `label` مربوط بآخر شمعة عند `high` فكان بيغطي آخر الشموع — اتحوّل لجدول `position.top_right` 4 صفوف وعمود، `size.tiny`، محاذاة شمال، خلفية سوداء شفافة 20 وإطار رمادي.
