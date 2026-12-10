@@ -2,6 +2,12 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 49: 040 لون SMA 100 بقى باين على الأسود
+
+- `040-investor-pro-mobile`: `SMA 100` كان بلون `color.navy` — كحلي غامق على خلفية سوداء، فكان بيبان كأنه مش موجود والمراجعة حسبت إن خط من الإعدادات مش ظاهر. اللون بقى `color.aqua`، ونص الجدول بقى «SMA 100 : سماوي» بنفس اللون.
+- العنوان بقى `Investor Pro - Mobile + دليل مفتاحي v1.1`، والرقم ظاهر في اللجند في الصورة.
+- أطوال المتوسطات (100/200) و`linewidth` وبناء الجدول وشرط رسمه ما اتغيّروش. الملف لسه على Pine v5 زي الأصل.
+
 ## 2026-12-10 — دفعة 48: 017 أشرطة الحجم مابقتش تغطي الشارت
 
 - `017-volume-master-analyzer`: المؤشر `overlay=true` وكان بيرسم `plot(volume, style=plot.style_columns)` و`plot(vol_ma)` و`plot(obv)` على مقياس السعر، فارتفاع الأعمدة بقى بكامل ارتفاع الشارت وغطّى الشموع. الأعمدة اتحولت لـ`bgcolor` بشفافية 90 (أخضر/أحمر لما الحجم فوق المتوسط، ومفيش تظليل تحته)، ومتوسط الحجم وOBV وOBV MA اتنقلوا لـ`display.data_window`.
