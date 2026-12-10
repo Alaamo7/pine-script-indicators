@@ -2,40 +2,55 @@
 
 - **المعرّف:** 094
 - **النوع:** Indicator
-- **Pine Script:** v5 (`//@version=5`)
+- **Pine Script:** v6
 - **ملف المصدر:** `tradingview-export/2026-08-21/indicators/094-smart-egx-institutional-suite-v8.pine`
 - **الرمز المختبر:** EGX:RMDA
 - **الإطار الزمني:** 1 day
-- **وقت توثيق النتيجة:** 2026-12-10 13:39 بتوقيت القاهرة (UTC+2)
+- **وقت توثيق النتيجة:** 2026-12-10 12:16 UTC
 
 ## النتيجة
 
-✅ يعمل ويُضاف إلى الرسم بدون أخطاء Pine، واللوحة ظاهرة في منتصف يمين الشارت بصفوفها كاملة ونصوصها مقروءة.
+✅ اللوحة تعمل كاملة، وترويسة جدول الدليل صارت مقروءة. 2 أعمدة و12 صفاً سعة، والاثنا عشر معبّأة.
 
-## ما يرسمه السكربت فعلاً (من الكود، مؤكَّد بالصورة)
+## الخطأ الأصلي
 
-- `plot` (سطور 15–18): EMA 9 (سماوي)، EMA 21 (أزرق)، EMA 50 (برتقالي)، EMA 200 (أحمر سميك) — ظاهرة.
-- `label.new`: لافتات BOS و Sweep — ظاهرة على عدة شموع.
-- `table` (سطر 115): اللوحة عمودان × **12 صفاً سعة، 12 معبّأة**: Smart EGX v8 (Institutional)، Market Trend (Bullish)، RSI (45.19)، ADX (13.8)، Score (20/100)، Signal، Legend/Meaning، EMA 9 (Very Short Trend)، EMA 21 (Short Trend)، EMA 50 (Medium Trend)، EMA 200 (Major Market Trend)، FVG/Sweep (Institutional Liquidity Zones) — في `position.middle_right`، ظاهرة بالكامل.
+خليتا ترويسة الدليل كانتا:
 
-## التعديل المنفَّذ (عرض فقط)
+```
+table.cell(dash, 0, 6, "Legend", bgcolor=color.gray)
+table.cell(dash, 1, 6, "Meaning", bgcolor=color.gray)
+```
 
-- 5 خلايا كانت بلا `text_color` فكانت تُرسم بالنص الأسود الافتراضي على خلفية غامقة؛ أُضيف `text_color=color.white` لها.
+أي `bgcolor=color.gray` بلا `text_color`، فيُرسم النص باللون الافتراضي (أسود) على رمادي — نص غير مقروء يفصل بين القسم العلوي وقسم الدليل.
 
-الأرقام المحسوبة (RSI و ADX) منسّقة أصلاً في الملف بـ`str.tostring(x, "#.##")` — لم تُلمس.
+## التغيير في الكود
 
-لا تغيير في أي حساب أو شرط أو إشارة.
+- السطر 147: `table.cell(dash, 0, 6, "Legend", bgcolor=color.rgb(45,45,45), text_color=color.white)`.
+- السطر 148: `table.cell(dash, 1, 6, "Meaning", bgcolor=color.rgb(45,45,45), text_color=color.white)`.
+- لم يُمسّ أي صف بيانات ولا أي لون آخر ولا أي حساب.
+
+## ما تُظهره صورة اليوم
+
+اللوحة في وسط يمين الشارت (`table.new(position.middle_right, 2, 12)`) — 12 صفاً:
+
+- الترويسة: Smart EGX v8 | Institutional (أسود/أبيض).
+- Market Trend ← Bullish 🔼.
+- RSI ← 43.72 (بنفسجي).
+- ADX ← 13.8 (برتقالي).
+- Score ← 20/100 (خلفية حمراء).
+- Signal ← انتظر (أحمر).
+- ترويسة الدليل: Legend | Meaning (رمادي غامق/أبيض — صارت مقروءة).
+- EMA 9 ← Very Short Trend، EMA 21 ← Short Trend، EMA 50 ← Medium Trend، EMA 200 ← Major Market Trend، FVG / Sweep ← Institutional Liquidity Zones.
+
+وعلى الشارت: المتوسطات الأربعة، لافتات BOS علوية وسفلية، ولافتات Bull Div / Bear Div.
 
 ## منهجية الاختبار
 
-1. لُصق السكربت في Pine Editor وأُضيف إلى رسم EGX:RMDA على الإطار الزمني الموضّح أعلاه بدون أي خطأ في الترجمة.
-2. أُغلقت لوحة Pine Editor ووُسِّع الشارت، ثم التُقطت الصورة وفُحصت اللوحة بتكبير وعدّ الصفوف من الصورة.
+1. أُزيل المؤشر السابق من الشارت قبل الاختبار، فبقي مؤشر واحد فقط.
+2. فُتح السكربت في Pine Editor ونُقر «Add to chart»، بلا أخطاء ترجمة.
+3. أُغلق Pine Editor ونُقر على مساحة فارغة ثم التُقطت الصورة.
+4. فُحصت الصورة مكبّرة (٣×) قبل كتابة أي رقم أو وصف في هذا التقرير.
 
 ## الصور
 
 ![TradingView chart](tradingview-chart.png)
-
-## ملاحظات
-
-- النتيجة توثّق حالة السكربت وإعداداته وبيانات TradingView وقت الاختبار، وليست ضماناً للأداء المستقبلي.
-- نتائج الاستراتيجية التاريخية لا تشمل بالضرورة الانزلاق السعري أو السيولة الفعلية أو كل تكاليف التنفيذ.

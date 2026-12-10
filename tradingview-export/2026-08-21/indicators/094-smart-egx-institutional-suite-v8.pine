@@ -144,8 +144,8 @@ if barstate.islast and showDash
     // =========================
     // Legend Section
     // =========================
-    table.cell(dash, 0, 6, "Legend", bgcolor=color.gray)
-    table.cell(dash, 1, 6, "Meaning", bgcolor=color.gray)
+    table.cell(dash, 0, 6, "Legend", bgcolor=color.rgb(45,45,45), text_color=color.white)
+    table.cell(dash, 1, 6, "Meaning", bgcolor=color.rgb(45,45,45), text_color=color.white)
 
     table.cell(dash, 0, 7, "EMA 9", text_color=color.aqua)
     table.cell(dash, 1, 7, "Very Short Trend", text_color=color.white)
