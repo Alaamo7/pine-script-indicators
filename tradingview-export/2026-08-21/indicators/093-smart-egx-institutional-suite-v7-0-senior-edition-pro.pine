@@ -133,23 +133,23 @@ if barstate.islast and showDash
      score >= 50 ? color.yellow :
      color.red
 
-    table.cell(board,0,0,"Smart EGX")
-    table.cell(board,1,0,"Institutional")
+    table.cell(board,0,0,"Smart EGX", text_color=color.white)
+    table.cell(board,1,0,"Institutional", text_color=color.white)
 
-    table.cell(board,0,1,"Structure")
-    table.cell(board,1,1,bullishStructure?"Bullish":"Bearish")
+    table.cell(board,0,1,"Structure", text_color=color.white)
+    table.cell(board,1,1,bullishStructure?"Bullish":"Bearish", text_color=color.white)
 
-    table.cell(board,0,2,"RSI")
-    table.cell(board,1,2,str.tostring(rsiVal,"#.##"))
+    table.cell(board,0,2,"RSI", text_color=color.white)
+    table.cell(board,1,2,str.tostring(rsiVal,"#.##"), text_color=color.white)
 
-    table.cell(board,0,3,"ADX")
-    table.cell(board,1,3,str.tostring(adxVal,"#.##"))
+    table.cell(board,0,3,"ADX", text_color=color.white)
+    table.cell(board,1,3,str.tostring(adxVal,"#.##"), text_color=color.white)
 
-    table.cell(board,0,4,"Score")
-    table.cell(board,1,4,str.tostring(score),bgcolor=scoreColor)
+    table.cell(board,0,4,"Score", text_color=color.white)
+    table.cell(board,1,4,str.tostring(score, "#.##"),bgcolor=scoreColor, text_color=color.white)
 
-    table.cell(board,0,5,"Volume Spike")
-    table.cell(board,1,5,volumeSpike?"Yes":"No")
+    table.cell(board,0,5,"Volume Spike", text_color=color.white)
+    table.cell(board,1,5,volumeSpike?"Yes":"No", text_color=color.white)
 
 //====================================================
 // 8) ALERTS
