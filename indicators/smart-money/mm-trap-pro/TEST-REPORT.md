@@ -17,6 +17,7 @@ Method: TradingView, EGX:COMI, daily, default inputs, the script alone on the ch
   - Oct 2025 - Dec 2026: SELL TRAP = 2, BUY TRAP = 2.
   - Whole loaded history (2022 - Dec 2026): SELL TRAP = 57, BUY TRAP = 56.
 - Labels no longer overlap: each trap label sits clear of the bar and of its neighbour.
+- Why the chart shows fewer labels than 57/56: those two numbers are the raw count of bars where the trap condition is true. The script declares `max_labels_count=100` and the history holds 113 signals (57 + 56), so TradingView drops the 13 oldest labels, and on a zoomed-out chart many of the remaining labels sit on top of each other. The number in the table is the signal count, not the number of labels you can count by eye.
 
 ![v1.1 full period](TEST-02-fixed-compiles.png)
 
