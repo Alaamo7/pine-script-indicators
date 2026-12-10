@@ -9,7 +9,7 @@ color color_rsi_line = color.new(color.purple, 0)
 // --- دالة مساعدة لإنشاء خانة في الدليل المفتاحي ---
 f_add_legend_entry(table_id, row, indicator_name, indicator_color) =>
     table.cell(table_id, 0, row, text="■", text_color=indicator_color, text_size=size.small)
-    table.cell(table_id, 1, row, text=indicator_name, text_size=size.small)
+    table.cell(table_id, 1, row, text=indicator_name, text_color=color.white, text_size=size.small)
 
 // --- MACD (للمستثمر قصير المدى) ---
 [macdLine, signalLine, histLine] = ta.macd(close, 12, 26, 9)
@@ -28,9 +28,9 @@ plot(rsi, "RSI", color=color_rsi_line)
 
 // --- الدليل المفتاحي (Legend) ---
 // ** تم التعديل هنا لنقل الجدول إلى اليمين **
-var table legend = table.new(position.top_right, 2, 3, border_width=1)
+var table legend = table.new(position.middle_left, 2, 3, border_width=1)
 
 if barstate.islast
-    table.cell(legend, 1, 0, "دليل المؤشرات", bgcolor=color.new(color.gray, 50))
+    table.cell(legend, 1, 0, "دليل المؤشرات", text_color=color.white, bgcolor=color.new(color.gray, 50))
     f_add_legend_entry(legend, 1, "MACD / Signal", color_macd_line)
     f_add_legend_entry(legend, 2, "RSI", color_rsi_line)

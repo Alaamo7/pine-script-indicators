@@ -15,7 +15,7 @@ color color_hist_down = color.new(color.red, 60)
 // --- دالة مساعدة للدليل ---
 f_add_legend_entry(table_id, row, indicator_name, indicator_color) =>
     table.cell(table_id, 0, row, text="■", text_color=indicator_color, text_size=size.small)
-    table.cell(table_id, 1, row, text=indicator_name, text_size=size.small)
+    table.cell(table_id, 1, row, text=indicator_name, text_color=color.white, text_size=size.small)
 
 // --- MACD ---
 [macdLine, signalLine, histLine] = ta.macd(close, 12, 26, 9)
@@ -33,9 +33,9 @@ rsi_oversold = hline(30, "Oversold", color.green)
 fill(rsi_overbought, rsi_oversold, color=color.new(color.purple, 90))
 
 // --- الدليل المفتاحي ---
-var table legend = table.new(position.top_right, 2, 4, border_width=1)
+var table legend = table.new(position.middle_left, 2, 4, border_width=1)
 if barstate.islast
-    table.cell(legend, 1, 0, "دليل مؤشرات الزخم", bgcolor=color.new(color.gray, 80))
+    table.cell(legend, 1, 0, "دليل مؤشرات الزخم", text_color=color.white, bgcolor=color.new(color.gray, 80))
     f_add_legend_entry(legend, 1, "خط الماكد", color_macd_line)
     f_add_legend_entry(legend, 2, "خط الإشارة", color_signal_line)
     f_add_legend_entry(legend, 3, "مؤشر القوة النسبية", color_rsi_line)
