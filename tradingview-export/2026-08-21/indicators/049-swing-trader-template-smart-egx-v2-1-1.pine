@@ -1,5 +1,5 @@
 //@version=6
-indicator("Swing Trader Template - Smart EGX v2.1", overlay=true, max_lines_count=500, max_labels_count=500)
+indicator("Swing Trader Template - Smart EGX v2.1.1", overlay=true, max_lines_count=500, max_labels_count=500)
 
 // === إعدادات الظهور ===
 showRSI     = input.bool(true, title="📈 إظهار RSI")
@@ -54,12 +54,31 @@ plotshape(buySignal, title="إشارة شراء", location=location.belowbar, co
 // === تنبيه للإشارة ===
 alertcondition(buySignal, title="تنبيه إشارة شراء", message="📢 إشارة شراء على الشارت - تقاطع EMA مع RSI")
 
-// === الدليل المفتاحي على الشارت ===
-string legendText = "🔸 دليل الألوان:\n🟠 EMA 9\n🔵 EMA 21\n⚪ SMA 50\n⚫ SMA 200\n🟣 RSI\n🔴 مقاومة\n🟢 دعم\n🟩 خلفية خضراء: اتجاه صاعد\n🟥 خلفية حمراء: اتجاه هابط\n🟨 خلفية صفراء: اتجاه عرضي\n📍 BUY: إشارة شراء"
-var label legendLabel = na
+// === الدليل المفتاحي على الشارت (جدول) ===
+var table legendTbl = table.new(position.top_right, 2, 12, frame_color=color.gray, border_width=1, bgcolor=color.new(color.black, 15))
+
 if barstate.islast
-    if na(legendLabel)
-        legendLabel := label.new(x=bar_index, y=high, text=legendText, style=label.style_label_left, textcolor=color.white, size=size.small, color=color.gray)
-    else
-        label.set_xy(legendLabel, bar_index, high)
-        label.set_text(legendLabel, legendText)
+    table.cell(legendTbl, 0, 0, "الرمز", bgcolor=color.silver, text_color=color.black, text_size=size.small)
+    table.cell(legendTbl, 1, 0, "المعنى", bgcolor=color.silver, text_color=color.black, text_size=size.small)
+    table.cell(legendTbl, 0, 1, "EMA 9", text_color=color.orange, text_size=size.small)
+    table.cell(legendTbl, 1, 1, "برتقالي - اتجاه سريع", text_color=color.white, text_size=size.small)
+    table.cell(legendTbl, 0, 2, "EMA 21", text_color=color.blue, text_size=size.small)
+    table.cell(legendTbl, 1, 2, "أزرق - اتجاه قصير", text_color=color.white, text_size=size.small)
+    table.cell(legendTbl, 0, 3, "SMA 50", text_color=color.white, text_size=size.small)
+    table.cell(legendTbl, 1, 3, "أبيض - متوسط", text_color=color.white, text_size=size.small)
+    table.cell(legendTbl, 0, 4, "SMA 200", text_color=color.gray, text_size=size.small)
+    table.cell(legendTbl, 1, 4, "أسود - اتجاه رئيسي", text_color=color.white, text_size=size.small)
+    table.cell(legendTbl, 0, 5, "RSI", text_color=color.purple, text_size=size.small)
+    table.cell(legendTbl, 1, 5, "بنفسجي - الزخم", text_color=color.white, text_size=size.small)
+    table.cell(legendTbl, 0, 6, "مقاومة", text_color=color.red, text_size=size.small)
+    table.cell(legendTbl, 1, 6, "خط مقاومة", text_color=color.white, text_size=size.small)
+    table.cell(legendTbl, 0, 7, "دعم", text_color=color.green, text_size=size.small)
+    table.cell(legendTbl, 1, 7, "خط دعم", text_color=color.white, text_size=size.small)
+    table.cell(legendTbl, 0, 8, "خلفية خضراء", text_color=color.green, text_size=size.small)
+    table.cell(legendTbl, 1, 8, "اتجاه صاعد", text_color=color.white, text_size=size.small)
+    table.cell(legendTbl, 0, 9, "خلفية حمراء", text_color=color.red, text_size=size.small)
+    table.cell(legendTbl, 1, 9, "اتجاه هابط", text_color=color.white, text_size=size.small)
+    table.cell(legendTbl, 0, 10, "خلفية برتقالية", text_color=color.orange, text_size=size.small)
+    table.cell(legendTbl, 1, 10, "اتجاه عرضي", text_color=color.white, text_size=size.small)
+    table.cell(legendTbl, 0, 11, "BUY", text_color=color.green, text_size=size.small)
+    table.cell(legendTbl, 1, 11, "إشارة شراء", text_color=color.white, text_size=size.small)
