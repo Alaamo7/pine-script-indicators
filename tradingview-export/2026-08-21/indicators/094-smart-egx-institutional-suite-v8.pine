@@ -148,19 +148,19 @@ if barstate.islast and showDash
     table.cell(dash, 1, 6, "Meaning", bgcolor=color.gray)
 
     table.cell(dash, 0, 7, "EMA 9", text_color=color.aqua)
-    table.cell(dash, 1, 7, "Very Short Trend")
+    table.cell(dash, 1, 7, "Very Short Trend", text_color=color.white)
 
     table.cell(dash, 0, 8, "EMA 21", text_color=color.blue)
-    table.cell(dash, 1, 8, "Short Trend")
+    table.cell(dash, 1, 8, "Short Trend", text_color=color.white)
 
     table.cell(dash, 0, 9, "EMA 50", text_color=color.orange)
-    table.cell(dash, 1, 9, "Medium Trend")
+    table.cell(dash, 1, 9, "Medium Trend", text_color=color.white)
 
     table.cell(dash, 0, 10, "EMA 200", text_color=color.red)
-    table.cell(dash, 1, 10, "Major Market Trend")
+    table.cell(dash, 1, 10, "Major Market Trend", text_color=color.white)
 
     table.cell(dash, 0, 11, "FVG / Sweep", text_color=color.yellow)
-    table.cell(dash, 1, 11, "Institutional Liquidity Zones")
+    table.cell(dash, 1, 11, "Institutional Liquidity Zones", text_color=color.white)
 
 // ==========================================
 // 8. Alerts
