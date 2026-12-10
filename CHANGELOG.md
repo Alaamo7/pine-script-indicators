@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 47: 016 محور الحجم بأرقام مختصرة وليبلات مش متقاطعة
+
+- `016-volume-analyst-pro`: محور القيم كان بيعرض الأرقام كاملة (`40,000,000.00`)، فليبل آخر حجم وليبل المتوسط قعدوا فوق أرقام المحور وغطّوا عليها. اتضاف `format=format.volume` فالمحور والليبلات بقوا `100 M` / `2.82 M` / `1.07 M` واتفصلوا في مساحة فاضية.
+- `plotshape` بتوع الشراء والبيع خدوا `display=display.pane` وعناوين قصيرة (`شراء` / `بيع`)، فمفيش `0.000` في اللجند.
+- العنوان بقى `Volume Analyst Pro v1.1`، والرقم ظاهر في اللجند في الصورة.
+- حساب المتوسط وشرط التلوين وشروط الإشارة ما اتغيّروش.
+
 ## 2026-12-10 — دفعة 46: 085 ليبلات سعر على خطوط السيولة
 
 - `085-smart-egx-order-flow-zones`: خطوط الدعم/المقاومة كانت `line.new` بس من غير أي `label.new` في السكربت كله، فمفيش طريقة تعرف مستوى الخط من الشارت. بقى كل خط عليه ليبل عند نهايته بسعره: `R <price>` للقمم و`S <price>` للقيعان بـ`format.mintick`، حجم `tiny` ومحاذاة `label_left` وخلفية شفافة 85 بلون الخط.
