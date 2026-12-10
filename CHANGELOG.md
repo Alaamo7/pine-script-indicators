@@ -2,6 +2,14 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — مراجعة أدلة الاختبار وإصلاح التناقضات (دفعة 1)
+
+- مراجعة 133 صورة اختبار مقابل نصوص تقاريرها: 50 مجلدًا من 120 داخل `tradingview-export/2026-08-21` لا يرسم أي مخرج على الشارت رغم ذكر «تم العرض بنجاح» في التقرير.
+- إصلاح `120-ultimate-egx-institutional-engine`: لوحة فخاخ السيولة كانت تقرأ حالة الشمعة الأخيرة فقط؛ أصبحت تعرض آخر فخ فعلي مع عمره بالشموع وتضيف تحذيرًا عند تعارض الفخ الأخير مع الاتجاه.
+- إصلاح `098-script` (MM Trap Pro): صف `Signal` كان يكتب `No Trap` بينما علامة فخ مرسومة على الشارت؛ أصبح يعرض آخر فخ فعلي وعمره.
+- إعادة اختبار السكربتين معزولين على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10، واستبدال الصورة وتقرير الاختبار بدليل جديد من نفس الجلسة.
+- لا تغيير في منطق اكتشاف الإشارات أو شروط الرسم في أي من السكربتين.
+
 ## 2026-08-24 — Full 120/120 validation integration
 
 - Integrated the five repaired Pine scripts and their isolated TradingView evidence onto the latest `main` baseline.

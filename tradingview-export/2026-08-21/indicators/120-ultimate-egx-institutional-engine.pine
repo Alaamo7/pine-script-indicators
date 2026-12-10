@@ -42,6 +42,18 @@ bearishTrap = high > high[1] and close < close[1] and highVol
 // الفخ الشرائي: يضرب قاع سابق ويفشل ويكمل صعود مع فوليوم عالي
 bullishTrap = low < low[1] and close > close[1] and highVol 
 
+// تتبّع آخر فخ حتى تبقى اللوحة متوافقة مع العلامات المرسومة على الشارت
+var string lastTrapKind = "لا يوجد"
+var int    lastTrapBar  = na
+if bearishTrap
+    lastTrapKind := "فخ بيعي"
+    lastTrapBar  := bar_index
+if bullishTrap
+    lastTrapKind := "فخ شرائي"
+    lastTrapBar  := bar_index
+int trapAge = bar_index - nz(lastTrapBar, bar_index)
+bool hasTrap = not na(lastTrapBar)
+
 // ============ 4. SCORE SYSTEM ============
 int score = 0
 score += (close > emaSlow) ? 1 : 0
@@ -94,5 +106,10 @@ if showDash and barstate.islast
 
     // --- الصف 5: السيولة ---
     table.cell(dash, 0, 5, "فخاخ السيولة", text_color=color.white)
-    table.cell(dash, 1, 5, bullishTrap ? "فخ شرائي" : bearishTrap ? "فخ بيعي" : "طبيعي", text_color=bullishTrap ? color.lime : bearishTrap ? color.red : color.gray)
-    table.cell(dash, 2, 5, "🟢 فخ شراء | 🔴 فخ بيع", text_color=color.white)
+    string trapTxt = hasTrap ? lastTrapKind + " (قبل " + str.tostring(trapAge) + " شمعة)" : "لا يوجد"
+    color  trapCol = not hasTrap ? color.gray : lastTrapKind == "فخ بيعي" ? color.red : color.lime
+    table.cell(dash, 1, 5, trapTxt, text_color=trapCol)
+    // تحذير التعارض: الفخ الأخير ضد اتجاه اللوحة
+    bool   conflict = hasTrap and ((lastTrapKind == "فخ بيعي" and score >= 4) or (lastTrapKind == "فخ شرائي" and score <= 1))
+    string trapNote = not hasTrap ? "🟢 فخ شراء | 🔴 فخ بيع" : conflict ? "⚠️ تعارض: الفخ الأخير ضد الاتجاه" : "متوافق مع الاتجاه"
+    table.cell(dash, 2, 5, trapNote, text_color=conflict ? color.orange : color.white)

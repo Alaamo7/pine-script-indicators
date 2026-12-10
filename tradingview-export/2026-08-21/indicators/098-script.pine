@@ -126,15 +126,27 @@ plotshape(
 //====================================================
 // 7) Status Logic
 //====================================================
+// تتبّع آخر فخ فعلي حتى لا تكتب اللوحة "No Trap" بينما علامة فخ مرسومة على الشارت
+var string lastTrap    = "No Trap"
+var int    lastTrapBar = na
+if bearishTrap
+    lastTrap    := "Bearish Trap"
+    lastTrapBar := bar_index
+if bullishTrap
+    lastTrap    := "Bullish Trap"
+    lastTrapBar := bar_index
+
+bool hasTrap = not na(lastTrapBar)
+int  trapAge = bar_index - nz(lastTrapBar, bar_index)
+
 signalText =
-     bearishTrap ? "Bearish Trap" :
-     bullishTrap ? "Bullish Trap" :
+     hasTrap ? lastTrap + " (" + str.tostring(trapAge) + " bars)" :
      "No Trap"
 
 signalColor =
-     bearishTrap ? bearCol :
-     bullishTrap ? bullCol :
-     color.gray
+     not hasTrap ? color.gray :
+     lastTrap == "Bearish Trap" ? bearCol :
+     bullCol
 
 volState =
      highVolume ? "High Vol" : "Normal Vol"
