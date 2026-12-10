@@ -31,7 +31,7 @@ plot(show_tp_levels and buySignal ? tp1 : na, style=plot.style_cross, color=colo
 plot(show_tp_levels and buySignal ? tp2 : na, style=plot.style_cross, color=color.lime, title="TP2")
 
 // ========== جدول الاتجاهات ==========
-var table trendTable = table.new(position.top_right, 1, 6, border_width=1)
+var table trendTable = table.new(position.bottom_right, 1, 6, border_width=1)
 trend = ema > ema[1] ? "Bullish" : "Bearish"
 momo = momentum > 0 ? "Bullish" : "Bearish"
 vol = volatility > ta.sma(volatility, 10) ? "High" : "Low"
