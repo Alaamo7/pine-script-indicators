@@ -1,5 +1,5 @@
 //@version=6
-indicator("Smart EGX Scalping Pro | Full Dashboard Drawn", overlay=true, max_lines_count=70, max_labels_count=60)
+indicator("Smart EGX Scalping Pro | Full Dashboard Drawn v1.1", overlay=true, max_lines_count=70, max_labels_count=60)
 
 // ==== إعدادات التحكم ====
 showTable      = input(true, "إظهار الجدول (Dashboard)")

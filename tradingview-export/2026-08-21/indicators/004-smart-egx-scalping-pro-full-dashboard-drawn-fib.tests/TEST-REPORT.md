@@ -6,6 +6,8 @@
 - **ملف المصدر:** `tradingview-export/2026-08-21/indicators/004-smart-egx-scalping-pro-full-dashboard-drawn-fib.pine`
 - **الرمز المختبر:** EGX:RMDA
 - **الإطار الزمني:** 1 day
+- **الإصدار القديم:** Smart EGX Scalping Pro | Full Dashboard Drawn
+- **الإصدار الجديد:** Smart EGX Scalping Pro | Full Dashboard Drawn v1.1
 - **وقت توثيق النتيجة:** 2026-12-10 12:59:09 UTC
 
 ## النتيجة
@@ -19,6 +21,7 @@
 
 ## التغيير الفعلي
 
+- **الإصدار:** عنوان الـ`indicator()` بقى `Smart EGX Scalping Pro | Full Dashboard Drawn v1.1` — أول رقم إصدار على العنوان، وظهر في اللجند على الشارت في الصورة.
 - سطر 8 (جديد): `fsSize = fontSize <= 11 ? size.small : fontSize <= 14 ? size.normal : size.large` — مع الافتراضي 11 النتيجة `size.small`.
 - 94 خلية: `text_size=fontSize` ← `text_size=fsSize`. صفر خلية باقية على `fontSize`.
 - 13 خلية مفتاح جديدة في العمود 2 (الصفوف 1–13):

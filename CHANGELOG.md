@@ -2,6 +2,11 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 24: 004 برقم إصدار
+
+- `004-smart-egx-scalping-pro-full-dashboard-drawn-fib`: عنوان الـ`indicator()` بقى `... Full Dashboard Drawn v1.1`، وظاهر في اللجند على الشارت في الصورة الجديدة.
+- الداشبورد والفيبوناتشي متغيّروش: نفس الجدول ونفس عمود الحالة/المفتاح الملوّن ونفس خطوط الفيب.
+
 ## 2026-12-10 — دفعة 23: 003 برقم إصدار
 
 - `003-smart-egx-scalping-pro-ichimoku-bb-dashboard`: عنوان الـ`indicator()` بقى `... Ichimoku & BB Dashboard v1.1` (مفيش رقم إصدار قبل كده)، وظاهر في اللجند على الشارت في الصورة الجديدة.
