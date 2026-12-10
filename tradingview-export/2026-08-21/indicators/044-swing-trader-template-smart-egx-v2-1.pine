@@ -15,20 +15,20 @@ sma200  = ta.sma(close, 200)
 plot(ema9, color=color.orange, linewidth=1, title="EMA 9")
 plot(ema21, color=color.blue, linewidth=1, title="EMA 21")
 plot(sma50, color=color.gray, linewidth=1, title="SMA 50")
-plot(sma200, color=color.black, linewidth=1, title="SMA 200")
+plot(sma200, color=color.white, linewidth=1, title="SMA 200")
 
 // === مؤشر RSI ===
 rsi = ta.rsi(close, 14)
 rsiOverbought = 70
 rsiOversold = 30
 
-hline(rsiOverbought, "RSI Overbought", color=color.red)
-hline(50, "RSI Mid", color=color.gray)
-hline(rsiOversold, "RSI Oversold", color=color.green)
-plot(showRSI ? rsi : na, title="RSI", color=color.purple, linewidth=2, display=display.pane)
+hline(rsiOverbought, "RSI Overbought", color=color.red, display=display.none)
+hline(50, "RSI Mid", color=color.gray, display=display.none)
+hline(rsiOversold, "RSI Oversold", color=color.green, display=display.none)
+plot(showRSI ? rsi : na, title="RSI", color=color.purple, linewidth=2, display=display.data_window)
 
 // === الحجم ===
-plot(showVolume ? volume : na, title="الحجم", color=color.teal, style=plot.style_columns, display=display.pane)
+plot(showVolume ? volume : na, title="الحجم", color=color.teal, style=plot.style_columns, display=display.data_window)
 
 // === دعم ومقاومة يدوي ===
 resistance = input.float(0.0, title="مستوى المقاومة (اختياري)")
@@ -56,7 +56,7 @@ alertcondition(buySignal, title="تنبيه إشارة شراء", message="📢 
 // EMA 9: برتقالي
 // EMA 21: أزرق
 // SMA 50: رمادي
-// SMA 200: أسود
+// SMA 200: أبيض
 // RSI: بنفسجي
 // مقاومة: خط أحمر
 // دعم: خط أخضر
