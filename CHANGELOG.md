@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 46: 085 ليبلات سعر على خطوط السيولة
+
+- `085-smart-egx-order-flow-zones`: خطوط الدعم/المقاومة كانت `line.new` بس من غير أي `label.new` في السكربت كله، فمفيش طريقة تعرف مستوى الخط من الشارت. بقى كل خط عليه ليبل عند نهايته بسعره: `R <price>` للقمم و`S <price>` للقيعان بـ`format.mintick`، حجم `tiny` ومحاذاة `label_left` وخلفية شفافة 85 بلون الخط.
+- `max_labels_count=500` اتضاف للـ`indicator()` — الافتراضي 50 كان هيقطع الليبلات القديمة بصمت.
+- العنوان بقى `Smart EGX Order Flow Zones v1.1`، والرقم ظاهر في اللجند في الصورة.
+- كشف الأوردر بلوكس والـFVG ومستويات البيفوت وطول الخط 30 شمعة ما اتغيّروش.
+
 ## 2026-12-10 — دفعة 45: 078 مضاعف الجلسة بقى حسب الفريم عشان المتوسطات تعرض
 
 - `078-expert-egx-analyst-pro-v1-3`: `barsPerSession = 24` كان بيتضرب في كل طول متوسط بدون شرط على الفريم، فالمتوسطات كانت بفترات 312–6912 شمعة — على الفريم اليومي كانوا `na` تقريبًا والمخرج شبه فاضي والخط البرتقالي شبه شارد عند حرف المحور. بقى `timeframe.isintraday ? 24 : 1`، فالمتوسطات 13/30/72/144/288 على اليومي.
