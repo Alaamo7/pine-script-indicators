@@ -1,5 +1,5 @@
 //@version=6
-indicator("Smart EGX Scalping Pro | Ichimoku & BB Dashboard v1.1", overlay=true, max_lines_count=50, max_labels_count=50)
+indicator("Smart EGX Scalping Pro | Ichimoku & BB Dashboard v1.2", overlay=true, max_lines_count=50, max_labels_count=50)
 
 // ==== إعدادات التحكم ====
 showTable      = input(true, "إظهار الجدول (Dashboard)")
@@ -170,7 +170,7 @@ if barstate.islast and showTable
     table.cell(dash, 0,  7, "BB Upper",text_color=color.orange, text_size=fsSize)
     table.cell(dash, 0,  8, "BB Basis",text_color=color.silver, text_size=fsSize)
     table.cell(dash, 0,  9, "BB Lower",text_color=color.aqua, text_size=fsSize)
-    table.cell(dash, 0, 10, "Tenkan",  text_color=color.navy, text_size=fsSize)
+    table.cell(dash, 0, 10, "Tenkan",  text_color=color.silver, text_size=fsSize)
     table.cell(dash, 0, 11, "Kijun",   text_color=color.fuchsia, text_size=fsSize)
     table.cell(dash, 0, 12, "SenkouA", text_color=color.green, text_size=fsSize)
     table.cell(dash, 0, 13, "SenkouB", text_color=color.red, text_size=fsSize)
@@ -192,7 +192,7 @@ if barstate.islast and showTable
     table.cell(dash, 1,  7, str.tostring(bbUpper, "#.##"), text_color=color.orange, text_size=fsSize)
     table.cell(dash, 1,  8, str.tostring(bbBasis, "#.##"), text_color=color.silver, text_size=fsSize)
     table.cell(dash, 1,  9, str.tostring(bbLower, "#.##"), text_color=color.aqua, text_size=fsSize)
-    table.cell(dash, 1, 10, str.tostring(tenkan, "#.##"), text_color=color.navy, text_size=fsSize)
+    table.cell(dash, 1, 10, str.tostring(tenkan, "#.##"), text_color=color.silver, text_size=fsSize)
     table.cell(dash, 1, 11, str.tostring(kijun, "#.##"), text_color=color.fuchsia, text_size=fsSize)
     table.cell(dash, 1, 12, str.tostring(senkouA, "#.##"), text_color=color.green, text_size=fsSize)
     table.cell(dash, 1, 13, str.tostring(senkouB, "#.##"), text_color=color.red, text_size=fsSize)
@@ -265,7 +265,7 @@ if barstate.islast and showTable
             table.cell(dash, 5, i, str.tostring(volume, "#,###"), text_color=color.silver, text_size=fsSize)
     if showATR
         for i = 1 to 20
-            table.cell(dash, showVolume ? 6 : 5, i, str.tostring(atr, "#.###"), text_color=color.navy, text_size=fsSize)
+            table.cell(dash, showVolume ? 6 : 5, i, str.tostring(atr, "#.###"), text_color=color.silver, text_size=fsSize)
 
 
 // ==== تنبيهات ====
