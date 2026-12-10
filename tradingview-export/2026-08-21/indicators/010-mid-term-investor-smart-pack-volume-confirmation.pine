@@ -29,7 +29,7 @@ vol_multiplier = input.float(1.2, title="Volume Multiplier for Confirmation")
 vol_ma = ta.sma(volume, vol_len)
 vol_confirm = volume > (vol_ma * vol_multiplier)
 
-plot(vol_ma, title="Volume MA", color=color.purple)
+plot(vol_ma, title="Volume MA", color=color.purple, display=display.data_window)
 
 // شروط الدخول والخروج مع تأكيد الفوليوم
 longCondition = ta.crossover(ema50, ema200) and rsi < rsi_ob and vol_confirm
