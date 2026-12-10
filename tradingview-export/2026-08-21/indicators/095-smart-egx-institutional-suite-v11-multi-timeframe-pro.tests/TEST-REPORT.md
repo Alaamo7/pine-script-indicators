@@ -16,8 +16,8 @@
 
 - `plot` (سطور 97–104): ثمانية خطوط — Profile Fast MA (سماوي)، Profile Slow MA (بنفسجي)، EGX EMA 13 (برتقالي)، EMA 30 (أزرق)، EMA 72 (تركوازي)، EMA 144 (فوشيا)، EMA 288 (رمادي سميك)، VWAP (أصفر) — كلها ظاهرة.
 - `label.new` (سطور 239–434): لافتات CHOCH↑/BOS↑ و CHOCH↓/BOS↓ و Bull OB / Bear OB و Stop Hunt High/Low و Bear Trap / Bull Trap و Long Setup / Short Setup — كثيرة وظهرت على الشارت.
-- `table` (سطر 439): لوحة Item/Value/Dashboard (3 أعمدة و12 صفاً) في `position.middle_right` — ظاهرة ومقروءة.
-- `table` (سطر 495): جدول Legend (3 أعمدة) في `position.top_right` — ظاهر ومقروء في هذا الليّاوت.
+- `table` (سطر 439): لوحة Item/Value/Dashboard (3 أعمدة، 12 صفاً سعة (11 معبّأة)) في `position.middle_right` — ظاهرة ومقروءة.
+- `table` (سطر 495): جدول Legend (3 أعمدة و12 صفاً، كل الصفوف معبّأة) في `position.top_right` — ظاهر ومقروء في هذا الليّاوت.
 
 ## التعديل المنفَّذ (عرض فقط)
 
