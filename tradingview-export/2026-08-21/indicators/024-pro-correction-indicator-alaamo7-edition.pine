@@ -29,9 +29,9 @@ plot(show_ema ? ema_val : na, color=color.blue, linewidth=2, title="EMA")
 
 // حساب RSI
 rsi_val = ta.rsi(close, rsi_len)
-hline(show_rsi ? rsi_ovb : na, "RSI Overbought", color=color.red, linestyle=hline.style_dotted)
-hline(show_rsi ? rsi_ovs : na, "RSI Oversold", color=color.green, linestyle=hline.style_dotted)
-plot(show_rsi ? rsi_val : na, color=color.fuchsia, title="RSI", display=display.pane)
+hline(show_rsi ? rsi_ovb : na, "RSI Overbought", color=color.red, linestyle=hline.style_dotted, display=display.none)
+hline(show_rsi ? rsi_ovs : na, "RSI Oversold", color=color.green, linestyle=hline.style_dotted, display=display.none)
+plot(show_rsi ? rsi_val : na, color=color.fuchsia, title="RSI", display=display.data_window)
 
 // سبايك حجم التداول
 avg_vol = ta.sma(volume, 20)
