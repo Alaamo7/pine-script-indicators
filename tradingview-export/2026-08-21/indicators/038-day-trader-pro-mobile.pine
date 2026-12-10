@@ -1,5 +1,5 @@
 //@version=5
-indicator("Day Trader Pro - Mobile + دليل مفتاحي", overlay=true, max_labels_count=500)
+indicator("Day Trader Pro Mobile v1.1", overlay=true, max_labels_count=500)
 
 //===== المؤشرات =====
 ema20 = ta.ema(close, 20)
@@ -11,10 +11,10 @@ bbLower = bbBasis - bbDev
 [macdLine, signalLine, _] = ta.macd(close, 12, 26, 9)
 
 //===== رسم المؤشرات =====
-plot(ema20, color=color.lime, linewidth=2, title="EMA 20")
-plot(ema50, color=color.teal, linewidth=2, title="EMA 50")
-plot(bbUpper, color=color.orange, linewidth=1, title="BB Upper")
-plot(bbLower, color=color.orange, linewidth=1, title="BB Lower")
+plot(ema20, color=color.lime, linewidth=2, title="EMA20")
+plot(ema50, color=color.teal, linewidth=2, title="EMA50")
+plot(bbUpper, color=color.orange, linewidth=1, title="BB+")
+plot(bbLower, color=color.orange, linewidth=1, title="BB-")
 plot(macdLine, color=color.purple, linewidth=1, display=display.none)
 plot(signalLine, color=color.fuchsia, linewidth=1, display=display.none)
 

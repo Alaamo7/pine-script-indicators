@@ -2,6 +2,12 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 50: 038 عنوان وأسماء رسومات أقصر عشان اللجند مايتقطعش
+
+- `038-day-trader-pro-mobile`: عنوان المؤشر كان `Day Trader Pro - Mobile + دليل مفتاحي` وأسماء الرسومات `EMA 20` / `EMA 50` / `BB Upper` / `BB Lower`، فسطر اللجند بقى طويل واتقطع بـ«…» والقيم اتزاحمت مع العنوان. العنوان بقى `Day Trader Pro Mobile v1.1` والأسماء بقت `EMA20` / `EMA50` / `BB+` / `BB-`.
+- العنوان بقى فيه رقم إصدار ظاهر في اللجند في الصورة.
+- المتوسطات وبولنجر وMACD والجدول (نصوصه وألوانه وموضعه) ما اتغيّروش. الملف لسه على Pine v5 زي الأصل.
+
 ## 2026-12-10 — دفعة 49: 040 لون SMA 100 بقى باين على الأسود
 
 - `040-investor-pro-mobile`: `SMA 100` كان بلون `color.navy` — كحلي غامق على خلفية سوداء، فكان بيبان كأنه مش موجود والمراجعة حسبت إن خط من الإعدادات مش ظاهر. اللون بقى `color.aqua`، ونص الجدول بقى «SMA 100 : سماوي» بنفس اللون.
