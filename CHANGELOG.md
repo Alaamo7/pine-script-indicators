@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 38: 074 داشبورد جدول فوق يمين بدل لافتة على الشموع
+
+- `074-smart-market-scanner-v1-0`: الداشبورد كان `label` مربوط بآخر شمعة عند `high` فكان بيغطي آخر الشموع — اتحوّل لجدول `position.top_right` صفين وعمود، `size.tiny`، محاذاة شمال، خلفية رمادية شفافة 20.
+- السعر بقى بصيغة `#.###`، والتلاتة `plotshape` بقى لهم `title=` و`display=display.pane` فالقيمة `0.000` اختفت من اللجند.
+- العنوان اترفع من `v1.0` إلى `v1.1` وظهر في اللجند على الشارت في الصورة.
+- الشروط والـalertcondition ما اتغيّروش.
+
 ## 2026-12-10 — دفعة 37: 102 جدول فوق يمين + إخفاء القيم الصفرية من اللجند
 
 - `102-smart-egx-ai-pro-master-v7-smc-hybrid`: الجدول العربي انتقل من `position.middle_right` لـ`position.top_right` فمابقاش متقاطع مع آخر الشموع، وخلاياه الثمانية بقت `text_size=size.tiny`.

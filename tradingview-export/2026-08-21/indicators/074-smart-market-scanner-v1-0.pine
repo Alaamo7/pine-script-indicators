@@ -1,5 +1,5 @@
 //@version=6
-indicator("Smart Market Scanner v1.0", overlay=true, max_labels_count=500)
+indicator("Smart Market Scanner v1.1", overlay=true, max_labels_count=500)
 
 // ==========================
 // 🔹 1️⃣ Trend Detection
@@ -26,11 +26,11 @@ rightBars = 5
 pivotHigh = ta.pivothigh(high, leftBars, rightBars)
 pivotLow  = ta.pivotlow(low, leftBars, rightBars)
 
-plotshape(pivotHigh, style=shape.triangledown,
-     location=location.abovebar, color=color.red, size=size.tiny)
+plotshape(pivotHigh, title="Pivot High", style=shape.triangledown,
+     location=location.abovebar, color=color.red, size=size.tiny, display=display.pane)
 
-plotshape(pivotLow, style=shape.triangleup,
-     location=location.belowbar, color=color.green, size=size.tiny)
+plotshape(pivotLow, title="Pivot Low", style=shape.triangleup,
+     location=location.belowbar, color=color.green, size=size.tiny, display=display.pane)
 
 // ==========================
 // 🔹 3️⃣ Candlestick Pattern
@@ -43,6 +43,7 @@ bullishEngulfing =
 
 plotshape(bullishEngulfing,
      title="Bullish Engulfing",
+     display=display.pane,
      location=location.belowbar,
      color=color.lime,
      style=shape.labelup,
@@ -70,16 +71,16 @@ alertcondition(longSignal,
 // ==========================
 // 🔹 6️⃣ Dashboard
 // ==========================
-var label dashboard = label.new(bar_index, na, "")
-
 trendText =
      bullTrend ? "Trend: Bullish 📈" :
      bearTrend ? "Trend: Bearish 📉" :
      "Trend: Sideways"
 
-label.set_xy(dashboard, bar_index, high)
-label.set_text(dashboard,
-     trendText + "\nPrice: " + str.tostring(close))
-label.set_style(dashboard, label.style_label_left)
-label.set_color(dashboard, color.gray)
-label.set_textcolor(dashboard, color.white)
+var table dashboard = table.new(position.top_right, 1, 2,
+     bgcolor=color.new(color.gray, 20),
+     border_width=1,
+     frame_color=color.gray)
+
+if barstate.islast
+    table.cell(dashboard, 0, 0, trendText, text_color=color.white, text_size=size.tiny, text_halign=text.align_left)
+    table.cell(dashboard, 0, 1, "Price: " + str.tostring(close, "#.###"), text_color=color.white, text_size=size.tiny, text_halign=text.align_left)
