@@ -1,5 +1,5 @@
 //@version=6
-indicator("Smart EGX Scalping Pro | Ichimoku & BB Dashboard", overlay=true, max_lines_count=50, max_labels_count=50)
+indicator("Smart EGX Scalping Pro | Ichimoku & BB Dashboard v1.1", overlay=true, max_lines_count=50, max_labels_count=50)
 
 // ==== إعدادات التحكم ====
 showTable      = input(true, "إظهار الجدول (Dashboard)")
