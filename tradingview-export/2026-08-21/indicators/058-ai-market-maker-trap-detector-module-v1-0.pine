@@ -33,9 +33,9 @@ bgcolor(bullTrap ? color.new(color.red, 80) : na)
 bgcolor(bearTrap ? color.new(color.lime, 80) : na)
 
 // === DASHBOARD ===
-var table dash = table.new(position.bottom_right, 2, 2, border_width=1)
+var table dash = table.new(position.middle_right, 2, 2, border_width=1)
 
 if bar_index % 5 == 0
-    table.cell(dash, 0, 0, "Trap AI")
+    table.cell(dash, 0, 0, "Trap AI", text_color=color.white)
     trapStatus = bullTrap ? "Bull Trap 🔴" : bearTrap ? "Bear Trap 🟢" : "No Trap"
-    table.cell(dash, 1, 0, trapStatus)
+    table.cell(dash, 1, 0, trapStatus, text_color=color.white)
