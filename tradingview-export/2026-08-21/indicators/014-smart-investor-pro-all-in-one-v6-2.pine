@@ -54,9 +54,9 @@ plot((reset or show_SMA50) ? sma50 : na, color=color.new(color.orange, 0), linew
 
 // MACD
 [macdLine, signalLine, histLine] = ta.macd(src, 12, 26, 9)
-plot((reset or show_MACD) ? macdLine : na, title="MACD Line (قصير المدى)", color=color.green)
-plot((reset or show_MACD) ? signalLine : na, title="Signal Line (قصير المدى)", color=color.red)
-plot((reset or show_MACD) ? histLine : na, title="MACD Histogram", style=plot.style_columns, color=color.gray)
+plot((reset or show_MACD) ? macdLine : na, title="MACD Line (قصير المدى)", color=color.green, display=display.data_window)
+plot((reset or show_MACD) ? signalLine : na, title="Signal Line (قصير المدى)", color=color.red, display=display.data_window)
+plot((reset or show_MACD) ? histLine : na, title="MACD Histogram", style=plot.style_columns, color=color.gray, display=display.data_window)
 
 //--- المستثمر متوسط المدى ---
 ema100 = ta.ema(src, 100)
@@ -84,7 +84,7 @@ rsi = ta.rsi(src, 14)
 rsi_overbought = 70
 rsi_oversold = 30
 rsiColor = rsi > rsi_overbought ? color.red : rsi < rsi_oversold ? color.green : color.gray
-plot((reset or show_RSI) ? rsi : na, "RSI (مضارب)", color=rsiColor)
+plot((reset or show_RSI) ? rsi : na, "RSI (مضارب)", color=rsiColor, display=display.data_window)
 
 // مناطق الطلب والعرض
 lowestLow = ta.lowest(low, 20)
@@ -101,8 +101,8 @@ vol = isHigherTF ? request.security(syminfo.tickerid, higherTF, volume) : volume
 vol_ma = ta.sma(vol, 20)
 vol_spike = vol > vol_ma * 1.5
 vol_weak = vol < vol_ma * 0.5
-plot((show_Volume or reset) ? vol : na, title="حجم التداول", style=plot.style_columns, color=color.new(color.gray, 0))
-plot((show_Volume_MA or reset) ? vol_ma : na, title="متوسط حجم التداول", color=color.orange, linewidth=1)
+plot((show_Volume or reset) ? vol : na, title="حجم التداول", style=plot.style_columns, color=color.new(color.gray, 0), display=display.data_window)
+plot((show_Volume_MA or reset) ? vol_ma : na, title="متوسط حجم التداول", color=color.orange, linewidth=1, display=display.data_window)
 plotshape(show_Volume_Spike and vol_spike ? vol : na, title="حجم مرتفع جدًا", location=location.bottom, color=color.green, style=shape.circle, size=size.tiny)
 plotshape(show_Volume_Spike and vol_weak ? vol : na, title="حجم منخفض جدًا", location=location.bottom, color=color.red, style=shape.xcross, size=size.tiny)
 
