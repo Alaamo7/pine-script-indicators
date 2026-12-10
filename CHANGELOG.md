@@ -2,6 +2,24 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 31: 004 لون ATR مقروء + رقم إصدار أحدث
+
+- `004-smart-egx-scalping-pro-full-dashboard-drawn-fib`: قيم عمود ATR بقت `text_color=color.silver` بدل `color.navy` (الكحلي على الأسود كان رقم شبه مخفي). ترويسة العمود زي ما هي: خلفية فضية ونص أسود.
+- العنوان اترفع من `v1.1` إلى `v1.2` وظهر في اللجند على الشارت في الصورة.
+- لا تغيير في الداشبورد ولا الفيبوناتشي ولا المتوسطات ولا عمود الحالة/المفتاح.
+
+## 2026-12-10 — دفعة 30: 003 لون ATR وTenkan مقروء + رقم إصدار أحدث
+
+- `003-smart-egx-scalping-pro-ichimoku-bb-dashboard`: خلية ATR بقت `color.silver` بدل `color.navy`، وصف Tenkan كمان (اسم الصف وقيمته) كان كحلي وبقى فضي عشان يبقى مقروء ومتسق مع باقي الجدول.
+- خط Tenkan المرسوم على الشارت فضل `color.navy` زي الأصل — التغيير في الجدول بس.
+- العنوان اترفع من `v1.1` إلى `v1.2` وظهر في اللجند على الشارت في الصورة.
+
+## 2026-12-10 — دفعة 29: 002 لون ATR مقروء + رقم إصدار أحدث
+
+- `002-smart-egx-scalping-pro-advanced-dashboard-legend`: خلية ATR بقت `color.silver` بدل `color.navy` عشان الرقم يبان على الخلفية السوداء.
+- العنوان اترفع من `v1.1` إلى `v1.2` وظهر في اللجند على الشارت في الصورة.
+- لا تغيير في أي حساب أو إشارة.
+
 ## 2026-12-10 — دفعة 28: 034 جدول دليل مقروء + إزالة تكرار لافتات MACD
 
 - `034-multi-trader-indicator-with-legend-macd`: الترويسة بقت مدمجة على العمودين (`merge_cells`) بخلفية فضية ونص أسود، والجدول بقى بخلفية سوداء شفافة 15 وإطار رمادي، وأوصاف الدليل بقت أبيض بدل الأسود على أسود، واسم صف النوع اتقصّر لـ«النوع» عشان ميتقصّش.

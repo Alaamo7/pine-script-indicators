@@ -24,7 +24,6 @@
 
 - **الإصدار:** العنوان اترفع من `v1.1` إلى `v1.2`، وظاهر في اللجند على الشارت في الصورة.
 - **لون خلية ATR:** كان `text_color=color.navy` (كحلي غامق على خلفية الشارت السوداء، فالرقم كان شبه مخفي)، وبقى `text_color=color.silver`. الأرقام نفسها وحساب ATR زي ما هم.
-- **الإصدار:** عنوان الـ`indicator()` بقى `Smart EGX Scalping Pro | Advanced Dashboard & Legend v1.1` — أول رقم إصدار يتكتب على العنوان، وظهر في اللجند على الشارت في الصورة.
 - سطر 8 (جديد): `fsSize = fontSize <= 11 ? size.small : fontSize <= 14 ? size.normal : size.large` — بيترجم الرقم لأقرب ثابت حجم صالح.
 - 74 خلية في اللوحة: `text_size=fontSize` ← `text_size=fsSize` (بما فيها خلايا الترويسة الخمس وخلايا عمود الاتجاه).
 - صفر خلية باقية على `text_size=fontSize` (اتأكدت بالعدّ على الملف: 74 مطابقة لـ`fsSize` و0 لـ`fontSize`).
