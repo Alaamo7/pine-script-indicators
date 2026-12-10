@@ -2,6 +2,12 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 32: 005 جدول أصغر + رقم إصدار أحدث
+
+- `005-fibonacci-on-egyptian-emas`: الـ20 خلية في الجدول المفتاحي بقت `text_size=size.tiny` (أصغر حجم في Pine)، فالجـدول بقى صفين رفيعة بدل شريط سميك في أعلى اليمين.
+- العنوان والاختصار اترفعوا من `v1.1` إلى `v1.2` (`Fib EMAs Egypt v1.2` في اللجند).
+- الجدول فضل `top_right` زي العيلة، ومستويات الفيبوناتشي والمتوسطات ما اتغيّرتش.
+
 ## 2026-12-10 — دفعة 31: 004 لون ATR مقروء + رقم إصدار أحدث
 
 - `004-smart-egx-scalping-pro-full-dashboard-drawn-fib`: قيم عمود ATR بقت `text_color=color.silver` بدل `color.navy` (الكحلي على الأسود كان رقم شبه مخفي). ترويسة العمود زي ما هي: خلفية فضية ونص أسود.

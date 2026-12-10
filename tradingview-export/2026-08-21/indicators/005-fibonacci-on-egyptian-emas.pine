@@ -1,5 +1,5 @@
 //@version=6
-indicator("Fibonacci on Egyptian EMAs | فيبوناتشي على المتوسطات المصرية v1.1", overlay=true, shorttitle="Fib EMAs Egypt v1.1")
+indicator("Fibonacci on Egyptian EMAs | فيبوناتشي على المتوسطات المصرية v1.2", overlay=true, shorttitle="Fib EMAs Egypt v1.2")
 
 // ==== إعداد المتوسطات المصرية ====
 ema1_len = input.int(13, title="طول المتوسط الأول EMA1", minval=2)
@@ -57,8 +57,8 @@ var table legend = table.new(position.top_right, 10, 2, frame_color=color.gray, 
 
 if barstate.islast and show_legend
     // رأس الجدول
-    table.cell(legend, 0, 0, "الدليل المفتاحي", text_color=color.white, bgcolor=legend_bgcolor, text_size=size.small)
-    table.cell(legend, 0, 1, "الوصف", text_color=color.white, bgcolor=legend_bgcolor, text_size=size.small)
+    table.cell(legend, 0, 0, "الدليل المفتاحي", text_color=color.white, bgcolor=legend_bgcolor, text_size=size.tiny)
+    table.cell(legend, 0, 1, "الوصف", text_color=color.white, bgcolor=legend_bgcolor, text_size=size.tiny)
     // المتوسطات
     table.cell(legend, 1, 0, "EMA 1 ("+str.tostring(ema1_len)+")", text_color=color.orange, bgcolor=color.black, text_size=size.tiny)
     table.cell(legend, 1, 1, "خط رفيع برتقالي", text_color=color.white, bgcolor=color.black, text_size=size.tiny)
