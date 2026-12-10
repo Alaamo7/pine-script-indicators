@@ -2,6 +2,11 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 26: 041 برقم إصدار
+
+- `041-mobile-correction-lite-legend`: عنوان الـ`indicator()` بقى `Mobile Correction Lite + Legend v1.1`، وظاهر في اللجند على الشارت في الصورة الجديدة.
+- الجدول المفتاحي (2×5 في `top_right`، خلفية سوداء 15 وإطار رمادي) والمناطق والـEMA زي ما هم من غير تغيير.
+
 ## 2026-12-10 — دفعة 25: 005 برقم إصدار (عنوان + اختصار)
 
 - `005-fibonacci-on-egyptian-emas`: العنوان بقى `... فيبوناتشي على المتوسطات المصرية v1.1`، والاختصار `shorttitle` بقى `Fib EMAs Egypt v1.1` لأن اللجند على الشارت بيعرض الاختصار — من غيره رقم الإصدار مش بيبان للمستخدم.

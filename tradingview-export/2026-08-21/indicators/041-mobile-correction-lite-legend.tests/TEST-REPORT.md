@@ -6,6 +6,8 @@
 - **ملف المصدر:** `tradingview-export/2026-08-21/indicators/041-mobile-correction-lite-legend.pine`
 - **الرمز المختبر:** EGX:RMDA
 - **الإطار الزمني:** 1 day
+- **الإصدار القديم:** Mobile Correction Lite + Legend
+- **الإصدار الجديد:** Mobile Correction Lite + Legend v1.1
 - **وقت توثيق النتيجة:** 2026-12-10 13:05:27 UTC
 
 ## النتيجة
@@ -23,6 +25,7 @@
 
 ## التغيير الفعلي
 
+- **الإصدار:** عنوان الـ`indicator()` بقى `Mobile Correction Lite + Legend v1.1` — أول رقم إصدار على العنوان، وظهر في اللجند على الشارت في الصورة.
 - `table.new(position.top_right, 2, 5, bgcolor=color.new(color.black, 15), frame_color=color.gray, border_width=1)` — خلفية غامقة وإطار رمادي.
 - كل الخلايا الـ9 بقت `text_size=size.small` (اتشال `size.large` من الترويسة) فمفيش نص بيطلع بره خليته.
 - `text_color=color.white` اتضاف لخلايا المعنى التلاتة (كانوا من غير لون).

@@ -1,5 +1,5 @@
 //@version=6
-indicator("Mobile Correction Lite + Legend", overlay=true, max_labels_count=20)
+indicator("Mobile Correction Lite + Legend v1.1", overlay=true, max_labels_count=20)
 
 // === المدخلات ===
 emaLen      = input.int(13, "طول EMA التصحيح", minval=3)
