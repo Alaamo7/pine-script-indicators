@@ -6,8 +6,8 @@
 - **ملف المصدر:** `tradingview-export/2026-08-21/indicators/002-smart-egx-scalping-pro-advanced-dashboard-legend.pine`
 - **الرمز المختبر:** EGX:RMDA
 - **الإطار الزمني:** 1 day
-- **الإصدار القديم:** Smart EGX Scalping Pro | Advanced Dashboard & Legend
-- **الإصدار الجديد:** Smart EGX Scalping Pro | Advanced Dashboard & Legend v1.1
+- **الإصدار القديم:** Smart EGX Scalping Pro | Advanced Dashboard & Legend v1.1
+- **الإصدار الجديد:** Smart EGX Scalping Pro | Advanced Dashboard & Legend v1.2
 - **وقت توثيق النتيجة:** 2026-12-10 12:53:33 UTC
 
 ## النتيجة
@@ -22,6 +22,8 @@
 
 ## التغيير الفعلي
 
+- **الإصدار:** العنوان اترفع من `v1.1` إلى `v1.2`، وظاهر في اللجند على الشارت في الصورة.
+- **لون خلية ATR:** كان `text_color=color.navy` (كحلي غامق على خلفية الشارت السوداء، فالرقم كان شبه مخفي)، وبقى `text_color=color.silver`. الأرقام نفسها وحساب ATR زي ما هم.
 - **الإصدار:** عنوان الـ`indicator()` بقى `Smart EGX Scalping Pro | Advanced Dashboard & Legend v1.1` — أول رقم إصدار يتكتب على العنوان، وظهر في اللجند على الشارت في الصورة.
 - سطر 8 (جديد): `fsSize = fontSize <= 11 ? size.small : fontSize <= 14 ? size.normal : size.large` — بيترجم الرقم لأقرب ثابت حجم صالح.
 - 74 خلية في اللوحة: `text_size=fontSize` ← `text_size=fsSize` (بما فيها خلايا الترويسة الخمس وخلايا عمود الاتجاه).
