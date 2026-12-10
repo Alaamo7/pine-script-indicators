@@ -63,7 +63,7 @@ plotchar(bearTrap, title="⚠️ تنبيه فخ شراء", location=location.be
 // === جدول موحد متطور (يمين الشارت) ===
 var table dash = table.new(position.middle_right, 2, 21, border_width=1)
 
-if bar_index % 5 == 0
+if barstate.islast
     // عنوان الجدول
     table.cell(dash, 0, 0, "📊 Smart EGX Pro Dashboard", bgcolor=color.navy, text_color=color.white, text_halign=text.align_center, text_size=size.large)
     table.cell(dash, 1, 0, "", bgcolor=color.navy)
