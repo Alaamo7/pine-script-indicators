@@ -2,6 +2,16 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 12: إعادة اختبار 032 و 033 و 060 و 070 و 071 و 072
+
+- `060-ai-dynamic-liquidity-engine-core-v2-0-fixed`: اللوحة نُقلت من `bottom_right` إلى `middle_right` مع `text_color=color.white` لخليتيها. صفان سعة، صف واحد معبّأ. مناطق السيولة (box.new) مرسومة.
+- `070-smc-advanced-suite-liquidity-ob-fvg-structure-volume`: كان لا يترجم (`Error at 26:9 Mismatched input 'box'`). سُوّيت المسافات البادئة لكل الكتل، وأُضيف `phb = not na(ph)` و`plb = not na(pl)` لتحويل `pivothigh/pivotlow` إلى قيمة منطقية في `plotshape` و`ta.valuewhen` و`is_bull_ob/is_bear_ob/is_hh/is_hl/is_lh/is_ll`. لا تغيير في أي شرط أو إشارة. لا جدول في هذا السكربت.
+- `071-smart-money-pro-v1-0`: كان لا يترجم (`Error at 19:9 Mismatched input 'plotshape'`). أُعيدت بنية الملف: رفع `plotshape` و`bgcolor` من داخل كتل `if` إلى المستوى العام بشروط مثل `show_entry and entry_long`، وإصلاح المسافات البادئة المتزايدة، وإضافة `phb/plb`، ونقل جدول الإحصاء إلى `middle_right`. 3 صفوف سعة، 3 معبّأة.
+- `072-smart-money-pro-v1-0-1`: المصدر مطابق حرفياً لـ071، ونفس الإصلاح ونفس النتيجة. 3 صفوف سعة، 3 معبّأة.
+- `032-smart-investor-pro-oscillators-v5-final`: الدليل نُقل من `top_right` (كان عنوانه واسم المؤشر مقصوصين عند الحافة اليمنى) إلى `middle_left`، وأُضيف `text_color=color.white` لخلية اسم المؤشر في الدالة المساعدة ولخلية الترويسة (كانتا سوداء على بانيل داكن). 3 صفوف سعة، 3 معبّأة.
+- `033-momentum-indicators-legend-si-pro`: نفس النقل من `top_right` إلى `middle_left` (كان العنوان «دليل مؤشرات الزخم» والصفوف متقطعة عند الحافة) مع نفس إصلاح `text_color` للخليتين. 4 صفوف سعة، 4 معبّأة.
+- كل الإصلاحات عرض أو ترجمة فقط: لا تغيير في أي حساب أو شرط أو إشارة دخول/خروج. كل السكربتات أُعيد اختبارها معزولة على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 مع صور وتقارير جديدة، وكل صورة فُحصت مقروئية نصوصها وعدد صفوفها قبل الإرسال.
+
 ## 2026-12-10 — دفعة 11: إعادة اختبار 053 و 055 و 057 و 058 و 061 و 093 و 097
 
 - `053-chart-indicators-legend-si-pro`: يعمل كما هو بدون أي تعديل. الدليل في `top_right` (11 صفاً سعة، 11 معبّأة) بنصوص بيضاء وإطار برتقالي، و13 خطاً مرسوماً على السعر.
