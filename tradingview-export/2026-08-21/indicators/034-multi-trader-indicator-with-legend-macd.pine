@@ -1,5 +1,5 @@
 //@version=6
-indicator("Multi Trader Indicator with Legend + MACD", shorttitle="MTI (Legend+MACD)", overlay=true, max_lines_count=20)
+indicator("Multi Trader Indicator with Legend + MACD v1.1", shorttitle="MTI (Legend+MACD) v1.1", overlay=true, max_lines_count=20)
 
 // ===== User Type Selection =====
 user_type = input.string(title="نوع المتداول (User Type)", defval="Scalper", options=["Scalper", "Day Trader", "Swing Trader", "Investor"])
@@ -97,24 +97,25 @@ macdSell = ta.crossunder(s_macd, s_signal)
 // ===== Plot Buy/Sell Signals =====
 plotshape(buySignal, title="Buy Signal", location=location.belowbar, color=color_buy_signal, style=shape.triangleup, size=size.small, text="شراء")
 plotshape(sellSignal, title="Sell Signal", location=location.abovebar, color=color_sell_signal, style=shape.triangledown, size=size.small, text="بيع")
-plotshape(macdBuy, title="MACD Buy", location=location.belowbar, color=color_macd_buy, style=shape.circle, size=size.tiny, text="MACD↑")
-plotshape(macdSell, title="MACD Sell", location=location.abovebar, color=color_macd_sell, style=shape.circle, size=size.tiny, text="MACD↓")
+plotshape(macdBuy, title="MACD Buy", location=location.belowbar, color=color_macd_buy, style=shape.circle, size=size.tiny)
+plotshape(macdSell, title="MACD Sell", location=location.abovebar, color=color_macd_sell, style=shape.circle, size=size.tiny)
 
 // ===== الدليل المفتاحي (Legend) =====
-var table legendTable = table.new(position.top_right, 2, 11, border_width = 1)
+var table legendTable = table.new(position.top_right, 2, 11, frame_color = color.gray, border_width = 1, bgcolor = color.new(color.black, 15))
 
 _f_add_legend_entry(tbl, rowIndex, symbolText, symbolColor, descriptionText, _textSize = size.tiny) =>
     tbl.cell(0, rowIndex, text = symbolText, text_color = symbolColor, text_size = _textSize)
-    tbl.cell(1, rowIndex, text = descriptionText, text_size = _textSize, text_halign = text.align_left)
+    tbl.cell(1, rowIndex, text = descriptionText, text_color = color.white, text_size = _textSize, text_halign = text.align_left)
 
 if barstate.islast
     legendTable.clear(start_row = 0, start_column = 0)
-    legendTable.cell(0, 0, text="📊 دليل المؤشر", text_halign=text.align_center, bgcolor=color.new(color.gray, 80), text_size=size.small)
+    legendTable.merge_cells(0, 0, 1, 0)
+    legendTable.cell(0, 0, text="📊 دليل المؤشر", text_halign=text.align_center, bgcolor=color.silver, text_color=color.black, text_size=size.small)
     
     user_type_ar = user_type == "Scalper" ? "مضارب" : user_type == "Day Trader" ? "مضارب يومي" : user_type == "Swing Trader" ? "متداول متأرجح" : "مستثمر"
     
-    legendTable.cell(0, 1, text="نوع المتداول:", text_color=color.black, text_size=size.tiny, text_halign=text.align_right)
-    legendTable.cell(1, 1, text=user_type_ar, text_color=color.black, text_size=size.tiny, text_halign=text.align_left)
+    legendTable.cell(0, 1, text="النوع", text_color=color.white, text_size=size.tiny, text_halign=text.align_right)
+    legendTable.cell(1, 1, text=user_type_ar, text_color=color.white, text_size=size.tiny, text_halign=text.align_left)
 
     _f_add_legend_entry(legendTable, 2, "─", color_fast_ma, "متوسط سريع (" + str.tostring(fastLen) + ")")
     _f_add_legend_entry(legendTable, 3, "─", color_slow_ma, "متوسط بطيء (" + str.tostring(slowLen) + ")")

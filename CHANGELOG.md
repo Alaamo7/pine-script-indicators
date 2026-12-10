@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 28: 034 جدول دليل مقروء + إزالة تكرار لافتات MACD
+
+- `034-multi-trader-indicator-with-legend-macd`: الترويسة بقت مدمجة على العمودين (`merge_cells`) بخلفية فضية ونص أسود، والجدول بقى بخلفية سوداء شفافة 15 وإطار رمادي، وأوصاف الدليل بقت أبيض بدل الأسود على أسود، واسم صف النوع اتقصّر لـ«النوع» عشان ميتقصّش.
+- اتشال `text="MACD↑"` و`text="MACD↓"` من `plotshape` بتاع تقاطعات MACD — الشكل فضل والدليل بيشرحه، والتكرار على كل شمعة اختفى.
+- العنوان والاختصار اترفعوا لـ`v1.1` (الاختصار هو اللي بيظهر في اللجند).
+- لا تغيير في المتوسطات ولا RSI ولا الدعم/المقاومة ولا تقاطعات MACD ولا إشارات الشراء/البيع.
+
 ## 2026-12-10 — دفعة 27: 050 دليل جدول + رقم إصدار أحدث
 
 - `050-swing-trader-template-smart-egx-v2-1-2`: دليل الألوان كان لابل واحد فيه 11 سطر مربوط بآخر شمعة؛ اتحوّل لجدول عمودين × 12 صف في `top_right`، اسم كل بند بلون خطه والدلالة أبيض بحجم `size.small`، خلفية سوداء شفافة 15 وإطار رمادي.
