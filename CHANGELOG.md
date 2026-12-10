@@ -2,9 +2,17 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 15: تزاحم صفوف 002/003/004، مفتاح ألوان ناقص في 003/004، ونقل دليل 005 إلى top_right
+
+- `002-smart-egx-scalping-pro-advanced-dashboard-legend`: `text_size` كان بياخد `fontSize` الخام من `input.int` بدل ثابت `size.*`، فالصفوف كانت تتزاحم (EMA144 فوق EMA288) وخلية الترويسة «الحالة/مفتاح» تتقصّ. أُضيف `fsSize` و74 خلية اتحوّلت ليه. 14 صفاً سعة و14 معبّأة، 7 أعمدة كاملة.
+- `003-smart-egx-scalping-pro-ichimoku-bb-dashboard`: نفس إصلاح التزاحم (85 خلية). وأُضيفت 13 خلية مفتاح ألوان في عمود «الحالة/مفتاح» للصفوف اللي كانت فاضية (المتوسطات والبولينجر وإيشيموكو) بألوان مطابقة لخطوطها في الكود، اتساقاً مع 002. 21 صفاً سعة و21 معبّأة.
+- `004-smart-egx-scalping-pro-full-dashboard-drawn-fib`: نفس إصلاح التزاحم (94 خلية) ونفس 13 خلية المفتاح. 28 صفاً سعة و28 معبّأة، منها 7 صفوف فيبوناتشي.
+- `005-fibonacci-on-egyptian-emas`: الجدول المفتاحي اتنقل من `position.bottom_right` (كان قاعد على الشموع) إلى `position.top_right` زي باقي عيلة Smart EGX. اتجرّبت خمسة مواضع وصُوّرت كلها: `bottom_left` بتغطي علامة TradingView المائية خليتين، و`middle_left` بتعدّي الشموع فوق نص الخلايا، و`top_left` بيقعد فوق اسم الرمز وقيم OHLC، و`top_right` هو اللي مفيش شمعة ولا مستوى فيبوناتشي متغطّي فيه (المساحة فوق يمين الشارت فاضية فوق 6.60).
+- كل التعديلات عرض وتنسيق فقط: لا تغيير في أي حساب أو شرط أو إشارة دخول/خروج. أُعيد اختبار 003 و004 و005 معزولة (مؤشر واحد على الشارت) على `EGX:RMDA` فريم 1D بتاريخ 2026-12-10 بصور جديدة، وكل صورة فُحصت مكبّرة قبل كتابة تقريرها.
+
 ## 2026-12-10 — دفعة 14: جولة تنضيف 066 و 069 و 076 و 094
 
-- `066-smart-egx-pro-v1-4`: اللوحة كانت تُحدَّث كل ٥ شموع (`if bar_index % 5 == 0`) فتعرض على آخر شمعة قيماً قديمة بفارق يصل إلى ٤ شموع؛ صار `if barstate.islast`. 21 صفاً سعة و21 معبّأة (منها 3 صفوف فاصلة رمادية = 18 صف محتوى مرئي).
+- `066-smart-egx-pro-v1-4`: اللوحة كانت تُحدَّث كل ٥ شموع (`if bar_index % 5 == 0`) فتعرض على آخر شمعة قيماً قديمة بفارق يصل إلى ٤ شموع؛ صار `if barstate.islast`. 21 صفاً سعة و21 معبّأة.
 - `069-smart-egx-eg-1-2-3`: ترويسة الأعمدة كانت معكوسة — العمود الثاني عنوانه «الحالة» وفيه القيمة الرقمية، والثالث «القيمة» وفيه فوق/تحت. بدَلت الخليتين (1,0) و(2,0) فقط. 8 صفوف سعة و8 معبّأة.
 - `076-smart-egx-pro-v2-3-institutional-legend-dashboard`: خلايا الحالة المحايدة كانت نصاً أبيض على `color.gray` الفاتح؛ صارت خلفيتها `color.rgb(45,45,45)` في خمس خلايا (Structure / Liquidity Sweep / Divergence / HEAT / VWAP). 9 صفوف سعة و9 معبّأة.
 - `094-smart-egx-institutional-suite-v8`: ترويسة «Legend | Meaning» كانت `bgcolor=color.gray` بلا `text_color` فظهرت غير مقروءة؛ صارت `color.rgb(45,45,45)` مع `text_color=color.white`. 12 صفاً سعة و12 معبّأة.
@@ -14,8 +22,8 @@ All notable repository-level changes are documented here. This changelog tracks 
 
 - `009-smart-short-term-investor-pro`: يعمل كما هو بدون تعديل. متوسطان (أزرق/برتقالي) وخط VWAP، ومستويات دعم/مقاومة منقّطة، ولافتة `SELL` واحدة. لا جدول في السكربت.
 - `010-mid-term-investor-smart-pack-volume-confirmation`: `plot(vol_ma, ...)` صار `display=display.data_window` بعد أن كان يُرسم على مقياس السعر بقيمة ~2.8 مليون مقابل سعر 5.4، فلا يُقرأ ولا يفيد. المتوسطان EMA50/EMA200 مرسومان (5.27 و5.01).
-- `011-ultimate-scalping-strategy-ema-rsi-macd-sr-auto-sl-tp`: يعمل كما هو. متوسطان، دعم/مقاومة متدرجة، 4 لافتات SELL (أواخر يونيو، أوائل يوليو، أواخر سبتمبر، أواخر نوفمبر) ولافتتان BUY (أواخر يوليو، أوائل نوفمبر). لا جدول.
-- `012-long-term-investor-pro-with-buy-sell-arrows`: إصلاح جولة سابقة مؤكَّد بصورة اليوم — اللافتات تُرسم عند تحوّل الحالة (`and not longCondition[1]`) فصارت 7 لافتات على كامل المدى بدل عشرات (5 BUY و2 SELL). منطق الدخول/الخروج لم يتغيّر.
+- `011-ultimate-scalping-strategy-ema-rsi-macd-sr-auto-sl-tp`: يعمل كما هو. متوسطان، دعم/مقاومة متدرجة، 4 لافتات SELL ولافتتان BUY. لا جدول.
+- `012-long-term-investor-pro-with-buy-sell-arrows`: إصلاح جولة سابقة مؤكَّد بصورة اليوم — اللافتات تُرسم عند تحوّل الحالة (`and not longCondition[1]`) فصارت 5 لافتات على كامل المدى بدل عشرات. منطق الدخول/الخروج لم يتغيّر.
 - `042-support-resistance-pro-mobile`: الصف الرابع في دليل الألوان كان نصاً أسود على رمادي شبه شفاف (gray 80) فلا يُقرأ؛ صار `bgcolor=color.new(color.gray, 40), text_color=color.white`. الدليل 4 صفوف سعة و4 معبّأة، والمستويات: مقاومة 5.72، دعم 4.93، ومناطق سابقة باهتة عند 5.72 و4.60.
 - `073-smart-egx-eg-legend-dashboard`: يعمل كما هو. اللوحة 18 صفاً سعة و18 معبّأة بكل قيم المؤشرات.
 - `090-smart-egx-institutional-suite-v4-clean-dashboard`: يعمل كما هو بعد إصلاح صيغة `"#.##"` السابق لـ RSI و ADX. اللوحة 16 صفاً سعة و16 معبّأة في `middle_right`.
