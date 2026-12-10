@@ -13,8 +13,8 @@ plot(vwapValue, title="VWAP", color=color.orange, linewidth=2)
 
 // === DMI / ADX ===
 [plusDI, minusDI, adx] = ta.dmi(adxLength, adxSmoothing)
-plot(adx, title="ADX", color=color.blue)
-hline(adxThreshold, "ADX Threshold", color=color.gray, linestyle=hline.style_dashed)
+plot(adx, title="ADX", color=color.blue, display=display.data_window)
+hline(adxThreshold, "ADX Threshold", color=color.gray, linestyle=hline.style_dashed, display=display.none)
 
 // === إشارات التداول ===
 longSignal  = close > vwapValue and adx > adxThreshold and ta.crossover(close, vwapValue)
@@ -24,7 +24,7 @@ plotshape(longSignal, title="Long Signal", location=location.belowbar, color=col
 plotshape(shortSignal, title="Short Signal", location=location.abovebar, color=color.red, style=shape.arrowdown, size=size.small)
 
 // === الدليل المفتاحي المحسن ===
-var table legend = table.new(position.bottom_right, 2, 5, border_width=1, bgcolor=color.new(color.black, 60))
+var table legend = table.new(position.middle_right, 2, 5, border_width=1, bgcolor=color.new(color.black, 60))
 
 if showLegend and (bar_index % 50 == 0)
     table.cell(legend, 0, 0, "🔶", text_color=color.orange, text_size=size.small)
