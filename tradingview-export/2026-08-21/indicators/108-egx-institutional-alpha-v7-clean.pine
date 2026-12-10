@@ -82,36 +82,36 @@ if barstate.islast
     table.cell(dash, 1, 0, "القيمة / التفسير", text_color=color.white, bgcolor=color.blue)
     
     table.cell(dash, 0, 1, "الاتجاه العام", text_color=color.white)
-    table.cell(dash, 1, 1, isBullishTrend ? "صاعد مؤسسي" : isBearishTrend ? "هابط مؤسسي" : "عرضي / حذر", bgcolor=isBullishTrend ? color.green : isBearishTrend ? color.red : color.gray)
+    table.cell(dash, 1, 1, isBullishTrend ? "صاعد مؤسسي" : isBearishTrend ? "هابط مؤسسي" : "عرضي / حذر", bgcolor=isBullishTrend ? color.green : isBearishTrend ? color.red : color.gray, text_color=isBullishTrend or isBearishTrend ? color.black : color.white)
     
     table.cell(dash, 0, 2, "قوة الإشارة (Score)", text_color=color.white)
-    table.cell(dash, 1, 2, str.tostring(score), bgcolor=score >= 3 ? color.green : score <= -3 ? color.red : color.orange)
+    table.cell(dash, 1, 2, str.tostring(score), bgcolor=score >= 3 ? color.green : score <= -3 ? color.red : color.orange, text_color=color.black)
 
     table.cell(dash, 0, 3, "التوصية التقنية", text_color=color.white)
-    table.cell(dash, 1, 3, score >= 4 ? "تجميع / شراء" : score <= -4 ? "تخفيف / بيع" : "مراقبة وانتظار")
+    table.cell(dash, 1, 3, score >= 4 ? "تجميع / شراء" : score <= -4 ? "تخفيف / بيع" : "مراقبة وانتظار", text_color=color.white)
 
     // --- القسم الثاني: دليل الرموز (Legend) ---
     table.cell(dash, 0, 4, "دليل الرموز (شارت)", text_color=color.white, bgcolor=color.rgb(54, 58, 69))
     table.cell(dash, 1, 4, "المعنى الوظيفي", text_color=color.white, bgcolor=color.rgb(54, 58, 69))
 
     table.cell(dash, 0, 5, "▲ (أخضر)", text_color=color.green)
-    table.cell(dash, 1, 5, "تلاقي عوامل شرائية (دخول)")
+    table.cell(dash, 1, 5, "تلاقي عوامل شرائية (دخول)", text_color=color.white)
     
     table.cell(dash, 0, 6, "▼ (أحمر)", text_color=color.red)
-    table.cell(dash, 1, 6, "تلاقي عوامل بيعية (خروج)")
+    table.cell(dash, 1, 6, "تلاقي عوامل بيعية (خروج)", text_color=color.white)
 
     // --- القسم الثالث: دليل الخطوط ---
     table.cell(dash, 0, 7, "دليل الخطوط والألوان", text_color=color.white, bgcolor=color.rgb(54, 58, 69))
     table.cell(dash, 1, 7, "الوصف الفني", text_color=color.white, bgcolor=color.rgb(54, 58, 69))
 
     table.cell(dash, 0, 8, "خط أزرق سميك", text_color=color.blue)
-    table.cell(dash, 1, 8, "متوسط 50: فلتر الاتجاه اللحظي")
+    table.cell(dash, 1, 8, "متوسط 50: فلتر الاتجاه اللحظي", text_color=color.white)
 
     table.cell(dash, 0, 9, "خط أحمر سميك", text_color=color.red)
-    table.cell(dash, 1, 9, "متوسط 200: جدار المؤسسات الرئيسي")
+    table.cell(dash, 1, 9, "متوسط 200: جدار المؤسسات الرئيسي", text_color=color.white)
 
     table.cell(dash, 0, 10, "خلفية برتقالية", text_color=color.orange)
-    table.cell(dash, 1, 10, "تنبيه سيولة غير طبيعية (Spike)")
+    table.cell(dash, 1, 10, "تنبيه سيولة غير طبيعية (Spike)", text_color=color.white)
 
 //====================================================
 // 7. Visual Layer - الإضافات البصرية النظيفة
