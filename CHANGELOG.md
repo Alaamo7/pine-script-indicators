@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 37: 102 جدول فوق يمين + إخفاء القيم الصفرية من اللجند
+
+- `102-smart-egx-ai-pro-master-v7-smc-hybrid`: الجدول العربي انتقل من `position.middle_right` لـ`position.top_right` فمابقاش متقاطع مع آخر الشموع، وخلاياه الثمانية بقت `text_size=size.tiny`.
+- الـ`plotshape` بتاع إشارتي Scalp Buy وSwing Buy بقى ليه `display=display.pane` فالقيمتين `0.000 0.000` اختفوا من اللجند والإشارات لسه مرسومة.
+- العنوان اترفع من `v7` إلى `v7.1` وظهر في اللجند على الشارت في الصورة.
+- الشروط والمتوسطات ومناطق OB/FVG ما اتغيّروش.
+
 ## 2026-12-10 — دفعة 36: 089 لوحة فوق يمين + أرقام منسّقة + لافتات أصغر
 
 - `089-smart-egx-institutional-suite-v4-clean`: اللوحة انتقلت من `position.middle_right` لـ`position.top_right` فمابقتش قاطعة الشموع.
