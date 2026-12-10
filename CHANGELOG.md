@@ -2,6 +2,13 @@
 
 All notable repository-level changes are documented here. This changelog tracks repository organization, validation evidence, documentation, and portfolio engineering work; it does not claim trading profitability.
 
+## 2026-12-10 — دفعة 27: 050 دليل جدول + رقم إصدار أحدث
+
+- `050-swing-trader-template-smart-egx-v2-1-2`: دليل الألوان كان لابل واحد فيه 11 سطر مربوط بآخر شمعة؛ اتحوّل لجدول عمودين × 12 صف في `top_right`، اسم كل بند بلون خطه والدلالة أبيض بحجم `size.small`، خلفية سوداء شفافة 15 وإطار رمادي.
+- العنوان اترفع من `v2.1 (Corrected v4)` إلى `v2.1.2 (Corrected v5)` وظهر في اللجند على الشارت في الصورة.
+- تصحيح في الدليل: «خلفية صفراء» بقى «خلفية برتقالية» لأن `barcolor` بيلوّن العرضي بـ`color.orange`.
+- لا تغيير في المتوسطات ولا RSI ولا المقاومة/الدعم ولا تلوين الخلفية ولا لافتة BUY ولا تنبيه الشراء.
+
 ## 2026-12-10 — دفعة 26: 041 برقم إصدار
 
 - `041-mobile-correction-lite-legend`: عنوان الـ`indicator()` بقى `Mobile Correction Lite + Legend v1.1`، وظاهر في اللجند على الشارت في الصورة الجديدة.
