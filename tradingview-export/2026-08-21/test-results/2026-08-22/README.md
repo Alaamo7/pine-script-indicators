@@ -84,7 +84,7 @@
 | 068 | Smart EGX Screener – جدول موحد شامل - الاسهم المرشحة | Indicator | ✅ تم التحميل والعرض بنجاح | [1 day](../../indicators/068-smart-egx-screener.tests/TEST-REPORT.md) |
 | 069 | Smart EGX EG \| الباقة المصرية \| المرحلة 1+2+3 | Indicator | ✅ تم التحميل والعرض بنجاح | [1 day](../../indicators/069-smart-egx-eg-1-2-3.tests/TEST-REPORT.md) |
 | 070 | SMC Advanced Suite (Liquidity, OB, FVG, Structure, Volume) | Indicator | ✅ تم التحميل والعرض بنجاح | [4 hours](../../indicators/070-smc-advanced-suite-liquidity-ob-fvg-structure-volume.tests/TEST-REPORT.md) |
-| 071 | Smart Money Pro v1.0 | Indicator | ✅ تم التحميل والعرض بنجاح | [4 hours](../../indicators/071-smart-money-pro-v1-0.tests/TEST-REPORT.md) |
+| 071 | Smart Money Pro v1.0 | Indicator | ✅ تم التحميل والعرض بنجاح | 4 hours |
 | 072 | Smart Money Pro v1.0 1 | Indicator | ✅ تم التحميل والعرض بنجاح | [4 hours](../../indicators/072-smart-money-pro-v1-0-1.tests/TEST-REPORT.md) |
 | 073 | Smart EGX EG \| Legend Dashboard | Indicator | ✅ تم التحميل والعرض بنجاح | [1 day](../../indicators/073-smart-egx-eg-legend-dashboard.tests/TEST-REPORT.md) |
 | 074 | Smart Market Scanner v1.0 | Indicator | ✅ تم التحميل والعرض بنجاح | [1 day](../../indicators/074-smart-market-scanner-v1-0.tests/TEST-REPORT.md) |
@@ -127,7 +127,7 @@
 | 111 | Reverse SMA+RSI Strategy | Strategy | ✅ تم التحميل والعرض بنجاح | [1 day](../../strategies/111-reverse-sma-rsi-strategy.tests/TEST-REPORT.md) |
 | 112 | SuperTrend EGX Pro | Indicator | ✅ تم التحميل والعرض بنجاح | [1 day](../../indicators/112-supertrend-egx-pro.tests/TEST-REPORT.md) |
 | 113 | ST Hunter EGX | Indicator | ✅ تم التحميل والعرض بنجاح | [4 hours](../../indicators/113-st-hunter-egx.tests/TEST-REPORT.md) |
-| 114 | ST Hunter Pro | Indicator | ✅ تم التحميل والعرض بنجاح | [4 hours](../../indicators/114-st-hunter-pro.tests/TEST-REPORT.md) |
+| 114 | ST Hunter Pro | Indicator | ✅ تم التحميل والعرض بنجاح | 4 hours |
 | 115 | ST Hunter Pro 1 | Indicator | ✅ تم التحميل والعرض بنجاح | [4 hours](../../indicators/115-st-hunter-pro-1.tests/TEST-REPORT.md) |
 | 116 | ST Hunter Pro 2 | Indicator | ✅ تم التحميل والعرض بنجاح | [4 hours](../../indicators/116-st-hunter-pro-2.tests/TEST-REPORT.md) |
 | 117 | ST Hunter Pro 3 | Indicator | ✅ تم التحميل والعرض بنجاح | [4 hours](../../indicators/117-st-hunter-pro-3.tests/TEST-REPORT.md) |
