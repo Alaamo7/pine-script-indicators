@@ -7,6 +7,7 @@ Arabic labels with English technical terms, colour-coded green / red / grey / am
 | --- | --- | --- | --- |
 | v1 | `1-panel.pine` | `2-cloud-browser-20261212-170230.png` | 10 rows, one flat list |
 | v3 | `1-technical-panel-v3.pine` | `2-panel-v3-egx-amii-1d.png` | 4 sections, scored rows |
+| v5 | `technical-panel-v5.pine` | `2-panel-v5-egx-amii-1d.jpg` | single-column report + S/R zones |
 
 ## v3 layout
 
@@ -25,6 +26,21 @@ slopes over 5 bars. No fixed or invented numbers.
 - `tfIn` — timeframe used for the calculations (empty = chart timeframe).
 - `showPanel` — show or hide the table; font size صغير / عادي / كبير.
 - Risk: stop = ATR × multiplier, extended target = R × multiplier.
+
+## v5 additions
+
+- **Support and resistance are zones, not lines.** Swing highs and lows are clustered with an ATR margin,
+  then drawn as shaded rectangles from the bar where the zone formed to the last bar: red for resistance,
+  green for support, each with a label showing its price range.
+- **The panel is a single column report.** Title with ticker and timeframe, then `القرار` (decision),
+  `التوجيه` (guidance), `التقييم الكلي %` and `تقييم الصفقة %`, entry / stop / targets,
+  `أقرب منطقة دعم` and `أقرب منطقة مقاومة` with their ranges, then 2-4 reason lines.
+- **Entry, stop and targets use the zone edges** instead of single numbers.
+- **Every zone is named and coloured in the legend**: `مقاومة R1`, `مقاومة R2`, `دعم S1`, `دعم S2`.
+  A Pine legend title is a fixed string, so the live price range is drawn on the chart label and written
+  in the panel row, not inside the legend title.
+- Chart drawings kept from v4: EMA 20 / 50 / 200, VWAP, entry / stop / target lines, optional fib levels,
+  each group with its own show/hide input.
 
 ## Install
 
