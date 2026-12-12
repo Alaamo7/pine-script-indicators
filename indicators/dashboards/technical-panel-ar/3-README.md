@@ -4,7 +4,7 @@ Multi-factor technical dashboard drawn as a two-column table on the right side o
 Arabic labels with English technical terms, colour-coded green / red / grey / amber, and an
 overall score from 0 to 100.
 
-![Technical Panel on EGX:AMII, 1D](panel-egx-amii-1d.png)
+![Technical Panel on EGX:AMII, 1D](2-cloud-browser-20261212-170230.png)
 
 ## Rows
 
@@ -29,7 +29,7 @@ overall score from 0 to 100.
 
 ## Install
 
-1. Open TradingView → Pine Editor → paste `technical-panel-ar.pine` → Save → **Add to chart**.
+1. Open TradingView → Pine Editor → paste `1-panel.pine` → Save → **Add to chart**.
 2. If candles cover the table, right-click the indicator name → **Visual order** → **Bring to front**.
 3. Adjust the inputs from the indicator settings if the panel overlaps the price scale.
 
