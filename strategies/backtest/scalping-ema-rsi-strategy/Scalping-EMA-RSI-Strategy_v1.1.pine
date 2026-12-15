@@ -1,0 +1,144 @@
+//@version=6
+strategy("Scalping EMA+RSI Strategy v1.1 - EGX Long Only", shorttitle="Scalp EMA+RSI v1.1", overlay=true, initial_capital=10000, default_qty_type=strategy.percent_of_equity, default_qty_value=10)
+
+//====================================================
+// Scalping EMA+RSI Strategy v1.1
+// Status: Backtest / Long Only
+// Purpose: EGX-friendly long-only scalping strategy using EMA crossover, RSI, and ATR risk management.
+//
+// v1.1 changes (same idea, tighter entries, real risk exits):
+//   1. Trend filter: entries only above a longer EMA (default 200), so the strategy
+//      stops buying EMA crossovers inside a downtrend.
+//   2. Not-overbought filter: no entry when RSI is already above 70.
+//   3. Flat-market filter: no entry when the fast/slow EMA spread is below a minimum
+//      percentage, which removes the weak crossovers that dominated v1.0.
+//   4. ATR exits are now a real bracket: hard stop and target are fixed at entry from
+//      the entry bar ATR, instead of being recomputed on every bar.
+//   5. Optional breakeven move: once price travels one ATR in favour, the stop moves
+//      to the entry price.
+//
+// v1.0 measured (kept unchanged beside this file): RMDA 41 trades, win 26.83%,
+// profit factor 0.369, total -11.50%. COMI 128 trades, profit factor 0.983, total -0.47%.
+//====================================================
+
+//====================
+// SETTINGS
+//====================
+groupCore = "Core Settings"
+groupFilter = "Filters"
+groupRisk = "Risk Management"
+groupVis  = "Visual Settings"
+
+emaFastLen = input.int(9, "Fast EMA", minval=1, group=groupCore)
+emaSlowLen = input.int(21, "Slow EMA", minval=1, group=groupCore)
+rsiLen     = input.int(14, "RSI Length", minval=1, group=groupCore)
+rsiEntry   = input.float(50.0, "RSI Entry Threshold", minval=1.0, maxval=99.0, step=0.5, group=groupCore)
+rsiExit    = input.float(45.0, "RSI Weakness Exit Threshold", minval=1.0, maxval=99.0, step=0.5, group=groupCore)
+
+useTrendFilter = input.bool(true, "Use Long Trend Filter", group=groupFilter)
+emaTrendLen    = input.int(200, "Trend EMA Length", minval=20, group=groupFilter)
+useRsiCap      = input.bool(true, "Block Entries When RSI Overbought", group=groupFilter)
+rsiCap         = input.float(70.0, "Overbought Level", minval=50.0, maxval=95.0, step=1.0, group=groupFilter)
+useSpreadFilter = input.bool(true, "Block Flat-Market Crossovers", group=groupFilter)
+minSpreadPct   = input.float(0.25, "Minimum EMA Spread %", minval=0.0, step=0.05, group=groupFilter)
+
+useATRExit = input.bool(true, "Use ATR Stop/Target", group=groupRisk)
+atrLen     = input.int(14, "ATR Length", minval=1, group=groupRisk)
+atrStop    = input.float(1.5, "ATR Stop Multiplier", minval=0.1, step=0.1, group=groupRisk)
+atrTarget  = input.float(3.0, "ATR Target Multiplier", minval=0.1, step=0.1, group=groupRisk)
+useBreakeven = input.bool(true, "Move Stop To Breakeven After 1 ATR", group=groupRisk)
+
+showSignals = input.bool(true, "Show Entry/Exit Signals", group=groupVis)
+showMAs      = input.bool(true, "Show EMAs", group=groupVis)
+
+//====================
+// CALCULATIONS
+//====================
+emaFast = ta.ema(close, emaFastLen)
+emaSlow = ta.ema(close, emaSlowLen)
+emaTrend = ta.ema(close, emaTrendLen)
+rsi = ta.rsi(close, rsiLen)
+atr = ta.atr(atrLen)
+
+trendBull = emaFast > emaSlow
+trendWeak = emaFast < emaSlow
+spreadPct = emaSlow != 0 ? math.abs(emaFast - emaSlow) / emaSlow * 100 : 0.0
+
+aboveTrend = not useTrendFilter or close > emaTrend
+rsiOk      = not useRsiCap or rsi < rsiCap
+spreadOk   = not useSpreadFilter or spreadPct >= minSpreadPct
+
+longCondition = ta.crossover(emaFast, emaSlow) and rsi > rsiEntry and aboveTrend and rsiOk and spreadOk
+exitCondition = ta.crossunder(emaFast, emaSlow) or rsi < rsiExit
+
+//====================
+// ORDERS - EGX LONG ONLY
+//====================
+// Entry price and the ATR at entry are captured once, so the bracket does not drift.
+var float entryPrice = na
+var float entryATR = na
+var float stopPrice = na
+var float targetPrice = na
+
+if longCondition and strategy.position_size == 0
+    strategy.entry("Long", strategy.long)
+
+if strategy.position_size > 0 and (na(entryPrice) or strategy.position_size[1] == 0)
+    entryPrice := strategy.position_avg_price
+    entryATR := atr
+    stopPrice := entryPrice - atr * atrStop
+    targetPrice := entryPrice + atr * atrTarget
+
+if strategy.position_size == 0
+    entryPrice := na
+    entryATR := na
+    stopPrice := na
+    targetPrice := na
+
+// Breakeven: once price travels one ATR in favour, protect the entry.
+if useBreakeven and strategy.position_size > 0 and not na(entryATR) and close >= entryPrice + entryATR
+    stopPrice := math.max(nz(stopPrice, entryPrice), entryPrice)
+
+if useATRExit and strategy.position_size > 0 and not na(stopPrice)
+    strategy.exit("ATR TP/SL", "Long", stop=stopPrice, limit=targetPrice, comment_loss="ATR Stop", comment_profit="ATR Target")
+
+if exitCondition
+    strategy.close("Long", comment="Trend/RSI Exit")
+
+//====================
+// VISUALS
+//====================
+plot(showMAs ? emaFast : na, title="Fast EMA", color=color.blue, linewidth=2)
+plot(showMAs ? emaSlow : na, title="Slow EMA", color=color.red, linewidth=2)
+plot(showMAs and useTrendFilter ? emaTrend : na, title="Trend EMA", color=color.gray, linewidth=1)
+
+plotshape(showSignals and longCondition, title="Long Entry", location=location.belowbar, style=shape.labelup, color=color.green, text="LONG", textcolor=color.white, size=size.small)
+plotshape(showSignals and exitCondition, title="Exit", location=location.abovebar, style=shape.labeldown, color=color.orange, text="EXIT", textcolor=color.black, size=size.tiny)
+
+bgcolor(trendBull ? color.new(color.green, 92) : trendWeak ? color.new(color.red, 94) : na)
+
+//====================
+// DASHBOARD
+//====================
+var table dash = table.new(position.top_right, 2, 6, border_width=1)
+
+if barstate.islast
+    table.clear(dash, 0, 0)
+    table.cell(dash, 0, 0, "EMA+RSI v1.1", bgcolor=color.black, text_color=color.white)
+    table.cell(dash, 1, 0, "Long Only", bgcolor=color.black, text_color=color.white)
+    table.cell(dash, 0, 1, "Trend")
+    table.cell(dash, 1, 1, trendBull ? "Bullish" : trendWeak ? "Weak" : "Neutral")
+    table.cell(dash, 0, 2, "RSI")
+    table.cell(dash, 1, 2, str.tostring(rsi, "#.##"))
+    table.cell(dash, 0, 3, "ATR")
+    table.cell(dash, 1, 3, str.tostring(atr, "#.##"))
+    table.cell(dash, 0, 4, "Filters")
+    table.cell(dash, 1, 4, (aboveTrend ? "Trend ok" : "Below trend") + " / " + (spreadOk ? "Spread ok" : "Flat"))
+    table.cell(dash, 0, 5, "Position")
+    table.cell(dash, 1, 5, strategy.position_size > 0 ? "Long" : "Flat")
+
+//====================
+// ALERTS
+//====================
+alertcondition(longCondition, title="EMA RSI Long Entry", message="Scalping EMA+RSI v1.1: Long entry condition detected.")
+alertcondition(exitCondition, title="EMA RSI Exit", message="Scalping EMA+RSI v1.1: Exit condition detected.")
