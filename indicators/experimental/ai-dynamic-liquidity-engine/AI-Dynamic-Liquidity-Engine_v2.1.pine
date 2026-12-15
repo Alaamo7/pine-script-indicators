@@ -1,0 +1,157 @@
+//@version=6
+indicator("AI Dynamic Liquidity Engine v2.1", overlay=true, max_boxes_count=120, max_lines_count=100)
+
+//====================================================
+// AI Dynamic Liquidity Engine v2.1
+// Status: Experimental
+// Purpose: Dynamic liquidity-zone detector using swing repetition, retest counts, and managed boxes.
+//
+// v2.1 fix (2026-12-15):
+//   - Zones now remember the bar where they were first detected and the bar of their
+//     last retest, so each box is drawn at the price area where the zone actually formed
+//     instead of a fixed 20-bar window stuck to the last bar.
+//   - Boxes are redrawn from scratch on the last bar (no leftover duplicates).
+//   - New inputs: Zone Expiry (bars) and Extend Zones To Current Bar.
+//====================================================
+
+//====================
+// SETTINGS
+//====================
+groupCore = "Core Settings"
+groupVisual = "Visual Settings"
+
+swingWindow = input.int(10, "Swing Window Size", minval=3, group=groupCore)
+testSensitivity = input.int(3, "Minimum Retests", minval=1, group=groupCore)
+zoneTolerancePct = input.float(0.5, "Zone Retest Tolerance %", minval=0.05, step=0.05, group=groupCore)
+maxZones = input.int(20, "Maximum Stored Zones", minval=5, maxval=40, group=groupCore)
+zoneExpiry = input.int(250, "Zone Expiry (bars since last retest)", minval=20, group=groupCore)
+extendRight = input.bool(true, "Extend Zones To Current Bar", group=groupVisual)
+showDashboard = input.bool(true, "Show Dashboard", group=groupVisual)
+showZones = input.bool(true, "Show Zones", group=groupVisual)
+
+//====================
+// ARRAYS
+//====================
+var float[] highZones = array.new_float()
+var float[] lowZones = array.new_float()
+var int[] highTests = array.new_int()
+var int[] lowTests = array.new_int()
+var int[] highStart = array.new_int()
+var int[] lowStart = array.new_int()
+var int[] highLast = array.new_int()
+var int[] lowLast = array.new_int()
+var box[] supplyBoxes = array.new_box()
+var box[] demandBoxes = array.new_box()
+
+//====================
+// HELPERS
+//====================
+trimZoneArrays(float[] zones, int[] tests, int[] starts, int[] lasts, int maxCount) =>
+    while array.size(zones) > maxCount
+        array.shift(zones)
+        array.shift(tests)
+        array.shift(starts)
+        array.shift(lasts)
+
+addOrUpdateZone(float[] zones, int[] tests, int[] starts, int[] lasts, float level, float tolerancePct) =>
+    matched = false
+    if array.size(zones) > 0
+        for i = 0 to array.size(zones) - 1
+            existing = array.get(zones, i)
+            if existing != 0 and math.abs(level - existing) / existing * 100 <= tolerancePct
+                array.set(tests, i, array.get(tests, i) + 1)
+                array.set(lasts, i, bar_index)
+                matched := true
+    if not matched
+        array.push(zones, level)
+        array.push(tests, 1)
+        array.push(starts, bar_index)
+        array.push(lasts, bar_index)
+
+//====================
+// SWING DETECTION
+//====================
+isSwingHigh = high == ta.highest(high, swingWindow)
+isSwingLow = low == ta.lowest(low, swingWindow)
+
+if isSwingHigh
+    addOrUpdateZone(highZones, highTests, highStart, highLast, high, zoneTolerancePct)
+
+if isSwingLow
+    addOrUpdateZone(lowZones, lowTests, lowStart, lowLast, low, zoneTolerancePct)
+
+trimZoneArrays(highZones, highTests, highStart, highLast, maxZones)
+trimZoneArrays(lowZones, lowTests, lowStart, lowLast, maxZones)
+
+//====================
+// COUNT QUALIFIED ZONES
+//====================
+qualifiedSupply = 0
+qualifiedDemand = 0
+
+if array.size(highZones) > 0
+    for i = 0 to array.size(highZones) - 1
+        if array.get(highTests, i) >= testSensitivity
+            qualifiedSupply += 1
+
+if array.size(lowZones) > 0
+    for i = 0 to array.size(lowZones) - 1
+        if array.get(lowTests, i) >= testSensitivity
+            qualifiedDemand += 1
+
+//====================
+// DRAW QUALIFIED ZONES
+//====================
+if barstate.islast and showZones
+    while array.size(supplyBoxes) > 0
+        box.delete(array.shift(supplyBoxes))
+    while array.size(demandBoxes) > 0
+        box.delete(array.shift(demandBoxes))
+
+    if array.size(highZones) > 0
+        for i = 0 to array.size(highZones) - 1
+            if array.get(highTests, i) >= testSensitivity
+                lastTouch = array.get(highLast, i)
+                if bar_index - lastTouch <= zoneExpiry
+                    level = array.get(highZones, i)
+                    leftBar = array.get(highStart, i)
+                    rightBar = extendRight ? bar_index : lastTouch
+                    newBox = box.new(left=leftBar, right=rightBar, top=level, bottom=level * 0.997, bgcolor=color.new(color.red, 84), border_color=color.new(color.red, 20), text="Supply " + str.tostring(array.get(highTests, i)) + "x", text_size=size.tiny, text_color=color.new(color.red, 0), text_halign=text.align_left, text_valign=text.align_bottom)
+                    array.push(supplyBoxes, newBox)
+
+    if array.size(lowZones) > 0
+        for i = 0 to array.size(lowZones) - 1
+            if array.get(lowTests, i) >= testSensitivity
+                lastTouch = array.get(lowLast, i)
+                if bar_index - lastTouch <= zoneExpiry
+                    level = array.get(lowZones, i)
+                    leftBar = array.get(lowStart, i)
+                    rightBar = extendRight ? bar_index : lastTouch
+                    newBox = box.new(left=leftBar, right=rightBar, top=level * 1.003, bottom=level, bgcolor=color.new(color.lime, 84), border_color=color.new(color.lime, 20), text="Demand " + str.tostring(array.get(lowTests, i)) + "x", text_size=size.tiny, text_color=color.new(color.lime, 0), text_halign=text.align_left, text_valign=text.align_top)
+                    array.push(demandBoxes, newBox)
+
+//====================
+// DASHBOARD
+//====================
+var table dash = table.new(position.bottom_right, 2, 5, border_width=1)
+
+if showDashboard and barstate.islast
+    table.clear(dash, 0, 0)
+    table.cell(dash, 0, 0, "AI Liquidity Engine", bgcolor=color.black, text_color=color.white)
+    table.cell(dash, 1, 0, "v2.1", bgcolor=color.black, text_color=color.white)
+    table.cell(dash, 0, 1, "Supply Zones")
+    table.cell(dash, 1, 1, str.tostring(qualifiedSupply))
+    table.cell(dash, 0, 2, "Demand Zones")
+    table.cell(dash, 1, 2, str.tostring(qualifiedDemand))
+    table.cell(dash, 0, 3, "Stored Highs")
+    table.cell(dash, 1, 3, str.tostring(array.size(highZones)))
+    table.cell(dash, 0, 4, "Stored Lows")
+    table.cell(dash, 1, 4, str.tostring(array.size(lowZones)))
+
+//====================
+// ALERTS
+//====================
+supplyActive = qualifiedSupply > 0
+demandActive = qualifiedDemand > 0
+alertcondition(supplyActive, title="AI Liquidity Supply Active", message="AI Dynamic Liquidity Engine: qualified supply zone active on {{ticker}}.")
+alertcondition(demandActive, title="AI Liquidity Demand Active", message="AI Dynamic Liquidity Engine: qualified demand zone active on {{ticker}}.")
