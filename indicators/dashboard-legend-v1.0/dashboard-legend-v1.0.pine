@@ -1,0 +1,240 @@
+//@version=6
+// =====================================================================
+//  لوحة المحلل الذكي — Dashboard + Legend
+//  Pine Script v6 · تعمل على المؤشرات والأسهم (مصر وغيرها)
+//  كل القيم محسوبة من الشارت، وكل رقم قابل للتعديل من المدخلات.
+//  المحتوى تعليمي فقط وليس توصية بيع أو شراء.
+// =====================================================================
+indicator("لوحة المحلل الذكي | Dashboard + Legend", shorttitle = "لوحة المحلل", overlay = true)
+
+// ---------------------------- المدخلات ----------------------------
+gTbl = "الجدول والليجند"
+showTable  = input.bool(true,  "إظهار الجدول", group = gTbl, display = display.none)
+showLegend = input.bool(true,  "إظهار الليجند (شرح الألوان والبنود)", group = gTbl, display = display.none)
+showLevels = input.bool(false, "رسم خطوط الدعم والمقاومة والهدف والوقف على الشارت", group = gTbl, display = display.none)
+tblPosIn   = input.string("أعلى يمين", "مكان الجدول", options = ["أعلى يمين", "أعلى يسار", "وسط يمين", "وسط يسار", "أسفل يمين", "أسفل يسار"], group = gTbl, display = display.none)
+lgnPosIn   = input.string("أسفل يمين", "مكان الليجند", options = ["أعلى يمين", "أعلى يسار", "وسط يمين", "وسط يسار", "أسفل يمين", "أسفل يسار"], group = gTbl, display = display.none)
+tblSizeIn  = input.string("صغير", "حجم خط الجدول", options = ["صغير جدًا", "صغير", "عادي", "كبير"], group = gTbl, display = display.none)
+themeIn    = input.string("داكن", "شكل الجدول", options = ["داكن", "فاتح"], group = gTbl, display = display.none)
+
+gMA = "المتوسطات"
+maFastLen = input.int(50,  "طول المتوسط السريع MA50",  minval = 1, group = gMA, display = display.none)
+maSlowLen = input.int(200, "طول المتوسط البطيء MA200", minval = 1, group = gMA, display = display.none)
+
+gOBV = "OBV"
+obvAvgLen = input.int(20, "طول متوسط OBV للمقارنة", minval = 1, group = gOBV, display = display.none)
+
+gATR = "ATR والتقلب"
+atrLen     = input.int(14,   "طول ATR", minval = 1, group = gATR, display = display.none)
+atrAvgLen  = input.int(50,   "طول متوسط ATR للمقارنة", minval = 1, group = gATR, display = display.none)
+atrHighRat = input.float(1.3, "نسبة تُعد تقلبًا مرتفعًا", minval = 0.1, step = 0.1, group = gATR, display = display.none)
+atrLowRat  = input.float(0.7, "نسبة تُعد تقلبًا منخفضًا", minval = 0.1, step = 0.1, group = gATR, display = display.none)
+
+gVol = "السيولة والحجم"
+volAvgLen  = input.int(20,     "طول متوسط الحجم والسيولة", minval = 1, group = gVol, display = display.none)
+volHighRat = input.float(1.5,  "نسبة تُعد حجمًا مرتفعًا", minval = 0.1, step = 0.1, group = gVol, display = display.none)
+volLowRat  = input.float(0.7,  "نسبة تُعد حجمًا ضعيفًا", minval = 0.1, step = 0.1, group = gVol, display = display.none)
+
+gSR = "الدعم والمقاومة"
+pivotLen    = input.int(5,  "عدد الشموع يمين ويسار القمة أو القاع", minval = 1, group = gSR, display = display.none)
+srMaxLevels = input.int(12, "أقصى عدد مستويات محفوظة لكل نوع", minval = 1, maxval = 50, group = gSR, display = display.none)
+srFallback  = input.int(50, "نافذة البحث عن أعلى وأدنى سعر عند غياب المستويات", minval = 2, group = gSR, display = display.none)
+
+gTgt = "الهدف والوقف"
+targetAtrMult = input.float(1.5, "مضاعف ATR للهدف الأول", minval = 0.1, step = 0.1, group = gTgt, display = display.none)
+stopAtrMult   = input.float(1.0, "مضاعف ATR للوقف المقترح", minval = 0.1, step = 0.1, group = gTgt, display = display.none)
+
+gCndl = "الشمعة الحالية"
+bodyStrongPct = input.float(60.0, "نسبة الجسم التي تُعد قوية (%)", minval = 1, maxval = 100, group = gCndl, display = display.none)
+bodyMediumPct = input.float(30.0, "نسبة الجسم التي تُعد متوسطة (%)", minval = 1, maxval = 100, group = gCndl, display = display.none)
+
+// ------------------------ دوال مساعدة ------------------------
+posFrom(string p) =>
+    switch p
+        "أعلى يسار"  => position.top_left
+        "وسط يمين"   => position.middle_right
+        "وسط يسار"   => position.middle_left
+        "أسفل يمين"  => position.bottom_right
+        "أسفل يسار"  => position.bottom_left
+        => position.top_right
+
+sizeFrom(string s) =>
+    switch s
+        "صغير جدًا" => size.tiny
+        "عادي"      => size.normal
+        "كبير"      => size.large
+        => size.small
+
+fmtPrice(float p) =>
+    na(p) ? "—" : str.tostring(p, format.mintick)
+
+fmtBig(float v) =>
+    float a = na(v) ? 0.0 : math.abs(v)
+    string r = na(v) ? "—" : a >= 1000000000 ? str.tostring(v / 1000000000, "#.##") + "B" : a >= 1000000 ? str.tostring(v / 1000000, "#.##") + "M" : a >= 1000 ? str.tostring(v / 1000, "#.##") + "K" : str.tostring(v, "#.##")
+    r
+
+fmtPct(float v) =>
+    na(v) ? "—" : str.tostring(v, "#.##") + " بالمئة"
+
+// ---------------------------- الألوان ----------------------------
+color bullStrongCol = #00E676
+color bullCol       = #66BB6A
+color bearStrongCol = #FF5252
+color bearCol       = #FF8A65
+color neuCol        = #FFD600
+
+bool  darkTheme = themeIn == "داكن"
+color bgMain    = darkTheme ? #131722 : #FFFFFF
+color bgHead    = darkTheme ? #1E222D : #F0F3FA
+color frameCol  = darkTheme ? #2A2E39 : #D1D4DC
+color txtMain   = darkTheme ? #E0E3EB : #131722
+color txtLabel  = darkTheme ? #B2B5BE : #50535E
+
+// ------------------------- الحسابات -------------------------
+maFast = ta.sma(close, maFastLen)
+maSlow = ta.sma(close, maSlowLen)
+atrVal = ta.atr(atrLen)
+atrAvg = ta.sma(atrVal, atrAvgLen)
+atrPct = close != 0 and not na(atrVal) ? atrVal / close * 100 : na
+
+obvVal = ta.obv
+obvAvg = ta.sma(obvVal, obvAvgLen)
+
+turnover    = close * volume
+turnoverAvg = ta.sma(turnover, volAvgLen)
+
+// --------------------- الاتجاه العام ---------------------
+bool maFastOk = not na(maFast)
+bool maSlowOk = not na(maSlow)
+string trendTxt = not maFastOk ? "بيانات غير كافية" : close > maFast and close > maSlow ? (maFast > maSlow ? "صاعد قوي" : "صاعد متوسط") : close < maFast and close < maSlow ? (maFast < maSlow ? "هابط قوي" : "هابط متوسط") : "عرضي / متذبذب"
+color  trendCol = trendTxt == "صاعد قوي" ? bullStrongCol : trendTxt == "صاعد متوسط" ? bullCol : trendTxt == "هابط قوي" ? bearStrongCol : trendTxt == "هابط متوسط" ? bearCol : trendTxt == "عرضي / متذبذب" ? neuCol : txtLabel
+
+// ------------------ السعر مقابل المتوسطات ------------------
+float dFast = maFastOk and maFast != 0 ? (close - maFast) / maFast * 100 : na
+float dSlow = maSlowOk and maSlow != 0 ? (close - maSlow) / maSlow * 100 : na
+string maFastTxt = na(dFast) ? "—" : (dFast >= 0 ? "أعلى بـ " : "أقل بـ ") + fmtPct(math.abs(dFast))
+string maSlowTxt = na(dSlow) ? "—" : (dSlow >= 0 ? "أعلى بـ " : "أقل بـ ") + fmtPct(math.abs(dSlow))
+string maRelTxt = "MA50 " + maFastTxt + " · MA200 " + maSlowTxt
+color  maRelCol = na(dFast) or na(dSlow) ? txtLabel : dFast > 0 and dSlow > 0 ? bullCol : dFast < 0 and dSlow < 0 ? bearCol : neuCol
+
+// --------------------------- OBV ---------------------------
+bool obvUp = not na(obvVal) and not na(obvAvg) and obvVal > obvAvg
+string obvTxt = na(obvVal) ? "—" : (obvUp ? "تجميع — فوق متوسطه" : "توزيع — تحت متوسطه")
+color  obvCol = na(obvVal) ? txtLabel : obvUp ? bullCol : bearCol
+
+// --------------------------- ATR ---------------------------
+float atrRatio = not na(atrVal) and not na(atrAvg) and atrAvg > 0 ? atrVal / atrAvg : na
+string atrState = na(atrRatio) ? "" : atrRatio >= atrHighRat ? "تقلب مرتفع" : atrRatio <= atrLowRat ? "تقلب منخفض" : "تقلب متوسط"
+string atrTxt = na(atrVal) ? "—" : fmtPrice(atrVal) + " · " + fmtPct(atrPct) + " · " + atrState
+color  atrCol = na(atrRatio) ? txtLabel : atrRatio >= atrHighRat ? neuCol : atrRatio <= atrLowRat ? txtLabel : txtMain
+
+// ------------------- السيولة والحجم -------------------
+float volRatio = not na(turnover) and not na(turnoverAvg) and turnoverAvg > 0 ? turnover / turnoverAvg : na
+string volState = na(volRatio) ? "" : volRatio >= volHighRat ? "مرتفع" : volRatio <= volLowRat ? "ضعيف" : "متوسط"
+string curTxt = syminfo.currency == "NONE" or syminfo.currency == "" ? "" : " " + syminfo.currency
+string volTxt = na(volRatio) ? "لا يوجد حجم لهذا الرمز" : str.tostring(volRatio, "#.##") + " من متوسطه · " + volState + " · " + fmtBig(turnover) + curTxt
+color  volCol = na(volRatio) ? txtLabel : volRatio >= volHighRat ? bullCol : volRatio <= volLowRat ? bearCol : txtMain
+
+// ------------------ الدعم والمقاومة ------------------
+ph = ta.pivothigh(high, pivotLen, pivotLen)
+pl = ta.pivotlow(low, pivotLen, pivotLen)
+
+var array<float> resLevels = array.new<float>()
+var array<float> supLevels = array.new<float>()
+
+if not na(ph)
+    array.unshift(resLevels, ph)
+    if array.size(resLevels) > srMaxLevels
+        array.pop(resLevels)
+
+if not na(pl)
+    array.unshift(supLevels, pl)
+    if array.size(supLevels) > srMaxLevels
+        array.pop(supLevels)
+
+float nearestRes = na
+float nearestSup = na
+
+if array.size(resLevels) > 0
+    for i = 0 to array.size(resLevels) - 1
+        float lvl = array.get(resLevels, i)
+        if lvl > close and (na(nearestRes) or lvl < nearestRes)
+            nearestRes := lvl
+
+if array.size(supLevels) > 0
+    for i = 0 to array.size(supLevels) - 1
+        float lvl = array.get(supLevels, i)
+        if lvl < close and (na(nearestSup) or lvl > nearestSup)
+            nearestSup := lvl
+
+float lowestLow   = ta.lowest(low, srFallback)
+float highestHigh = ta.highest(high, srFallback)
+float supLevel = na(nearestSup) ? lowestLow : nearestSup
+float resLevel = na(nearestRes) ? highestHigh : nearestRes
+
+float supDist = close != 0 and not na(supLevel) ? (close - supLevel) / close * 100 : na
+float resDist = close != 0 and not na(resLevel) ? (resLevel - close) / close * 100 : na
+
+string supTxt = na(supLevel) ? "—" : fmtPrice(supLevel) + " · يبعد " + fmtPct(supDist)
+string resTxt = na(resLevel) ? "—" : fmtPrice(resLevel) + " · يبعد " + fmtPct(resDist)
+color  supCol = na(supLevel) ? txtLabel : bullCol
+color  resCol = na(resLevel) ? txtLabel : bearCol
+
+// --------------------- الهدف والوقف ---------------------
+bool longBias = maFastOk ? close >= maFast : true
+float targetLvl = na(atrVal) ? na : longBias ? close + atrVal * targetAtrMult : close - atrVal * targetAtrMult
+float stopLvl   = na(atrVal) ? na : longBias ? close - atrVal * stopAtrMult : close + atrVal * stopAtrMult
+float targetDist = close != 0 and not na(targetLvl) ? (targetLvl - close) / close * 100 : na
+float stopDist   = close != 0 and not na(stopLvl) ? (stopLvl - close) / close * 100 : na
+string biasTxt = longBias ? "اتجاه شراء" : "اتجاه بيع"
+
+string tgtTxt = na(targetLvl) ? "—" : fmtPrice(targetLvl) + " · يبعد " + fmtPct(math.abs(targetDist)) + " · " + biasTxt
+string stopTxt = na(stopLvl) ? "—" : fmtPrice(stopLvl) + " · يبعد " + fmtPct(math.abs(stopDist)) + " · " + biasTxt
+color  tgtCol = na(targetLvl) ? txtLabel : bullCol
+color  stopCol = na(stopLvl) ? txtLabel : bearCol
+
+// --------------------- حالة الشمعة ---------------------
+float barRange = high - low
+float bodyPct = barRange > 0 ? math.abs(close - open) / barRange * 100 : 0
+string cndlDir = close > open ? "صاعدة" : close < open ? "هابطة" : "دوجي"
+string cndlStr = bodyPct >= bodyStrongPct ? "قوية" : bodyPct >= bodyMediumPct ? "متوسطة" : "ضعيفة"
+string liveTxt = barstate.islast and not barstate.isconfirmed ? " · جارية" : ""
+string cndlTxt = cndlDir + " " + cndlStr + " · جسم " + str.tostring(bodyPct, "#.#") + " بالمئة من المدى" + liveTxt
+color  cndlCol = cndlDir == "صاعدة" ? bullCol : cndlDir == "هابطة" ? bearCol : neuCol
+
+// ------------------------- الخطوط -------------------------
+plot(showLevels ? resLevel : na, "أقرب مقاومة", color = bearStrongCol, style = plot.style_linebr, linewidth = 1)
+plot(showLevels ? supLevel : na, "أقرب دعم",   color = bullStrongCol, style = plot.style_linebr, linewidth = 1)
+plot(showLevels ? targetLvl : na, "هدف أول",   color = bullCol, style = plot.style_linebr, linewidth = 1)
+plot(showLevels ? stopLvl : na,  "وقف مقترح", color = bearCol, style = plot.style_linebr, linewidth = 1)
+
+// ------------------------- الجدول -------------------------
+string tSize = sizeFrom(tblSizeIn)
+
+var table lgn  = table.new(posFrom(lgnPosIn), 2, 15, bgcolor = bgMain, frame_color = frameCol, frame_width = 1, border_color = frameCol, border_width = 1)
+var table dash = table.new(posFrom(tblPosIn), 2, 11, bgcolor = bgMain, frame_color = frameCol, frame_width = 1, border_color = frameCol, border_width = 1)
+
+if barstate.islast
+    if showTable
+        table.cell(dash, 0, 0, "لوحة المحلل الذكي", text_color = txtMain, text_size = tSize, bgcolor = bgHead, text_halign = text.align_right)
+        table.cell(dash, 1, 0, syminfo.ticker + " · " + timeframe.period, text_color = txtMain, text_size = tSize, bgcolor = bgHead, text_halign = text.align_left)
+        array<string> rowNames = array.from("الاتجاه العام", "السعر مقابل MA50 / MA200", "OBV واتجاهه", "ATR والتقلب", "السيولة / الحجم مقابل متوسطه", "أقرب دعم", "أقرب مقاومة", "هدف أول", "وقف مقترح", "حالة الشمعة الحالية")
+        array<string> rowVals  = array.from(trendTxt, maRelTxt, obvTxt, atrTxt, volTxt, supTxt, resTxt, tgtTxt, stopTxt, cndlTxt)
+        array<color>  rowCols  = array.from(trendCol, maRelCol, obvCol, atrCol, volCol, supCol, resCol, tgtCol, stopCol, cndlCol)
+        for i = 0 to array.size(rowNames) - 1
+            table.cell(dash, 0, i + 1, array.get(rowNames, i), text_color = txtLabel, text_size = tSize, bgcolor = bgMain, text_halign = text.align_right)
+            table.cell(dash, 1, i + 1, array.get(rowVals, i),  text_color = array.get(rowCols, i), text_size = tSize, bgcolor = bgMain, text_halign = text.align_left)
+    else
+        table.clear(dash, 0, 0, 1, 10)
+
+    if showLegend
+        table.cell(lgn, 0, 0, "دليل الألوان والبنود", text_color = txtMain, text_size = tSize, bgcolor = bgHead, text_halign = text.align_right)
+        table.cell(lgn, 1, 0, "المعنى", text_color = txtMain, text_size = tSize, bgcolor = bgHead, text_halign = text.align_left)
+        array<string> lNames = array.from("أخضر", "أحمر", "أصفر", "الاتجاه العام", "السعر مقابل المتوسطات", "OBV", "ATR", "السيولة / الحجم", "أقرب دعم", "أقرب مقاومة", "هدف أول", "وقف مقترح", "حالة الشمعة", "تنبيه")
+        array<string> lVals  = array.from("إيجابي أو صاعد", "سلبي أو هابط", "محايد أو يحتاج انتباه", "خلاصة السعر مع MA50 و MA200", "نسبة بعد السعر عن كل متوسط", "حجم التجميع أو التوزيع واتجاهه", "متوسط المدى الحقيقي — مقياس التقلب", "قيمة التداول مقابل متوسطها", "أقرب قاع محسوب تحت السعر", "أقرب قمة محسوبة فوق السعر", "مسافة بمضاعف ATR في اتجاه الترند", "مسافة بمضاعف ATR عكس اتجاه الترند", "اتجاه الشمعة الحالية وقوة جسمها", "تعليمي — ليس توصية بيع أو شراء")
+        array<color>  lCols  = array.from(bullCol, bearCol, neuCol, txtLabel, txtLabel, txtLabel, txtLabel, txtLabel, txtLabel, txtLabel, txtLabel, txtLabel, txtLabel, neuCol)
+        for j = 0 to array.size(lNames) - 1
+            table.cell(lgn, 0, j + 1, array.get(lNames, j), text_color = array.get(lCols, j), text_size = tSize, bgcolor = bgMain, text_halign = text.align_right)
+            table.cell(lgn, 1, j + 1, array.get(lVals, j),  text_color = txtLabel, text_size = tSize, bgcolor = bgMain, text_halign = text.align_left)
+    else
+        table.clear(lgn, 0, 0, 1, 14)
