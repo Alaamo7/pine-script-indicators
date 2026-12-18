@@ -1,0 +1,61 @@
+//@version=6
+// ─────────────────────────────────────────────────────────────
+// «ضغط اليوم» — Day Pressure  v1.0
+// يقيس الضغط الداخلي لكل شمعة يومية من داتا الفريم الأصغر (٥ دقايق)
+// بـ request.security_lower_tf: الشارت يفضل يومي/أسبوعي، والمؤشر
+// يحسب جواه شموع الـ٥ دقايق. مفيش أي حاجة محتاجة ترقية باقة.
+//
+// المعادلة:
+//   ١) نسبة الشموع الصاعدة على ٥ دقايق داخل الشمعة اليومية.
+//   ٢) متوسط مدى شمعة الـ٥ دقايق، مقارن بمتوسطه على آخر N شمعة
+//      (يوم متوسط = ٥٠، يوم ضعف المتوسط = ١٠٠).
+//   ٣) قراءة مركّبة ٠–١٠٠ بأوزان قابلة للتعديل (افتراضي ٦٠/٤٠).
+// ─────────────────────────────────────────────────────────────
+indicator("ضغط اليوم | Day Pressure v1.0", shorttitle="ضغط اليوم v1.0", overlay=false, precision=1)
+
+// ═══ المدخلات ═══
+ltfRes  = input.string("5", "فريم القياس", options=["1", "5", "15"], tooltip="الفريم الأصغر اللي بيتقاس جواه كل شمعة (٥ دقايق هو الافتراضي)")
+baseLen = input.int(20, "عدد الشموع للمقارنة", minval=5, maxval=200, tooltip="مقارنة متوسط المدى بمتوسطه على آخر N شمعة")
+wUp     = input.float(60, "وزن نسبة الصعود", minval=0, maxval=100)
+wRange  = input.float(40, "وزن المدى", minval=0, maxval=100)
+
+// ═══ ١) قراءة داتا الفريم الأصغر ═══
+// كل شمعة يومية بترجع مصفوفة فيها شموع الـ٥ دقايق بتاعتها:
+// الأولى بتقول الشمعة صاعدة (١) ولا لأ (٠)، والتانية مدى كل شمعة.
+ltfUp    = request.security_lower_tf(syminfo.tickerid, ltfRes, close > close[1] ? 1.0 : 0.0)
+ltfRange = request.security_lower_tf(syminfo.tickerid, ltfRes, high - low)
+
+int   nBars    = array.size(ltfRange)
+float ups      = nBars > 0 ? array.sum(ltfUp) : na
+float upRatio  = nBars > 0 ? ups / nBars : na
+float avgRange = nBars > 0 ? array.avg(ltfRange) : na
+
+// ═══ ٢) القراءة المركّبة ٠–١٠٠ ═══
+float rangeBase  = ta.sma(avgRange, baseLen)
+float rangeScore = na(rangeBase) or rangeBase <= 0 ? na : math.min(100.0, 50.0 * avgRange / rangeBase)
+float wTotal     = wUp + wRange
+float pressure   = na(upRatio) or na(rangeScore) or wTotal <= 0 ? na : (upRatio * 100.0 * wUp + rangeScore * wRange) / wTotal
+
+// ═══ ٣) الرسم ═══
+color barCol = na(pressure) ? color.new(color.gray, 70) : (pressure >= 60 ? color.new(color.teal, 0) : (pressure <= 40 ? color.new(color.red, 0) : color.new(color.orange, 0)))
+plot(pressure, "ضغط اليوم", color=barCol, style=plot.style_columns, linewidth=1)
+hline(50, "المنتصف", color=color.new(color.gray, 40), linestyle=hline.style_dashed)
+hline(60, "قوي", color=color.new(color.teal, 60), linestyle=hline.style_dotted)
+hline(40, "ضعيف", color=color.new(color.red, 60), linestyle=hline.style_dotted)
+
+// قيم مساعدة في نافذة الداتا
+plot(nBars, "عدد شموع الفريم الأصغر", display=display.data_window)
+plot(upRatio * 100, "نسبة الصعود %", display=display.data_window)
+plot(avgRange, "متوسط المدى", display=display.data_window)
+plot(rangeScore, "درجة المدى", display=display.data_window)
+
+// ═══ ٤) جدول القيم على الشارت ═══
+var table tbl = table.new(position.top_right, 2, 4, border_width=1)
+table.cell(tbl, 0, 0, "Day Pressure v1.0", text_color=color.white, bgcolor=color.new(color.black, 15), text_size=size.small)
+table.cell(tbl, 1, 0, str.tostring(pressure, "#.0"), text_color=color.white, bgcolor=color.new(color.black, 15), text_size=size.small)
+table.cell(tbl, 0, 1, "Up ratio %", text_color=color.white, bgcolor=color.new(color.black, 15), text_size=size.small)
+table.cell(tbl, 1, 1, str.tostring(upRatio * 100, "#.0"), text_color=color.white, bgcolor=color.new(color.black, 15), text_size=size.small)
+table.cell(tbl, 0, 2, "Avg range", text_color=color.white, bgcolor=color.new(color.black, 15), text_size=size.small)
+table.cell(tbl, 1, 2, str.tostring(avgRange, format.mintick), text_color=color.white, bgcolor=color.new(color.black, 15), text_size=size.small)
+table.cell(tbl, 0, 3, "Lower bars (" + ltfRes + "m)", text_color=color.white, bgcolor=color.new(color.black, 15), text_size=size.small)
+table.cell(tbl, 1, 3, str.tostring(nBars), text_color=color.white, bgcolor=color.new(color.black, 15), text_size=size.small)
