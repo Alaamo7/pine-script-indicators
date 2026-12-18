@@ -1,0 +1,99 @@
+//@version=6
+// ══════════════════════════════════════════════════════════════
+//  «تقلب الجلسة الداخلي» — Session Volatility Profile v1.0
+//  التصنيف: تقلب  |  رقم 4 في برنامج المئة
+//  المحرك: متوسط المدى الحقيقي لشمعة الفريم الأقل + أقصى صعود وهبوط داخل اليوم من الافتتاح
+//  يعمل من شارت اليومي — مش محتاج تغيّر الفريم.
+//
+//  الدليل السريع:
+//  • البرتقالي (التقلب): متوسط المدى الحقيقي لشمعة الفريم الأقل كنسبة من سعر الافتتاح. أعلى = حركة أعصاب في اليوم.
+//  • الأخضر (أقصى صعود): أبعد مسافة صعدها السعر فوق الافتتاح كنسبة من الافتتاح.
+//  • الأحمر (أقصى هبوط): أبعد مسافة نزل تحتها السعر تحت الافتتاح (قيمة سالبة).
+//  • الرمادي المتقطع: خط الصفر (الافتتاح).
+//  • القيمة تفضل فاضية لو الرمز مش بيرجّع شموع على الفريم الأقل.
+// ══════════════════════════════════════════════════════════════
+indicator("«تقلب الجلسة الداخلي» — Session Volatility Profile v1.0", shorttitle = "SVP v1.0", overlay = false, precision = 1)
+
+// ═══ LTF KIT — LIB v1.0 (مكتبة الليجند والألوان المشتركة) ═══
+//  LTF KIT — LIB v1.0  |  مكتبة الليجند والألوان المشتركة
+//  تُنسخ هذه الكتلة كما هي بعد سطر indicator() في كل مؤشر من المئة.
+//  تعديلها هنا فقط، ومع أي تعديل يزيد رقم إصدار المكتبة (v1.1 …).
+// ══════════════════════════════════════════════════════════════
+
+// لوحة الألوان الثابتة (لا تتغير من مؤشر لمؤشر)
+libUp      = #26A69A   // أخضر  : خط إيجابي / صاعد
+libDown    = #EF5350   // أحمر   : خط سلبي / هابط
+libPrimary = #FFB74D   // برتقالي: الخط الأساسي للمؤشر
+libSecond  = #7E57C2   // بنفسجي : الخط الثانوي
+libRef     = #787B86   // رمادي  : خط مرجعي (صفر / عتبة)
+libText    = #D1D4DC   // لون نص الليجند
+libHead    = #131722   // خلفية عنوان الليجند
+libCell    = #1E222D   // خلفية خلايا الليجند
+libEdge    = #2A2E39   // لون حدود الليجند
+
+// ترجمة مكان الليجند من الاختيار العربي إلى موضع TradingView
+lib_pos(simple string s) =>
+    s == "أعلى يمين" ? position.top_right : s == "أعلى يسار" ? position.top_left : s == "أسفل يمين" ? position.bottom_right : position.bottom_left
+
+// صف العنوان في الليجند
+lib_head(table t, simple string ttl) =>
+    table.cell(t, 0, 0, ttl, text_color = libText, text_size = size.small, bgcolor = libHead, text_halign = text.align_center)
+    table.cell(t, 1, 0, "", text_color = libText, text_size = size.small, bgcolor = libHead)
+
+// صف خط في الليجند: الاسم بلون الخط، والقيمة بالنص العادي
+lib_row(table t, int r, simple string nm, color c, string v) =>
+    table.cell(t, 0, r, nm, text_color = c, text_size = size.small, bgcolor = libCell, text_halign = text.align_right)
+    table.cell(t, 1, r, v, text_color = libText, text_size = size.small, bgcolor = libCell, text_halign = text.align_left)
+
+// تنسيق رقم للعرض (ويرجّع شرطة لو القيمة فاضية)
+lib_f(float v, simple string f) => na(v) ? "—" : str.tostring(v, f)
+
+// ═══ المدخلات الموحدة ═══
+grpCalc = "⚙️ الحساب"
+grpView = "🎨 العرض"
+ltfRes    = input.timeframe("5", "فريم الحساب (أقل من اليومي)", options = ["1", "5", "15", "30"], group = grpCalc)
+calcLen   = input.int(14, "طول حساب التقلب (شمعة فريم أقل)", minval = 2, maxval = 200, group = grpCalc)
+legendPos = input.string("أعلى يمين", "مكان الليجند", options = ["أعلى يمين", "أعلى يسار", "أسفل يمين", "أسفل يسار"], group = grpView)
+showLegend = input.bool(true, "إظهار الليجند", group = grpView)
+
+// ═══ الحساب من الفريم الأقل ═══
+[ltfH, ltfL, ltfC, ltfO] = request.security_lower_tf(syminfo.tickerid, ltfRes, [high, low, close, open])
+
+f_svp(array<float> H, array<float> L, array<float> C, array<float> O, int len) =>
+    float atrPct = na
+    float upPct = na
+    float dnPct = na
+    int n = array.size(C)
+    if n > 1
+        float trSum = 0.0
+        int cnt = 0
+        int from = math.max(1, n - len)
+        for i = from to n - 1
+            float h = array.get(H, i)
+            float l = array.get(L, i)
+            float pc = array.get(C, i - 1)
+            trSum += math.max(h - l, math.max(math.abs(h - pc), math.abs(l - pc)))
+            cnt += 1
+        float o0 = array.get(O, 0)
+        if o0 > 0 and cnt > 0
+            atrPct := 100.0 * (trSum / cnt) / o0
+            upPct := 100.0 * (array.max(H) - o0) / o0
+            dnPct := 100.0 * (array.min(L) - o0) / o0
+    [atrPct, upPct, dnPct]
+
+[volAtr, upMove, dnMove] = f_svp(ltfH, ltfL, ltfC, ltfO, calcLen)
+
+// ═══ الرسم ═══
+plot(volAtr, "تقلب الجلسة %", color = libPrimary, linewidth = 2)
+plot(upMove, "أقصى صعود %", color = libUp, linewidth = 1)
+plot(dnMove, "أقصى هبوط %", color = libDown, linewidth = 1)
+hline(0, "الافتتاح", color = libRef, linestyle = hline.style_dashed)
+
+// ═══ الليجند ═══
+var table legT = table.new(lib_pos(legendPos), 2, 5, bgcolor = libCell, frame_color = libEdge, frame_width = 1, border_color = libEdge, border_width = 1)
+if showLegend and barstate.islast
+    lib_head(legT, "SVP v1.0")
+    lib_row(legT, 1, "التقلب", libPrimary, lib_f(volAtr, "#.##") + " %")
+    lib_row(legT, 2, "أقصى صعود", libUp, lib_f(upMove, "#.##") + " %")
+    lib_row(legT, 3, "أقصى هبوط", libDown, lib_f(dnMove, "#.##") + " %")
+    lib_row(legT, 4, "الصفر", libRef, "0")
