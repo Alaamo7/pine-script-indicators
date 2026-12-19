@@ -1,0 +1,96 @@
+//@version=6
+// ══════════════════════════════════════════════════════════════
+//  «مسافة سارابولّي» — Intraday Parabolic SAR Distance v1.0
+//  التصنيف: اتجاه  |  رقم 21 في برنامج المئة
+//  المحرك: سارابولّي محسوب على شموع الفريم الأقل، والمسافة بين الإغلاق وخط السار كنسبة من السعر
+//  يعمل من شارت اليومي — مش محتاج تغيّر الفريم.
+//  الفريمات: شارت 1D أو أي فريم أعلى من فريم الحساب | فريم الحساب الداخلي: 1 / 5 / 15 / 30 دقيقة (الافتراضي 5) — لو الفريمين متساويين أو الشارت أقل، بيظهر تنبيه على الشارت بدل قيم فاضية
+//
+//  الدليل السريع:
+//  • البرتقالي (المسافة): (الإغلاق − سار) ÷ السعر × ١٠٠. موجب = السعر فوق السار (اتجاه صاعد)، سالب = تحته.
+//  • البنفسجي (المتوسط): متوسط المسافة على آخر ٥ أيام — بيوريك الاتجاه ثابت ولا بيتقلب.
+//  • الرمادي المتقطع: خط الصفر — تقاطع المسافة معاه معناه السار اتقلب.
+//  • القيمة تفضل فاضية لو الرمز مش بيرجّع شموع على الفريم الأقل.
+// ══════════════════════════════════════════════════════════════
+indicator("«مسافة سارابولّي» — Intraday Parabolic SAR Distance v1.0", shorttitle = "PAR v1.0", overlay = false, precision = 1)
+
+// ═══ LTF KIT — LIB v1.0 (مكتبة الليجند والألوان المشتركة) ═══
+//  LTF KIT — LIB v1.0  |  مكتبة الليجند والألوان المشتركة
+//  تُنسخ هذه الكتلة كما هي بعد سطر indicator() في كل مؤشر من المئة.
+//  تعديلها هنا فقط، ومع أي تعديل يزيد رقم إصدار المكتبة (v1.1 …).
+// ══════════════════════════════════════════════════════════════
+
+// لوحة الألوان الثابتة (لا تتغير من مؤشر لمؤشر)
+libUp      = #26A69A   // أخضر  : خط إيجابي / صاعد
+libDown    = #EF5350   // أحمر   : خط سلبي / هابط
+libPrimary = #FFB74D   // برتقالي: الخط الأساسي للمؤشر
+libSecond  = #7E57C2   // بنفسجي : الخط الثانوي
+libRef     = #787B86   // رمادي  : خط مرجعي (صفر / عتبة)
+libText    = #D1D4DC   // لون نص الليجند
+libHead    = #131722   // خلفية عنوان الليجند
+libCell    = #1E222D   // خلفية خلايا الليجند
+libEdge    = #2A2E39   // لون حدود الليجند
+
+// ترجمة مكان الليجند من الاختيار العربي إلى موضع TradingView
+lib_pos(simple string s) =>
+    s == "أعلى يمين" ? position.top_right : s == "أعلى يسار" ? position.top_left : s == "أسفل يمين" ? position.bottom_right : position.bottom_left
+
+// صف العنوان في الليجند
+lib_head(table t, simple string ttl) =>
+    table.cell(t, 0, 0, ttl, text_color = libText, text_size = size.small, bgcolor = libHead, text_halign = text.align_center)
+    table.cell(t, 1, 0, "", text_color = libText, text_size = size.small, bgcolor = libHead)
+
+// صف خط في الليجند: الاسم بلون الخط، والقيمة بالنص العادي
+lib_row(table t, int r, simple string nm, color c, string v) =>
+    table.cell(t, 0, r, nm, text_color = c, text_size = size.small, bgcolor = libCell, text_halign = text.align_right)
+    table.cell(t, 1, r, v, text_color = libText, text_size = size.small, bgcolor = libCell, text_halign = text.align_left)
+
+// تنسيق رقم للعرض (ويرجّع شرطة لو القيمة فاضية)
+lib_f(float v, simple string f) => na(v) ? "—" : str.tostring(v, f)
+
+// ═══ المدخلات الموحدة ═══
+grpCalc = "⚙️ الحساب"
+ltfRes    = input.timeframe("5", "فريم الحساب (أقل من اليومي)", options = ["1", "5", "15", "30"], group = grpCalc)
+sarStep   = input.float(0.02, "خطوة السار", minval = 0.001, maxval = 0.2, step = 0.001, group = grpCalc)
+sarMax    = input.float(0.2, "أقصى خطوة", minval = 0.01, maxval = 1.0, step = 0.01, group = grpCalc)
+grpView = "🎨 العرض"
+legendPos = input.string("أعلى يمين", "مكان الليجند", options = ["أعلى يمين", "أعلى يسار", "أسفل يمين", "أسفل يسار"], group = grpView)
+showLegend = input.bool(true, "إظهار الليجند", group = grpView)
+
+// ═══ الحساب من الفريم الأقل ═══
+ltfC = request.security_lower_tf(syminfo.tickerid, ltfRes, close)
+
+f_sar(float st, float mx) =>
+    ta.sar(st, st, mx)
+
+sarLtf = request.security(syminfo.tickerid, ltfRes, f_sar(sarStep, sarMax))
+parVal = na(sarLtf) or na(close) or close == 0 ? na : 100.0 * (close - sarLtf) / close
+parAvg = ta.sma(parVal, 5)
+
+// ═══ الرسم ═══
+plot(parVal, "المسافة %", color = libPrimary, linewidth = 2)
+plot(parAvg, "المتوسط", color = libSecond, linewidth = 1)
+hline(0, "خط الصفر", color = libRef, linestyle = hline.style_dashed)
+
+// ═══ حالة الفريمات ═══
+tfChartSec = timeframe.in_seconds()
+tfLtfSec   = timeframe.in_seconds(ltfRes)
+bool tfBad  = not na(tfChartSec) and not na(tfLtfSec) and tfChartSec <= tfLtfSec
+bool noBars = array.size(ltfC) == 0
+string tfStatus = tfBad ? "فريم الشارت لازم يكون أعلى من الداخلي" : (noBars ? "مفيش بيانات على الفريم الأقل" : "تمام")
+var table tfWarnT = table.new(position.bottom_center, 1, 1, bgcolor = color.new(color.black, 100), frame_width = 0, border_width = 0)
+if barstate.islast
+    if tfStatus != "تمام"
+        table.cell(tfWarnT, 0, 0, "⚠️ " + tfStatus + " — داخلي " + ltfRes + "د", bgcolor = libDown, text_color = color.white, text_size = size.small)
+    else
+        table.clear(tfWarnT, 0, 0)
+
+// ═══ الليجند ═══
+var table legT = table.new(lib_pos(legendPos), 2, 6, bgcolor = libCell, frame_color = libEdge, frame_width = 1, border_color = libEdge, border_width = 1)
+if showLegend and barstate.islast
+    lib_head(legT, "PAR v1.0")
+    lib_row(legT, 1, "المسافة %", libPrimary, lib_f(parVal, "#.##") + " %")
+    lib_row(legT, 2, "المتوسط", libSecond, lib_f(parAvg, "#.##") + " %")
+    lib_row(legT, 3, "حدود", libRef, "0")
+    lib_row(legT, 4, "الفريمات", libRef, timeframe.period + " · داخلي " + ltfRes + "د")
+    lib_row(legT, 5, "الحالة", tfStatus == "تمام" ? libUp : libDown, tfStatus)
