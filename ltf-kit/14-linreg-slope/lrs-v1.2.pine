@@ -1,0 +1,115 @@
+//@version=6
+// ══════════════════════════════════════════════════════════════
+//  «ميل الانحدار الخطي» — Linear Regression Slope v1.2
+//  التصنيف: اتجاه  |  رقم 14 في برنامج المئة
+//  المحرك: ميل خط الانحدار الخطي على إغلاقات شموع الفريم الأقل داخل اليوم، كنسبة من متوسط السعر
+//  يعمل من شارت اليومي — مش محتاج تغيّر الفريم.
+//  الفريمات: شارت 1D أو أي فريم أعلى من فريم الحساب | فريم الحساب الداخلي: 1 / 5 / 15 / 30 دقيقة (الافتراضي 5) — لو الفريمين متساويين أو الشارت أقل، بيظهر تنبيه على الشارت بدل قيم فاضية
+//
+//  الدليل السريع:
+//  • البرتقالي (الميل): ميل خط الانحدار على شموع الفريم الأقل × ١٠٠ ÷ متوسط السعر. موجب = خط طالع.
+//  • البنفسجي (المتوسط): متوسط الميل على آخر ٥ أيام.
+//  • الرمادي المتقطع: خط الصفر (خط أفقي).
+//  • الميل بيقيس الاتجاه الكلي للجلسة، مش آخر شمعة بس.
+// ══════════════════════════════════════════════════════════════
+indicator("«ميل الانحدار الخطي» — Linear Regression Slope v1.2", shorttitle = "LRS v1.2", overlay = false, precision = 1)
+
+// ═══ LTF KIT — LIB v1.0 (مكتبة الليجند والألوان المشتركة) ═══
+//  LTF KIT — LIB v1.0  |  مكتبة الليجند والألوان المشتركة
+//  تُنسخ هذه الكتلة كما هي بعد سطر indicator() في كل مؤشر من المئة.
+//  تعديلها هنا فقط، ومع أي تعديل يزيد رقم إصدار المكتبة (v1.2 …).
+// ══════════════════════════════════════════════════════════════
+
+// لوحة الألوان الثابتة (لا تتغير من مؤشر لمؤشر)
+libUp      = #26A69A   // أخضر  : خط إيجابي / صاعد
+libDown    = #EF5350   // أحمر   : خط سلبي / هابط
+libPrimary = #FFB74D   // برتقالي: الخط الأساسي للمؤشر
+libSecond  = #7E57C2   // بنفسجي : الخط الثانوي
+libRef     = #787B86   // رمادي  : خط مرجعي (صفر / عتبة)
+libText    = #D1D4DC   // لون نص الليجند
+libHead    = #131722   // خلفية عنوان الليجند
+libCell    = #1E222D   // خلفية خلايا الليجند
+libEdge    = #2A2E39   // لون حدود الليجند
+
+// ترجمة مكان الليجند من الاختيار العربي إلى موضع TradingView
+lib_pos(simple string s) =>
+    s == "أعلى يمين" ? position.top_right : s == "أعلى يسار" ? position.top_left : s == "أسفل يمين" ? position.bottom_right : position.bottom_left
+
+// صف العنوان في الليجند
+lib_head(table t, simple string ttl) =>
+    table.cell(t, 0, 0, ttl, text_color = libText, text_size = size.small, bgcolor = libHead, text_halign = text.align_center)
+    table.cell(t, 1, 0, "", text_color = libText, text_size = size.small, bgcolor = libHead)
+
+// صف خط في الليجند: الاسم بلون الخط، والقيمة بالنص العادي
+lib_row(table t, int r, simple string nm, color c, string v) =>
+    table.cell(t, 0, r, nm, text_color = c, text_size = size.small, bgcolor = libCell, text_halign = text.align_right)
+    table.cell(t, 1, r, v, text_color = libText, text_size = size.small, bgcolor = libCell, text_halign = text.align_left)
+
+// تنسيق رقم للعرض (ويرجّع شرطة لو القيمة فاضية)
+lib_f(float v, simple string f) => na(v) ? "—" : str.tostring(v, f)
+
+// ═══ المدخلات الموحدة ═══
+grpCalc = "⚙️ الحساب"
+grpView = "🎨 العرض"
+ltfRes    = input.timeframe("5", "فريم الحساب (أقل من اليومي)", options = ["1", "5", "15", "30"], group = grpCalc)
+calcLen   = input.int(30, "طول الانحدار (شمعة فريم أقل)", minval = 2, maxval = 200, group = grpCalc)
+legendPos = input.string("أعلى يمين", "مكان الليجند", options = ["أعلى يمين", "أعلى يسار", "أسفل يمين", "أسفل يسار"], group = grpView)
+showLegend = input.bool(true, "إظهار الليجند", group = grpView)
+
+// ═══ الحساب من الفريم الأقل ═══
+ltfC = request.security_lower_tf(syminfo.tickerid, ltfRes, close)
+
+f_lrslope(array<float> C, int len) =>
+    float out = na
+    int n = array.size(C)
+    int k = math.min(len, n)
+    if k > 2
+        float sx = 0.0
+        float sy = 0.0
+        float sxy = 0.0
+        float sxx = 0.0
+        int from = n - k
+        for i = 0 to k - 1
+            float y = array.get(C, from + i)
+            float x = i
+            sx += x
+            sy += y
+            sxy += x * y
+            sxx += x * x
+        float den = k * sxx - sx * sx
+        float meanY = sy / k
+        if den != 0 and meanY > 0
+            float slope = (k * sxy - sx * sy) / den
+            out := 100.0 * slope / meanY
+    out
+
+lrsVal = f_lrslope(ltfC, calcLen)
+lrsAvg = ta.sma(lrsVal, 5)
+
+// ═══ الرسم ═══
+plot(lrsVal, "الميل %", color = libPrimary, linewidth = 2)
+plot(lrsAvg, "المتوسط", color = libSecond, linewidth = 1)
+hline(0, "الصفر", color = libRef, linestyle = hline.style_dashed)
+
+// ═══ الليجند ═══
+// ═══ حالة الفريمات ═══
+tfChartSec = timeframe.in_seconds()
+tfLtfSec   = timeframe.in_seconds(ltfRes)
+bool tfBad  = not na(tfChartSec) and not na(tfLtfSec) and tfChartSec <= tfLtfSec
+bool noBars = array.size(ltfC) == 0
+string tfStatus = tfBad ? "فريم الشارت لازم يكون أعلى من الداخلي" : (noBars ? "مفيش بيانات على الفريم الأقل" : "تمام")
+var table tfWarnT = table.new(position.bottom_center, 1, 1, bgcolor = color.new(color.black, 100), frame_width = 0, border_width = 0)
+if barstate.islast
+    if tfStatus != "تمام"
+        table.cell(tfWarnT, 0, 0, "⚠️ " + tfStatus + " — داخلي " + ltfRes + "د", bgcolor = libDown, text_color = color.white, text_size = size.small)
+    else
+        table.clear(tfWarnT, 0, 0)
+
+var table legT = table.new(lib_pos(legendPos), 2, 6, bgcolor = libCell, frame_color = libEdge, frame_width = 1, border_color = libEdge, border_width = 1)
+if showLegend and barstate.islast
+    lib_head(legT, "LRS v1.2")
+    lib_row(legT, 1, "الميل", libPrimary, lib_f(lrsVal, "#.###") + " %")
+    lib_row(legT, 2, "المتوسط", libSecond, lib_f(lrsAvg, "#.###") + " %")
+    lib_row(legT, 3, "الصفر", libRef, "0")
+    lib_row(legT, 4, "الفريمات", libRef, timeframe.period + " · داخلي " + ltfRes + "د")
+    lib_row(legT, 5, "الحالة", tfStatus == "تمام" ? libUp : libDown, tfStatus)
