@@ -1,0 +1,112 @@
+//@version=6
+// ══════════════════════════════════════════════════════════════
+//  «التتابع الاتجاهي» — Intraday Trend Persistence v1.0
+//  التصنيف: اتجاه  |  رقم 17 في برنامج المئة
+//  المحرك: أطول سلسلة شموع فريم أقل متتالية في نفس الاتجاه كنسبة من شموع اليوم
+//  يعمل من شارت اليومي — مش محتاج تغيّر الفريم.
+//  الفريمات: شارت 1D أو أي فريم أعلى من فريم الحساب | فريم الحساب الداخلي: 1 / 5 / 15 / 30 دقيقة (الافتراضي 5) — لو الفريمين متساويين أو الشارت أقل، بيظهر تنبيه على الشارت بدل قيم فاضية
+//
+//  الدليل السريع:
+//  • البرتقالي (التتابع): أطول سلسلة شموع متتالية في نفس الاتجاه ÷ عدد شموع اليوم × ١٠٠. فوق ٦٠ = اتجاه متماسك مش تقطيع.
+//  • البنفسجي (المتوسط): متوسط التتابع على آخر ٥ أيام.
+//  • الرمادي المتقطع: خط ٦٠ (حد التماسك).
+//  • القيمة تفضل فاضية لو الرمز مش بيرجّع شموع على الفريم الأقل.
+// ══════════════════════════════════════════════════════════════
+indicator("«التتابع الاتجاهي» — Intraday Trend Persistence v1.0", shorttitle = "ITP v1.0", overlay = false, precision = 1)
+
+// ═══ LTF KIT — LIB v1.0 (مكتبة الليجند والألوان المشتركة) ═══
+//  LTF KIT — LIB v1.0  |  مكتبة الليجند والألوان المشتركة
+//  تُنسخ هذه الكتلة كما هي بعد سطر indicator() في كل مؤشر من المئة.
+//  تعديلها هنا فقط، ومع أي تعديل يزيد رقم إصدار المكتبة (v1.1 …).
+// ══════════════════════════════════════════════════════════════
+
+// لوحة الألوان الثابتة (لا تتغير من مؤشر لمؤشر)
+libUp      = #26A69A   // أخضر  : خط إيجابي / صاعد
+libDown    = #EF5350   // أحمر   : خط سلبي / هابط
+libPrimary = #FFB74D   // برتقالي: الخط الأساسي للمؤشر
+libSecond  = #7E57C2   // بنفسجي : الخط الثانوي
+libRef     = #787B86   // رمادي  : خط مرجعي (صفر / عتبة)
+libText    = #D1D4DC   // لون نص الليجند
+libHead    = #131722   // خلفية عنوان الليجند
+libCell    = #1E222D   // خلفية خلايا الليجند
+libEdge    = #2A2E39   // لون حدود الليجند
+
+// ترجمة مكان الليجند من الاختيار العربي إلى موضع TradingView
+lib_pos(simple string s) =>
+    s == "أعلى يمين" ? position.top_right : s == "أعلى يسار" ? position.top_left : s == "أسفل يمين" ? position.bottom_right : position.bottom_left
+
+// صف العنوان في الليجند
+lib_head(table t, simple string ttl) =>
+    table.cell(t, 0, 0, ttl, text_color = libText, text_size = size.small, bgcolor = libHead, text_halign = text.align_center)
+    table.cell(t, 1, 0, "", text_color = libText, text_size = size.small, bgcolor = libHead)
+
+// صف خط في الليجند: الاسم بلون الخط، والقيمة بالنص العادي
+lib_row(table t, int r, simple string nm, color c, string v) =>
+    table.cell(t, 0, r, nm, text_color = c, text_size = size.small, bgcolor = libCell, text_halign = text.align_right)
+    table.cell(t, 1, r, v, text_color = libText, text_size = size.small, bgcolor = libCell, text_halign = text.align_left)
+
+// تنسيق رقم للعرض (ويرجّع شرطة لو القيمة فاضية)
+lib_f(float v, simple string f) => na(v) ? "—" : str.tostring(v, f)
+
+// ═══ المدخلات الموحدة ═══
+grpCalc = "⚙️ الحساب"
+grpView = "🎨 العرض"
+ltfRes    = input.timeframe("5", "فريم الحساب (أقل من اليومي)", options = ["1", "5", "15", "30"], group = grpCalc)
+calcLen   = input.int(60, "حد التماسك % (للعرض فقط)", minval = 2, maxval = 200, group = grpCalc)
+legendPos = input.string("أعلى يمين", "مكان الليجند", options = ["أعلى يمين", "أعلى يسار", "أسفل يمين", "أسفل يسار"], group = grpView)
+showLegend = input.bool(true, "إظهار الليجند", group = grpView)
+
+// ═══ الحساب من الفريم الأقل ═══
+ltfC = request.security_lower_tf(syminfo.tickerid, ltfRes, close)
+
+f_persist(array<float> C) =>
+    float pct = na
+    int n = array.size(C)
+    if n > 1
+        int best = 1
+        int run = 1
+        int dir = 0
+        for i = 1 to n - 1
+            float d = array.get(C, i) - array.get(C, i - 1)
+            int s = d > 0 ? 1 : d < 0 ? -1 : 0
+            if s != 0
+                if s == dir
+                    run += 1
+                else
+                    run := 1
+                    dir := s
+                if run > best
+                    best := run
+        pct := 100.0 * best / n
+    pct
+
+itpVal = f_persist(ltfC)
+itpAvg = ta.sma(itpVal, 5)
+
+// ═══ الرسم ═══
+plot(itpVal, "التتابع %", color = libPrimary, linewidth = 2)
+plot(itpAvg, "المتوسط", color = libSecond, linewidth = 1)
+hline(60, "تماسك", color = libRef, linestyle = hline.style_dashed)
+
+// ═══ حالة الفريمات ═══
+tfChartSec = timeframe.in_seconds()
+tfLtfSec   = timeframe.in_seconds(ltfRes)
+bool tfBad  = not na(tfChartSec) and not na(tfLtfSec) and tfChartSec <= tfLtfSec
+bool noBars = array.size(ltfC) == 0
+string tfStatus = tfBad ? "فريم الشارت لازم يكون أعلى من الداخلي" : (noBars ? "مفيش بيانات على الفريم الأقل" : "تمام")
+var table tfWarnT = table.new(position.bottom_center, 1, 1, bgcolor = color.new(color.black, 100), frame_width = 0, border_width = 0)
+if barstate.islast
+    if tfStatus != "تمام"
+        table.cell(tfWarnT, 0, 0, "⚠️ " + tfStatus + " — داخلي " + ltfRes + "د", bgcolor = libDown, text_color = color.white, text_size = size.small)
+    else
+        table.clear(tfWarnT, 0, 0)
+
+// ═══ الليجند ═══
+var table legT = table.new(lib_pos(legendPos), 2, 6, bgcolor = libCell, frame_color = libEdge, frame_width = 1, border_color = libEdge, border_width = 1)
+if showLegend and barstate.islast
+    lib_head(legT, "ITP v1.0")
+    lib_row(legT, 1, "التتابع", libPrimary, lib_f(itpVal, "#.#") + " %")
+    lib_row(legT, 2, "المتوسط", libSecond, lib_f(itpAvg, "#.#") + " %")
+    lib_row(legT, 3, "حد التماسك", libRef, "60")
+    lib_row(legT, 4, "الفريمات", libRef, timeframe.period + " · داخلي " + ltfRes + "د")
+    lib_row(legT, 5, "الحالة", tfStatus == "تمام" ? libUp : libDown, tfStatus)
