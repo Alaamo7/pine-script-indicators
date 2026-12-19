@@ -28,7 +28,7 @@
 
 ## المؤشرات
 
-آخر تحديث: ١٩ ديسمبر ٢٠٢٦ — **٢٠ من ١٠٠ متجرّبين على EGX بسكرين شوت**.
+آخر تحديث: ١٩ ديسمبر ٢٠٢٦ — **٢٥ من ١٠٠ متجرّبين على EGX بسكرين شوت**.
 
 | # | المؤشر | المجلد | الرمز المتجرّب | الحالة | الفريمات |
 |---|---|---|---|---|---|
@@ -52,6 +52,11 @@
 | 18 | اختراق قناة دونشيان — Intraday Donchian Breakout v1.0 | `18-donchian-breakout/` | EGX:ETEL | ✅ PASS | 1D · داخلي 5د |
 | 19 | أرون الداخلي — Intraday Aroon v1.0 | `19-aroon/` | EGX:ETEL | ✅ PASS | 1D · داخلي 5د |
 | 20 | فورتكس الداخلي — Intraday Vortex v1.0 | `20-vortex/` | EGX:ORAS | ✅ PASS | 1D · داخلي 5د |
+| 21 | مسافة سارابولّي — Intraday Parabolic SAR Distance v1.0 | `21-psar-distance/` | EGX:ABUK | ✅ PASS | 1D · داخلي 5د |
+| 22 | مسافة السوبرترند — Intraday Supertrend Distance v1.0 | `22-supertrend-distance/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
+| 23 | السعر مقابل VWAP — Price vs VWAP v1.0 | `23-price-vs-vwap/` | EGX:ABUK | ✅ PASS | 1D · داخلي 5د |
+| 24 | قوة الاتجاه بحسب الحجم — Volume-Weighted Trend Score v1.0 | `24-vw-trend-score/` | EGX:ABUK | ✅ PASS | 1D · داخلي 5د |
+| 25 | استمرارية الاتجاه عبر الأيام — Multi-day Directional Persistence v1.0 | `25-multi-day-persistence/` | EGX:ABUK | ✅ PASS | 1D · داخلي 5د |
 
 النسخة الأصلية من «ضغط اليوم» v1.0 محفوظة في `day-pressure-v1.0/` في جذر المستودع.
 
