@@ -28,7 +28,7 @@
 
 ## المؤشرات
 
-آخر تحديث: ١٩ ديسمبر ٢٠٢٦ — **٢٥ من ١٠٠ متجرّبين على EGX بسكرين شوت**.
+آخر تحديث: ١٩ ديسمبر ٢٠٢٦ — **٣٠ من ١٠٠ متجرّبين على EGX بسكرين شوت**.
 
 | # | المؤشر | المجلد | الرمز المتجرّب | الحالة | الفريمات |
 |---|---|---|---|---|---|
@@ -57,6 +57,11 @@
 | 23 | السعر مقابل VWAP — Price vs VWAP v1.0 | `23-price-vs-vwap/` | EGX:ABUK | ✅ PASS | 1D · داخلي 5د |
 | 24 | قوة الاتجاه بحسب الحجم — Volume-Weighted Trend Score v1.0 | `24-vw-trend-score/` | EGX:ABUK | ✅ PASS | 1D · داخلي 5د |
 | 25 | استمرارية الاتجاه عبر الأيام — Multi-day Directional Persistence v1.0 | `25-multi-day-persistence/` | EGX:ABUK | ✅ PASS | 1D · داخلي 5د |
+| 26 | تسارع الاتجاه — Trend Acceleration v1.0 | `26-trend-acceleration/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
+| 27 | توافق الفريمين — LTF Timeframe Alignment v1.0 | `27-timeframe-alignment/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
+| 28 | مؤشر الترند النقي — Clean Trend Index v1.0 | `28-clean-trend/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
+| 29 | انحدار VWAP — VWAP Slope v1.0 | `29-vwap-slope/` | EGX:COMI | ✅ PASS | 1D · داخلي 5د |
+| 30 | المسافة عن متوسط الجلسة — Distance from Session Mean v1.0 | `30-distance-from-mean/` | EGX:COMI | ✅ PASS | 1D · داخلي 5د |
 
 النسخة الأصلية من «ضغط اليوم» v1.0 محفوظة في `day-pressure-v1.0/` في جذر المستودع.
 
