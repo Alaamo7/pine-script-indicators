@@ -28,7 +28,7 @@
 
 ## المؤشرات
 
-آخر تحديث: ١٩ ديسمبر ٢٠٢٦ — **٣٠ من ١٠٠ متجرّبين على EGX بسكرين شوت**.
+آخر تحديث: ١٩ ديسمبر ٢٠٢٦ — **٣٥ من ١٠٠ متجرّبين على EGX بسكرين شوت**.
 
 | # | المؤشر | المجلد | الرمز المتجرّب | الحالة | الفريمات |
 |---|---|---|---|---|---|
@@ -62,6 +62,11 @@
 | 28 | مؤشر الترند النقي — Clean Trend Index v1.0 | `28-clean-trend/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
 | 29 | انحدار VWAP — VWAP Slope v1.0 | `29-vwap-slope/` | EGX:COMI | ✅ PASS | 1D · داخلي 5د |
 | 30 | المسافة عن متوسط الجلسة — Distance from Session Mean v1.0 | `30-distance-from-mean/` | EGX:COMI | ✅ PASS | 1D · داخلي 5د |
+| 31 | توافق الاتجاه الداخلي واليومي — Trend Consensus v1.0 | `31-trend-consensus/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
+| 32 | قوة الميل في آخر ساعة — Last-Hour Slope v1.0 | `32-last-hour-slope/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
+| 33 | انحياز المتوسطات المتعددة — Multi-EMA Bias v1.0 | `33-multi-ema-bias/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
+| 34 | معدل تقدم الاتجاه — Trend Progress Rate v1.0 | `34-trend-progress/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
+| 35 | ستوكاستيك الداخلي — Intraday Stochastic v1.0 | `35-intraday-stochastic/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
 
 النسخة الأصلية من «ضغط اليوم» v1.0 محفوظة في `day-pressure-v1.0/` في جذر المستودع.
 
