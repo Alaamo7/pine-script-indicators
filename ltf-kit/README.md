@@ -28,7 +28,7 @@
 
 ## المؤشرات
 
-آخر تحديث: ١٩ ديسمبر ٢٠٢٦ — **١٥ من ١٠٠ متجرّبين على EGX بسكرين شوت**.
+آخر تحديث: ١٩ ديسمبر ٢٠٢٦ — **٢٠ من ١٠٠ متجرّبين على EGX بسكرين شوت**.
 
 | # | المؤشر | المجلد | الرمز المتجرّب | الحالة | الفريمات |
 |---|---|---|---|---|---|
@@ -47,6 +47,11 @@
 | 13 | سحابة الاتجاه الداخلي — Intraday Trend Cloud v1.2 | `13-trend-cloud/` | EGX:SWDY | ✅ PASS | 1D · داخلي 5د |
 | 14 | ميل الانحدار الخطي — Linear Regression Slope v1.2 | `14-linreg-slope/` | EGX:ABUK | ✅ PASS | 1D · داخلي 5د |
 | 15 | زاوية الانحدار اليومية — Daily Regression Angle v1.2 | `15-regression-angle/` | EGX:EAST | ✅ PASS | 1D · داخلي 5د |
+| 16 | هيمنة الاتجاه — Trend Dominance Ratio v1.0 | `16-trend-dominance/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
+| 17 | التتابع الاتجاهي — Intraday Trend Persistence v1.0 | `17-trend-persistence/` | EGX:SWDY | ✅ PASS | 1D · داخلي 5د |
+| 18 | اختراق قناة دونشيان — Intraday Donchian Breakout v1.0 | `18-donchian-breakout/` | EGX:ETEL | ✅ PASS | 1D · داخلي 5د |
+| 19 | أرون الداخلي — Intraday Aroon v1.0 | `19-aroon/` | EGX:ETEL | ✅ PASS | 1D · داخلي 5د |
+| 20 | فورتكس الداخلي — Intraday Vortex v1.0 | `20-vortex/` | EGX:ORAS | ✅ PASS | 1D · داخلي 5د |
 
 النسخة الأصلية من «ضغط اليوم» v1.0 محفوظة في `day-pressure-v1.0/` في جذر المستودع.
 
