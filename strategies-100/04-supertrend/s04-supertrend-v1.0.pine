@@ -1,0 +1,176 @@
+//@version=6
+// ═══════════════════════════════════════════════════════════════════════════
+// «السوبرترند» — Supertrend Rider · S04 · v1.0
+// النوع: اتجاهي   |   البرنامج: STRATEGIES-100   |   ١٨ ديسمبر ٢٠٢٦
+//
+// الفكرة: السوبرترند (ATR × معامل) لما ينقلب لأعلى = دخول شراء، والخروج بانقلابه
+// لتحت. وقف ATR إضافي اختياري، وهدف ثابت اختياري.
+//
+// ═══ الدليل المفتاحي (كل مفتاح بيغيّر إيه) ═══
+// stFactor   معامل السوبرترند. أكبر = خط أبعد عن السعر (صفقات أقل، خروج أبطأ).
+// stAtrLen   طول ATR الداخلي للسوبرترند. أكبر = خط أهدأ وأقل حساسية.
+// atrLen     طول ATR المستخدم في الوقف الإضافي.
+// useAtrStop تشغيل الوقف الإضافي. إيقافه = الخروج بانقلاب السوبرترند بس.
+// stopMult   الوقف = سعر الدخول − stopMult × ATR.
+// useTarget  تشغيل هدف ثابت (مقفول افتراضيًا لأن السوبرترند بيتبع الاتجاه).
+// rrTarget   الهدف = rrTarget × مسافة الوقف (لو useTarget مفعّل).
+// sizeMode / sizePct / riskPct  طريقة الكمية ونسبة رأس المال أو المخاطرة.
+// allowShort السماح بالبيع بانقلاب السوبرترند لتحت. مقفول افتراضيًا.
+// useDates   فلتر الفترة: يقفل الاختبار على نطاق محدد.
+// showDash / showLegend  إظهار الداشبورد والليجند.
+// ═══════════════════════════════════════════════════════════════════════════
+strategy("«السوبرترند» — Supertrend Rider v1.0", shorttitle = "S04 Supertrend v1.0", overlay = true, initial_capital = 100000, default_qty_type = strategy.fixed, default_qty_value = 1, commission_type = strategy.commission.percent, commission_value = 0.1, slippage = 1, pyramiding = 0, calc_on_every_tick = false, process_orders_on_close = false)
+
+// ═══ هوية الاستراتيجية (تظهر في الداشبورد) ═══
+stName = "S04 Supertrend"
+stVer  = "v1.0"
+
+// ═══════════════════════════════════════════════════════════════
+// STRATEGY-100 · LIB v1.0 — تُنسخ حرفيًا في كل استراتيجية
+// نفس بالِت برنامج الـ١٠٠ مؤشر + أزرق للهدف
+// ═══════════════════════════════════════════════════════════════
+color libPrimary = #FFB74D   // برتقالي — الخط الأساسي
+color libSecond  = #7E57C2   // بنفسجي — الخط الثانوي
+color libUp      = #26A69A   // أخضر — إيجابي / شراء
+color libDown    = #EF5350   // أحمر — سلبي / وقف
+color libRef     = #787B86   // رمادي — مرجعي
+color libTarget  = #42A5F5   // أزرق — الهدف
+color libTxt     = #ECEFF1   // نص
+color libBg      = color.new(#101418, 12)
+color libBg2     = color.new(#1B2026, 8)
+
+// ═══ المدخلات ═══
+stFactor   = input.float(3.0, "معامل السوبرترند", minval = 0.5, maxval = 10, step = 0.1, group = "⚙️ الحساب")
+stAtrLen   = input.int(10, "طول ATR للسوبرترند", minval = 2, maxval = 100, group = "⚙️ الحساب")
+atrLen     = input.int(14, "طول ATR للوقف", minval = 2, maxval = 100, group = "⚙️ الحساب")
+useAtrStop = input.bool(true, "وقف ATR إضافي", group = "🛡️ إدارة الصفقة")
+stopMult   = input.float(2.0, "مضاعف الوقف × ATR", minval = 0.5, maxval = 10, step = 0.1, group = "🛡️ إدارة الصفقة")
+useTarget  = input.bool(false, "هدف ثابت", group = "🛡️ إدارة الصفقة")
+rrTarget   = input.float(2.0, "الهدف = مضاعف الوقف", minval = 0.5, maxval = 10, step = 0.1, group = "🛡️ إدارة الصفقة")
+sizeMode   = input.string("نسبة من رأس المال", "طريقة الحجم", options = ["نسبة من رأس المال", "مخاطرة ثابتة %"], group = "🛡️ إدارة الصفقة")
+sizePct    = input.float(100, "نسبة رأس المال %", minval = 1, maxval = 100, step = 5, group = "🛡️ إدارة الصفقة")
+riskPct    = input.float(1.0, "المخاطرة %", minval = 0.1, maxval = 10, step = 0.1, group = "🛡️ إدارة الصفقة")
+allowShort = input.bool(false, "السماح بالبيع", group = "🛡️ إدارة الصفقة")
+useDates   = input.bool(false, "تحديد فترة الاختبار", group = "🧪 الاختبار")
+startDate  = input.time(timestamp("01 Jan 2020 00:00 +0200"), "من", group = "🧪 الاختبار")
+endDate    = input.time(timestamp("31 Dec 2026 23:59 +0200"), "إلى", group = "🧪 الاختبار")
+showDash   = input.bool(true, "إظهار الداشبورد", group = "🎨 العرض")
+showLegend = input.bool(true, "إظهار الليجند", group = "🎨 العرض")
+
+// ═══ الحساب ═══
+[stLine, stDir] = ta.supertrend(stFactor, stAtrLen)
+atr      = ta.atr(atrLen)
+inWindow = not useDates or (time >= startDate and time <= endDate)
+stopDist = stopMult * atr
+trendUp  = stDir < 0
+
+// ═══ الإشارات ═══
+longSig  = trendUp and not trendUp[1]
+shortSig = not trendUp and trendUp[1]
+
+// ═══ إدارة المركز ═══
+var float stStop   = na
+var float stTarget = na
+
+if strategy.position_size == 0
+    stStop   := na
+    stTarget := na
+
+if strategy.position_size > 0 and na(stStop)
+    stStop   := useAtrStop ? strategy.position_avg_price - stopDist : na
+    stTarget := useTarget ? strategy.position_avg_price + stopDist * rrTarget : na
+
+if strategy.position_size < 0 and na(stStop)
+    stStop   := useAtrStop ? strategy.position_avg_price + stopDist : na
+    stTarget := useTarget ? strategy.position_avg_price - stopDist * rrTarget : na
+
+qtyL = sizeMode == "نسبة من رأس المال" ? math.floor(strategy.equity * sizePct / 100 / close) : (stopDist > 0 ? math.floor(strategy.equity * riskPct / 100 / stopDist) : 0.0)
+
+if inWindow and strategy.position_size == 0 and longSig and qtyL > 0
+    strategy.entry("Long", strategy.long, qty = qtyL)
+
+if inWindow and allowShort and strategy.position_size == 0 and shortSig and qtyL > 0
+    strategy.entry("Short", strategy.short, qty = qtyL)
+
+if strategy.position_size > 0
+    if not na(stStop) and useTarget and not na(stTarget)
+        strategy.exit("Long Exit", from_entry = "Long", stop = stStop, limit = stTarget)
+    else if not na(stStop)
+        strategy.exit("Long Exit", from_entry = "Long", stop = stStop)
+    if not trendUp
+        strategy.close("Long", comment = "انقلاب السوبرترند")
+
+if strategy.position_size < 0
+    if not na(stStop) and useTarget and not na(stTarget)
+        strategy.exit("Short Exit", from_entry = "Short", stop = stStop, limit = stTarget)
+    else if not na(stStop)
+        strategy.exit("Short Exit", from_entry = "Short", stop = stStop)
+    if trendUp
+        strategy.close("Short", comment = "انقلاب السوبرترند")
+
+// ═══ الرسم ═══
+plot(stLine, "Supertrend", color = trendUp ? libUp : libDown, linewidth = 2)
+plot(strategy.position_size != 0 and not na(stStop) ? stStop : na, "Stop", color = libDown, style = plot.style_linebr, linewidth = 2)
+plot(strategy.position_size != 0 and not na(stTarget) ? stTarget : na, "Target", color = libTarget, style = plot.style_linebr, linewidth = 2)
+plotshape(longSig and inWindow, "Buy", style = shape.triangleup, location = location.belowbar, color = libUp, size = size.tiny, text = "شراء")
+plotshape(shortSig and inWindow and allowShort, "Sell", style = shape.triangledown, location = location.abovebar, color = libDown, size = size.tiny, text = "بيع")
+bgcolor(strategy.position_size > 0 ? color.new(libUp, 92) : strategy.position_size < 0 ? color.new(libDown, 92) : na)
+
+// ═══ الليجند ═══
+var table leg = table.new(position.top_right, 2, 8, border_width = 1, border_color = color.new(libRef, 55), frame_width = 1, frame_color = color.new(libRef, 35))
+if barstate.islast and showLegend
+    table.cell(leg, 0, 0, "الليجند", text_color = libRef, text_size = size.tiny, bgcolor = libBg2, text_halign = text.align_left)
+    table.cell(leg, 1, 0, stVer, text_color = libRef, text_size = size.tiny, bgcolor = libBg2, text_halign = text.align_right)
+    table.cell(leg, 0, 1, "السوبرترند", text_color = trendUp ? libUp : libDown, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_left)
+    table.cell(leg, 1, 1, str.tostring(stLine, format.mintick), text_color = trendUp ? libUp : libDown, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(leg, 0, 2, "الاتجاه", text_color = libTxt, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_left)
+    table.cell(leg, 1, 2, trendUp ? "صاعد" : "هابط", text_color = trendUp ? libUp : libDown, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(leg, 0, 3, "ATR " + str.tostring(atrLen), text_color = libRef, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_left)
+    table.cell(leg, 1, 3, str.tostring(atr, format.mintick), text_color = libRef, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(leg, 0, 4, "معامل × طول", text_color = libRef, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_left)
+    table.cell(leg, 1, 4, str.tostring(stFactor, "#.#") + " × " + str.tostring(stAtrLen), text_color = libRef, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(leg, 0, 5, "الوقف", text_color = libDown, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_left)
+    table.cell(leg, 1, 5, strategy.position_size != 0 and not na(stStop) ? str.tostring(stStop, format.mintick) : "—", text_color = libDown, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(leg, 0, 6, "الهدف", text_color = libTarget, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_left)
+    table.cell(leg, 1, 6, strategy.position_size != 0 and not na(stTarget) ? str.tostring(stTarget, format.mintick) : "—", text_color = libTarget, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(leg, 0, 7, "الحالة", text_color = libTxt, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_left)
+    table.cell(leg, 1, 7, strategy.position_size > 0 ? "شراء" : strategy.position_size < 0 ? "بيع" : "خارج", text_color = libTxt, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+
+
+// ═══════════════════════════════════════════════════════════════
+// الداشبورد — جزء موحّد، يتنسخ زي ما هو في كل استراتيجية
+// ═══════════════════════════════════════════════════════════════
+pf    = strategy.grossloss > 0 ? strategy.grossprofit / strategy.grossloss : na
+wr    = strategy.closedtrades > 0 ? strategy.wintrades / strategy.closedtrades * 100 : 0.0
+avgT  = strategy.closedtrades > 0 ? strategy.netprofit / strategy.closedtrades : 0.0
+ddPct = strategy.initial_capital > 0 ? strategy.max_drawdown / strategy.initial_capital * 100 : 0.0
+posTx = strategy.position_size > 0 ? "شراء مفتوح" : strategy.position_size < 0 ? "بيع مفتوح" : "خارج السوق"
+stTx  = strategy.position_size != 0 and not na(stStop) ? str.tostring(stStop, format.mintick) + " / " + str.tostring(stTarget, format.mintick) : "—"
+
+var table dash = table.new(position.bottom_right, 2, 10, border_width = 1, border_color = color.new(libRef, 55), frame_width = 1, frame_color = color.new(libRef, 35))
+
+if barstate.islast and showDash
+    table.cell(dash, 0, 0, "الاستراتيجية",  text_color = libRef,     text_size = size.tiny, bgcolor = libBg2, text_halign = text.align_left)
+    table.cell(dash, 1, 0, stName + " " + stVer, text_color = libPrimary, text_size = size.tiny, bgcolor = libBg2, text_halign = text.align_right)
+    table.cell(dash, 0, 1, "صفقات مغلقة",   text_color = libTxt,     text_size = size.tiny, bgcolor = libBg,  text_halign = text.align_left)
+    table.cell(dash, 1, 1, str.tostring(strategy.closedtrades), text_color = libTxt, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(dash, 0, 2, "نسبة الربح",    text_color = libTxt,     text_size = size.tiny, bgcolor = libBg,  text_halign = text.align_left)
+    table.cell(dash, 1, 2, str.tostring(wr, "#.##") + "%", text_color = wr >= 50 ? libUp : libDown, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(dash, 0, 3, "صافي الربح",    text_color = libTxt,     text_size = size.tiny, bgcolor = libBg,  text_halign = text.align_left)
+    table.cell(dash, 1, 3, str.tostring(strategy.netprofit, "#,###.##"), text_color = strategy.netprofit >= 0 ? libUp : libDown, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(dash, 0, 4, "أقصى تراجع",    text_color = libTxt,     text_size = size.tiny, bgcolor = libBg,  text_halign = text.align_left)
+    table.cell(dash, 1, 4, str.tostring(strategy.max_drawdown, "#,###.##") + " (" + str.tostring(ddPct, "#.##") + "%)", text_color = libDown, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(dash, 0, 5, "عامل الربح",    text_color = libTxt,     text_size = size.tiny, bgcolor = libBg,  text_halign = text.align_left)
+    table.cell(dash, 1, 5, na(pf) ? "—" : str.tostring(pf, "#.##"), text_color = na(pf) ? libRef : pf >= 1.5 ? libUp : libDown, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(dash, 0, 6, "متوسط الصفقة",  text_color = libTxt,     text_size = size.tiny, bgcolor = libBg,  text_halign = text.align_left)
+    table.cell(dash, 1, 6, str.tostring(avgT, "#,###.##"), text_color = avgT >= 0 ? libUp : libDown, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(dash, 0, 7, "الحالة",        text_color = libTxt,     text_size = size.tiny, bgcolor = libBg,  text_halign = text.align_left)
+    table.cell(dash, 1, 7, posTx, text_color = strategy.position_size > 0 ? libUp : strategy.position_size < 0 ? libDown : libRef, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(dash, 0, 8, "الوقف / الهدف", text_color = libTxt,     text_size = size.tiny, bgcolor = libBg,  text_halign = text.align_left)
+    table.cell(dash, 1, 8, stTx, text_color = libTxt, text_size = size.tiny, bgcolor = libBg, text_halign = text.align_right)
+    table.cell(dash, 0, 9, "الرمز / الفريم", text_color = libRef,    text_size = size.tiny, bgcolor = libBg2, text_halign = text.align_left)
+    table.cell(dash, 1, 9, syminfo.ticker + " · " + timeframe.period, text_color = libRef, text_size = size.tiny, bgcolor = libBg2, text_halign = text.align_right)
+
+// ═══ التنبيهات ═══
+alertcondition(longSig and inWindow, "S04 شراء", "S04 Supertrend — انقلاب لأعلى على {{ticker}} ({{interval}})")
+alertcondition(shortSig and inWindow and allowShort, "S04 بيع", "S04 Supertrend — انقلاب لتحت على {{ticker}} ({{interval}})")
