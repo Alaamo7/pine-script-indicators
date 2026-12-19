@@ -1,0 +1,101 @@
+//@version=6
+// ══════════════════════════════════════════════════════════════
+//  «ضغط اليوم» — Day Pressure v1.3
+//  التصنيف: زخم  |  رقم ١ في برنامج المئة
+//  المحرك: نسبة الشموع الصاعدة على الفريم الأقل + متوسط مداها داخل شمعة اليوم
+//  يعمل من شارت اليومي — مش محتاج تغيّر الفريم.
+//  الفريمات: شارت 1D أو أي فريم أعلى من فريم الحساب | فريم الحساب الداخلي: 1 / 5 / 15 / 30 دقيقة (الافتراضي 5) — لو الفريمين متساويين أو الشارت أقل، بيظهر تنبيه على الشارت بدل قيم فاضية
+//
+//  الدليل السريع:
+//  • البرتقالي (القراءة): قراءة مركّبة ٠–١٠٠ من وزن نسبة الصعود (٦٠٪) ودرجة المدى (٤٠٪).
+//    فوق ٦٠ = ضغط شراء داخلي، تحت ٤٠ = ضغط بيع داخلي، بينهم = حياد.
+//  • الأخضر (نسبة الصعود): نسبة شموع الفريم الأقل اللي أقفلت أعلى من اللي قبلها داخل اليوم.
+//  • البنفسجي (درجة المدى): متوسط مدى شمعة الفريم الأقل مقارن بمتوسطه على آخر ٢٠ يوم.
+//    ٥٠ = يوم متوسط، ١٠٠ = ضعف المتوسط، أقل من ٥٠ = يوم هادي.
+//  • الخطوط: ٦٠ أخضر (قوي)، ٤٠ أحمر (ضعيف)، ٥٠ رمادي (المنتصف).
+//  • القراءة تفضل فاضية لو الرمز مش بيرجّع شموع على الفريم الأقل.
+// ══════════════════════════════════════════════════════════════
+indicator("«ضغط اليوم» — Day Pressure v1.3", shorttitle = "ضغط اليوم v1.3", overlay = false, precision = 1)
+
+// ═══ LTF KIT — LIB v1.0 (مكتبة الليجند والألوان المشتركة) ═══
+libUp      = #26A69A
+libDown    = #EF5350
+libPrimary = #FFB74D
+libSecond  = #7E57C2
+libRef     = #787B86
+libText    = #D1D4DC
+libHead    = #131722
+libCell    = #1E222D
+libEdge    = #2A2E39
+
+lib_pos(simple string s) =>
+    s == "أعلى يمين" ? position.top_right : s == "أعلى يسار" ? position.top_left : s == "أسفل يمين" ? position.bottom_right : position.bottom_left
+
+lib_head(table t, simple string ttl) =>
+    table.cell(t, 0, 0, ttl, text_color = libText, text_size = size.small, bgcolor = libHead, text_halign = text.align_center)
+    table.cell(t, 1, 0, "", text_color = libText, text_size = size.small, bgcolor = libHead)
+
+lib_row(table t, int r, simple string nm, color c, string v) =>
+    table.cell(t, 0, r, nm, text_color = c, text_size = size.small, bgcolor = libCell, text_halign = text.align_right)
+    table.cell(t, 1, r, v, text_color = libText, text_size = size.small, bgcolor = libCell, text_halign = text.align_left)
+
+lib_f(float v, simple string f) => na(v) ? "—" : str.tostring(v, f)
+
+// ═══ المدخلات الموحدة ═══
+grpCalc = "⚙️ الحساب"
+grpView = "🎨 العرض"
+ltfRes    = input.timeframe("5", "فريم الحساب (أقل من اليومي)", options = ["1", "5", "15", "30"], group = grpCalc)
+calcLen   = input.int(20, "طول المقارنة (أيام)", minval = 5, maxval = 200, group = grpCalc)
+wUp       = input.float(60, "وزن نسبة الصعود", minval = 0, maxval = 100, group = grpCalc)
+wRange    = input.float(40, "وزن المدى", minval = 0, maxval = 100, group = grpCalc)
+legendPos = input.string("أعلى يمين", "مكان الليجند", options = ["أعلى يمين", "أعلى يسار", "أسفل يمين", "أسفل يسار"], group = grpView)
+showLegend = input.bool(true, "إظهار الليجند", group = grpView)
+
+// ═══ الحساب من الفريم الأقل ═══
+ltfUp    = request.security_lower_tf(syminfo.tickerid, ltfRes, close > close[1] ? 1.0 : 0.0)
+ltfRange = request.security_lower_tf(syminfo.tickerid, ltfRes, high - low)
+
+int   nBars    = array.size(ltfRange)
+float upRatio  = nBars > 0 ? array.sum(ltfUp) / nBars : na
+float avgRange = nBars > 0 ? array.avg(ltfRange) : na
+
+float rangeBase  = ta.sma(avgRange, calcLen)
+float rangeScore = na(rangeBase) or rangeBase <= 0 ? na : math.min(100.0, 50.0 * avgRange / rangeBase)
+float wTotal     = wUp + wRange
+float pressure   = na(upRatio) or na(rangeScore) or wTotal <= 0 ? na : (upRatio * 100.0 * wUp + rangeScore * wRange) / wTotal
+
+// ═══ الرسم ═══
+plot(pressure, "ضغط اليوم", color = libPrimary, style = plot.style_columns, linewidth = 1)
+hline(60, "قوي", color = libUp, linestyle = hline.style_dotted)
+hline(40, "ضعيف", color = libDown, linestyle = hline.style_dotted)
+hline(50, "المنتصف", color = libRef, linestyle = hline.style_dashed)
+
+// قيم مساعدة في نافذة الداتا
+plot(nBars, "عدد شموع الفريم الأقل", display = display.data_window)
+plot(upRatio * 100, "نسبة الصعود %", display = display.data_window)
+plot(avgRange, "متوسط المدى", display = display.data_window)
+plot(rangeScore, "درجة المدى", display = display.data_window)
+
+// ═══ الليجند ═══
+// ═══ حالة الفريمات ═══
+tfChartSec = timeframe.in_seconds()
+tfLtfSec   = timeframe.in_seconds(ltfRes)
+bool tfBad  = not na(tfChartSec) and not na(tfLtfSec) and tfChartSec <= tfLtfSec
+bool noBars = array.size(ltfUp) == 0
+string tfStatus = tfBad ? "فريم الشارت لازم يكون أعلى من الداخلي" : (noBars ? "مفيش بيانات على الفريم الأقل" : "تمام")
+var table tfWarnT = table.new(position.bottom_center, 1, 1, bgcolor = color.new(color.black, 100), frame_width = 0, border_width = 0)
+if barstate.islast
+    if tfStatus != "تمام"
+        table.cell(tfWarnT, 0, 0, "⚠️ " + tfStatus + " — داخلي " + ltfRes + "د", bgcolor = libDown, text_color = color.white, text_size = size.small)
+    else
+        table.clear(tfWarnT, 0, 0)
+
+var table legT = table.new(lib_pos(legendPos), 2, 7, bgcolor = libCell, frame_color = libEdge, frame_width = 1, border_color = libEdge, border_width = 1)
+if showLegend and barstate.islast
+    lib_head(legT, "ضغط اليوم v1.3")
+    lib_row(legT, 1, "القراءة", libPrimary, lib_f(pressure, "#.0"))
+    lib_row(legT, 2, "نسبة الصعود", libUp, lib_f(upRatio * 100, "#.0") + " %")
+    lib_row(legT, 3, "درجة المدى", libSecond, lib_f(rangeScore, "#.0"))
+    lib_row(legT, 4, "شموع", libRef, str.tostring(nBars))
+    lib_row(legT, 5, "الفريمات", libRef, timeframe.period + " · داخلي " + ltfRes + "د")
+    lib_row(legT, 6, "الحالة", tfStatus == "تمام" ? libUp : libDown, tfStatus)
