@@ -20,11 +20,22 @@
 
 ## المؤشرات
 
-| # | المؤشر | المجلد | الحالة |
-|---|---|---|---|
-| 1 | ضغط اليوم — Day Pressure | `01-day-pressure/` | قيد التنفيذ |
-| 2 | قوة الاتجاه الداخلي — Internal Trend Strength | `02-internal-trend-strength/` | قيد التنفيذ |
-| 3 | تدفق الحجم الداخلي — Internal Volume Flow | `03-volume-flow/` | قيد التنفيذ |
+آخر تحديث: ١٩ ديسمبر ٢٠٢٦ — **١٠ من ١٠٠ متجرّبين على EGX بسكرين شوت**.
+
+| # | المؤشر | المجلد | الرمز المتجرّب | الحالة |
+|---|---|---|---|---|
+| 1 | ضغط اليوم — Day Pressure v1.1 | `01-day-pressure/` | EGX:RMDA | ✅ PASS |
+| 2 | قوة الاتجاه الداخلي — Internal Trend Strength | `02-internal-trend-strength/` | EGX:COMI | ✅ PASS |
+| 3 | تدفق الحجم الداخلي — Internal Volume Flow | `03-volume-flow/` | EGX:COMI | ✅ PASS |
+| 4 | تقلب الجلسة — Session Volatility | `04-session-volatility/` | EGX:SWDY | ✅ PASS |
+| 5 | VWAP المثبّت — Anchored VWAP | `05-anchored-vwap/` | EGX:SWDY | ✅ PASS |
+| 6 | قوة الإغلاق اليومي — Close Location | `06-close-location/` | EGX:SWDY | ✅ PASS |
+| 7 | كفاءة الاتجاه الداخلي — Efficiency Ratio | `07-efficiency-ratio/` | EGX:ETEL | ✅ PASS |
+| 8 | ضغط البيع والشراء الداخلي — Buy/Sell Pressure | `08-buy-sell-pressure/` | EGX:ETEL | ✅ PASS |
+| 9 | قناة المدى الداخلي — Range Envelope | `09-range-envelope/` | EGX:HRHO | ✅ PASS |
+| 10 | RSI الداخلي — Intraday RSI | `10-intraday-rsi/` | EGX:ORAS | ✅ PASS |
+
+النسخة الأصلية من «ضغط اليوم» v1.0 محفوظة في `day-pressure-v1.0/` في جذر المستودع.
 
 ## قاعدة القبول
 
