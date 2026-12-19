@@ -10,6 +10,14 @@
 - دليل عربي قصير في رأس الكود وفي `TEST-REPORT.md`.
 - رقم إصدار في عنوان المؤشر على الشارت وفي اسم الملف.
 
+## الفريمات (لكل مؤشر)
+
+كل مؤشر بيعمل من شارت **1D** (أو أي فريم أعلى من فريم الحساب الداخلي) — مش محتاج تغيّر الفريم.
+- **فريم الحساب الداخلي:** 1 / 5 / 15 / 30 دقيقة — الافتراضي **5**، وممكن تغيّره من إعدادات المؤشر.
+- على الشارت: سطر `الفريمات: 1D · داخلي 5د` وسطر `الحالة: تمام` جوه الليجند.
+- لو فريم الشارت **متساوي أو أقل** من الفريم الداخلي، أو الرمز **مش بيرجّع حجم** على الفريم الداخلي: بيظهر **شريط أحمر ثابت أسفل البانل** فيه سبب المشكلة بدل ما القيم تطلع فاضية من غير تفسير (شوف `shots/warn-proof-zoom.png`).
+- نفس السطر مكتوب في رأس الكود وفي `TEST-REPORT-v*.md` وفي سجل Notion.
+
 ## المحتوى
 
 | الملف | إيه هو |
@@ -20,20 +28,25 @@
 
 ## المؤشرات
 
-آخر تحديث: ١٩ ديسمبر ٢٠٢٦ — **١٠ من ١٠٠ متجرّبين على EGX بسكرين شوت**.
+آخر تحديث: ١٩ ديسمبر ٢٠٢٦ — **١٥ من ١٠٠ متجرّبين على EGX بسكرين شوت**.
 
-| # | المؤشر | المجلد | الرمز المتجرّب | الحالة |
-|---|---|---|---|---|
-| 1 | ضغط اليوم — Day Pressure v1.1 | `01-day-pressure/` | EGX:RMDA | ✅ PASS |
-| 2 | قوة الاتجاه الداخلي — Internal Trend Strength | `02-internal-trend-strength/` | EGX:COMI | ✅ PASS |
-| 3 | تدفق الحجم الداخلي — Internal Volume Flow | `03-volume-flow/` | EGX:COMI | ✅ PASS |
-| 4 | تقلب الجلسة — Session Volatility | `04-session-volatility/` | EGX:SWDY | ✅ PASS |
-| 5 | VWAP المثبّت — Anchored VWAP | `05-anchored-vwap/` | EGX:SWDY | ✅ PASS |
-| 6 | قوة الإغلاق اليومي — Close Location | `06-close-location/` | EGX:SWDY | ✅ PASS |
-| 7 | كفاءة الاتجاه الداخلي — Efficiency Ratio | `07-efficiency-ratio/` | EGX:ETEL | ✅ PASS |
-| 8 | ضغط البيع والشراء الداخلي — Buy/Sell Pressure | `08-buy-sell-pressure/` | EGX:ETEL | ✅ PASS |
-| 9 | قناة المدى الداخلي — Range Envelope | `09-range-envelope/` | EGX:HRHO | ✅ PASS |
-| 10 | RSI الداخلي — Intraday RSI | `10-intraday-rsi/` | EGX:ORAS | ✅ PASS |
+| # | المؤشر | المجلد | الرمز المتجرّب | الحالة | الفريمات |
+|---|---|---|---|---|---|
+| 1 | ضغط اليوم — Day Pressure v1.3 | `01-day-pressure/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
+| 2 | قوة الاتجاه الداخلي — Internal Trend Strength v1.2 | `02-internal-trend-strength/` | EGX:COMI | ✅ PASS | 1D · داخلي 5د |
+| 3 | تدفق الحجم الداخلي — Internal Volume Flow v1.2 | `03-volume-flow/` | EGX:COMI | ✅ PASS | 1D · داخلي 5د |
+| 4 | تقلب الجلسة — Session Volatility v1.2 | `04-session-volatility/` | EGX:SWDY | ✅ PASS | 1D · داخلي 5د |
+| 5 | VWAP المثبّت — Anchored VWAP v1.2 | `05-anchored-vwap/` | EGX:SWDY | ✅ PASS | 1D · داخلي 5د |
+| 6 | قوة الإغلاق اليومي — Close Location v1.2 | `06-close-location/` | EGX:SWDY | ✅ PASS | 1D · داخلي 5د |
+| 7 | كفاءة الاتجاه الداخلي — Efficiency Ratio v1.2 | `07-efficiency-ratio/` | EGX:ETEL | ✅ PASS | 1D · داخلي 5د |
+| 8 | ضغط البيع والشراء الداخلي — Buy/Sell Pressure v1.2 | `08-buy-sell-pressure/` | EGX:ETEL | ✅ PASS | 1D · داخلي 5د |
+| 9 | قناة المدى الداخلي — Range Envelope v1.2 | `09-range-envelope/` | EGX:HRHO | ✅ PASS | 1D · داخلي 5د |
+| 10 | RSI الداخلي — Intraday RSI v1.2 | `10-intraday-rsi/` | EGX:ORAS | ✅ PASS | 1D · داخلي 5د |
+| 11 | ميل المتوسط الداخلي — Intraday EMA Slope v1.2 | `11-ema-slope/` | EGX:RMDA | ✅ PASS | 1D · داخلي 5د |
+| 12 | تقاطع المتوسطات الداخلية — Intraday EMA Cross v1.2 | `12-ema-cross/` | EGX:COMI | ✅ PASS | 1D · داخلي 5د |
+| 13 | سحابة الاتجاه الداخلي — Intraday Trend Cloud v1.2 | `13-trend-cloud/` | EGX:SWDY | ✅ PASS | 1D · داخلي 5د |
+| 14 | ميل الانحدار الخطي — Linear Regression Slope v1.2 | `14-linreg-slope/` | EGX:ABUK | ✅ PASS | 1D · داخلي 5د |
+| 15 | زاوية الانحدار اليومية — Daily Regression Angle v1.2 | `15-regression-angle/` | EGX:EAST | ✅ PASS | 1D · داخلي 5د |
 
 النسخة الأصلية من «ضغط اليوم» v1.0 محفوظة في `day-pressure-v1.0/` في جذر المستودع.
 
